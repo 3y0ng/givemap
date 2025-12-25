@@ -59,8 +59,8 @@ const needLevelColors: Record<NeedLevel, string> = {
   none: '#c8cdc9',
 };
 
-const defaultCountryColor = '#d8d5d0';
-const hoverCountryColor = '#ccc9c4';
+const defaultCountryColor = '#e8e2d5';
+const hoverCountryColor = '#ddd7ca';
 
 export const WorldMap = memo(function WorldMap({ 
   selectedCause, 

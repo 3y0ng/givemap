@@ -158,7 +158,7 @@ export const WorldMap = memo(function WorldMap({
 
   return (
     <div className="w-full h-full flex flex-col">
-      <div className="flex-1 relative">
+      <div className="flex-1 relative animate-map-enter">
         <ComposableMap
           projection="geoMercator"
           projectionConfig={{
@@ -175,6 +175,9 @@ export const WorldMap = memo(function WorldMap({
                   const isoCode = getISOCode(geo);
                   const isHovered = hoveredCountryId === geo.rsmKey;
                   const hasData = !!isoCode && !!countries[isoCode];
+                  const country = isoCode ? countries[isoCode] : null;
+                  const needLevel = country?.causeData[selectedCause]?.needLevel;
+                  const isCritical = needLevel === 'critical';
 
                   return (
                     <Geography
@@ -183,10 +186,12 @@ export const WorldMap = memo(function WorldMap({
                       fill={getCountryColor(geo, isHovered)}
                       stroke="#fafaf8"
                       strokeWidth={0.5}
+                      className={isCritical ? 'critical-pulse' : ''}
                       style={{
                         default: {
                           outline: 'none',
-                          transition: 'fill 200ms ease',
+                          transition: 'all 250ms ease-out',
+                          filter: isCritical ? 'drop-shadow(0 0 4px hsl(18 70% 50% / 0.3))' : 'none',
                         },
                         hover: {
                           outline: 'none',
@@ -194,7 +199,11 @@ export const WorldMap = memo(function WorldMap({
                           fill: hasData 
                             ? getCountryColor(geo, true) 
                             : hoverCountryColor,
-                          filter: hasData ? 'brightness(0.92)' : 'none',
+                          filter: hasData 
+                            ? 'brightness(0.92) drop-shadow(0 0 8px hsl(175 45% 32% / 0.35))' 
+                            : 'none',
+                          transform: hasData ? 'scale(1.005)' : 'none',
+                          transformOrigin: 'center',
                         },
                         pressed: {
                           outline: 'none',
@@ -211,29 +220,6 @@ export const WorldMap = memo(function WorldMap({
             </Geographies>
           </ZoomableGroup>
         </ComposableMap>
-      </div>
-
-      {/* Legend */}
-      <div className="flex items-center justify-center gap-6 py-4 bg-background border-t border-border">
-        <span className="text-sm font-medium text-muted-foreground">Need Level:</span>
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: needLevelColors.critical }} />
-            <span className="text-xs text-muted-foreground">Critical</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: needLevelColors.high }} />
-            <span className="text-xs text-muted-foreground">High</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: needLevelColors.moderate }} />
-            <span className="text-xs text-muted-foreground">Moderate</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: needLevelColors.low }} />
-            <span className="text-xs text-muted-foreground">Low</span>
-          </div>
-        </div>
       </div>
     </div>
   );

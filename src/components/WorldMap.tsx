@@ -10,6 +10,7 @@ import type { CauseId } from '@/data/causes';
 import type { CountryData, NeedLevel } from '@/data/countries';
 import { countries } from '@/data/countries';
 import { Button } from '@/components/ui/button';
+import { Slider } from '@/components/ui/slider';
 
 interface WorldMapProps {
   selectedCause: CauseId;
@@ -157,37 +158,53 @@ export const WorldMap = memo(function WorldMap({
 
   return (
     <div className="w-full h-full flex flex-col">
-      <div className="flex-1 relative animate-map-enter">
-        {/* Zoom Controls */}
-        <div className="absolute top-4 right-4 z-10 flex flex-col gap-1">
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={handleZoomIn}
-            disabled={zoom >= MAX_ZOOM}
-            className="glass-panel h-9 w-9 shadow-md hover:shadow-lg transition-shadow"
-          >
-            <Plus className="h-4 w-4" />
-          </Button>
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={handleZoomOut}
-            disabled={zoom <= MIN_ZOOM}
-            className="glass-panel h-9 w-9 shadow-md hover:shadow-lg transition-shadow"
-          >
-            <Minus className="h-4 w-4" />
-          </Button>
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={handleReset}
-            className="glass-panel h-9 w-9 shadow-md hover:shadow-lg transition-shadow mt-1"
-          >
-            <RotateCcw className="h-4 w-4" />
-          </Button>
+      {/* Zoom Controls Bar */}
+      <div className="glass-panel border-b border-border/30 px-4 py-2 flex items-center justify-center gap-3 z-10">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={handleZoomOut}
+          disabled={zoom <= MIN_ZOOM}
+          className="h-8 w-8 text-muted-foreground hover:text-foreground"
+        >
+          <Minus className="h-4 w-4" />
+        </Button>
+        
+        <div className="w-40">
+          <Slider
+            value={[zoom]}
+            onValueChange={(value) => setZoom(value[0])}
+            min={MIN_ZOOM}
+            max={MAX_ZOOM}
+            step={0.1}
+            className="cursor-pointer"
+          />
         </div>
+        
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={handleZoomIn}
+          disabled={zoom >= MAX_ZOOM}
+          className="h-8 w-8 text-muted-foreground hover:text-foreground"
+        >
+          <Plus className="h-4 w-4" />
+        </Button>
+        
+        <div className="w-px h-5 bg-border/50 mx-1" />
+        
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={handleReset}
+          className="h-8 w-8 text-muted-foreground hover:text-foreground"
+          title="Reset view"
+        >
+          <RotateCcw className="h-4 w-4" />
+        </Button>
+      </div>
 
+      <div className="flex-1 relative animate-map-enter">
         <ComposableMap
           projection="geoMercator"
           projectionConfig={{

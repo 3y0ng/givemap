@@ -7,6 +7,16 @@ export interface CountryStat {
   source: string;
 }
 
+export interface StoryData {
+  name: string;
+  text: string;
+}
+
+export interface ImpactExample {
+  amount: number;
+  description: string;
+}
+
 export interface CountryData {
   id: string;
   name: string;
@@ -19,6 +29,8 @@ export interface CountryData {
     };
     description: string;
     whyItMatters: string;
+    story?: StoryData;
+    impactExamples?: ImpactExample[];
   }>;
 }
 
@@ -36,6 +48,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Rural communities travel hours to reach water sources that are often contaminated. Women and girls bear most of this burden.',
         whyItMatters: 'Clean water transforms communities—reducing disease, freeing time for education, and enabling economic growth.',
+        story: {
+          name: 'Amara, 14',
+          text: 'Every morning before sunrise, I walk 3 hours to collect water for my family. I dream of becoming a nurse, but water collection leaves little time for school.'
+        },
+        impactExamples: [
+          { amount: 25, description: 'provide safe water access for one person for a year' },
+          { amount: 50, description: 'provide clean water for a family of 4 for a year' },
+          { amount: 150, description: 'help fund a community well serving 200+ people' }
+        ],
       },
       education: {
         needLevel: 'high',
@@ -46,6 +67,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Millions of children lack access to schools, particularly in rural areas. Teacher shortages compound the challenge.',
         whyItMatters: 'Education is the foundation for breaking cycles of poverty and building resilient communities.',
+        story: {
+          name: 'Desta, 11',
+          text: 'My school is a 2-hour walk away. Sometimes I miss class to help at home, but I love learning. My teacher says I could be anything if I keep studying.'
+        },
+        impactExamples: [
+          { amount: 30, description: 'provide school supplies for one child for a year' },
+          { amount: 75, description: 'sponsor a child\'s education for 3 months' },
+          { amount: 200, description: 'help train a community teacher' }
+        ],
       },
     },
   },
@@ -88,6 +118,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'The largest number of people without safe water in Africa. Urban slums and rural areas face distinct challenges.',
         whyItMatters: 'Water access is foundational—affecting health, education, and economic opportunity.',
+        story: {
+          name: 'Chioma, 16',
+          text: 'In Lagos, I queue for hours at the community tap. When it runs dry, my mother buys water from vendors at 10 times the price. Clean water shouldn\'t be a luxury.'
+        },
+        impactExamples: [
+          { amount: 20, description: 'provide water purification for a family for 6 months' },
+          { amount: 60, description: 'install a household water filter' },
+          { amount: 200, description: 'help repair a community water point' }
+        ],
       },
       education: {
         needLevel: 'critical',
@@ -98,6 +137,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Nigeria has the most out-of-school children globally. Conflict and poverty are key barriers.',
         whyItMatters: 'Educating children today builds the foundation for national development tomorrow.',
+        story: {
+          name: 'Abdul, 12',
+          text: 'When conflict closed our school, I thought my education was over. Now I learn under a tree with other displaced children. We share one textbook between five of us.'
+        },
+        impactExamples: [
+          { amount: 25, description: 'provide textbooks for 5 students' },
+          { amount: 80, description: 'support a temporary learning space for one month' },
+          { amount: 250, description: 'help establish a safe learning center for displaced children' }
+        ],
       },
     },
   },
@@ -114,6 +162,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Despite progress, millions still lack safe water. Groundwater depletion poses long-term risks.',
         whyItMatters: 'Sustainable water solutions protect both current needs and future generations.',
+        story: {
+          name: 'Priya, 13',
+          text: 'Our village well dried up last summer. Now I miss school twice a week to help carry water from the next village. I worry about falling behind.'
+        },
+        impactExamples: [
+          { amount: 30, description: 'provide water storage for a family during dry season' },
+          { amount: 75, description: 'install a rainwater harvesting system' },
+          { amount: 200, description: 'help rehabilitate a community well' }
+        ],
       },
       education: {
         needLevel: 'moderate',
@@ -124,6 +181,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Enrollment has improved, but learning outcomes remain a challenge, especially in rural schools.',
         whyItMatters: 'Quality education—not just enrollment—is key to unlocking potential.',
+        story: {
+          name: 'Ravi, 10',
+          text: 'There are 60 students in my class and one teacher. I sit at the back and cannot always hear. But I love mathematics—numbers make sense to me.'
+        },
+        impactExamples: [
+          { amount: 20, description: 'provide learning materials for 4 students' },
+          { amount: 50, description: 'support after-school tutoring for a month' },
+          { amount: 150, description: 'help train a teaching assistant' }
+        ],
       },
     },
   },
@@ -166,6 +232,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Vast geography and conflict have left most of the population without reliable water access.',
         whyItMatters: 'Water infrastructure is a foundation for stability and development.',
+        story: {
+          name: 'Esther, 15',
+          text: 'When the fighting came, we fled. In the camp, we share one water tap with 500 families. My baby brother got sick from the water, but there is nowhere else.'
+        },
+        impactExamples: [
+          { amount: 25, description: 'provide emergency water treatment supplies for a family' },
+          { amount: 70, description: 'supply clean water for a month in a displacement camp' },
+          { amount: 250, description: 'help install a water point in a refugee settlement' }
+        ],
       },
       education: {
         needLevel: 'critical',
@@ -176,6 +251,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Conflict has devastated the education system. Millions of children have never attended school.',
         whyItMatters: 'Education is both a humanitarian need and a path to lasting peace.',
+        story: {
+          name: 'Jean-Pierre, 11',
+          text: 'I have never been to a real school. We learn reading under a tree when it is safe. My teacher says knowledge is something no one can take from me.'
+        },
+        impactExamples: [
+          { amount: 35, description: 'provide school supplies and a uniform for a displaced child' },
+          { amount: 100, description: 'support a community teacher for one month' },
+          { amount: 300, description: 'help build a temporary learning shelter' }
+        ],
       },
     },
   },
@@ -322,6 +406,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Drought and conflict have created a severe water crisis affecting most of the population.',
         whyItMatters: 'Humanitarian water access saves lives during crisis.',
+        story: {
+          name: 'Fatima, 12',
+          text: 'The drought took our crops, then our livestock. Now we walk further each day for water that makes my grandmother sick. We pray for rain.'
+        },
+        impactExamples: [
+          { amount: 30, description: 'provide emergency water for a family for one month' },
+          { amount: 80, description: 'supply water purification tablets for a village' },
+          { amount: 300, description: 'help drill a borehole in an underserved community' }
+        ],
       },
       education: {
         needLevel: 'critical',
@@ -332,6 +425,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Access to education has been severely restricted. An entire generation is at risk.',
         whyItMatters: 'Education for girls transforms families and communities.',
+        story: {
+          name: 'Zahra, 14',
+          text: 'When they closed the schools for girls, my mother started teaching us at home in secret. I miss my friends, but I will not give up on learning.'
+        },
+        impactExamples: [
+          { amount: 40, description: 'provide educational materials for secret home schooling' },
+          { amount: 100, description: 'support an underground girls\' learning circle for a month' },
+          { amount: 350, description: 'help train a community educator to teach girls safely' }
+        ],
       },
     },
   },
@@ -348,6 +450,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Conflict has destroyed water infrastructure. Cholera outbreaks remain a constant threat.',
         whyItMatters: 'Water access is a matter of survival in conflict zones.',
+        story: {
+          name: 'Ahmed, 9',
+          text: 'The bombs destroyed our neighborhood water tank. Now father spends most of what we have buying water from trucks. Some days there is no water at all.'
+        },
+        impactExamples: [
+          { amount: 25, description: 'provide clean water for a family for two weeks' },
+          { amount: 60, description: 'supply water trucking to a community for one day' },
+          { amount: 200, description: 'help repair damaged water infrastructure' }
+        ],
       },
       education: {
         needLevel: 'critical',
@@ -358,6 +469,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Schools have been destroyed or converted to shelters. Teachers often go unpaid.',
         whyItMatters: 'Education offers hope and normalcy amid crisis.',
+        story: {
+          name: 'Maryam, 11',
+          text: 'My school was hit by a bomb. Now we meet in different houses each week. Our teacher has not been paid in months, but she still comes to teach us.'
+        },
+        impactExamples: [
+          { amount: 35, description: 'help pay a teacher\'s salary for one week' },
+          { amount: 90, description: 'provide learning supplies for a makeshift classroom' },
+          { amount: 250, description: 'support a safe learning space for one month' }
+        ],
       },
     },
   },
@@ -374,6 +494,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Earthquakes and political instability have left water systems in disrepair.',
         whyItMatters: 'Rebuilding infrastructure is essential for long-term recovery.',
+        story: {
+          name: 'Marie, 13',
+          text: 'After the earthquake, our water pump broke. The gangs control the only working tap in our area. My mother is afraid to send me, but we have no choice.'
+        },
+        impactExamples: [
+          { amount: 25, description: 'provide safe water for a family for one month' },
+          { amount: 75, description: 'supply water containers and purification for a household' },
+          { amount: 250, description: 'help repair a community water pump' }
+        ],
       },
       education: {
         needLevel: 'critical',
@@ -384,6 +513,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'Gang violence has forced school closures across the country.',
         whyItMatters: 'Safe schools are sanctuaries that protect the futures of children.',
+        story: {
+          name: 'Jean, 10',
+          text: 'We have not had school for three months because of the gangs. My parents are too scared to let me walk there. I practice writing at home so I do not forget.'
+        },
+        impactExamples: [
+          { amount: 30, description: 'provide home learning materials for a child' },
+          { amount: 80, description: 'support radio-based distance learning for a month' },
+          { amount: 200, description: 'help establish a safe community learning hub' }
+        ],
       },
     },
   },
@@ -400,6 +538,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'One of the lowest rates of water access globally. Conflict has displaced millions.',
         whyItMatters: 'Water access is humanitarian priority in crisis settings.',
+        story: {
+          name: 'Grace, 14',
+          text: 'We walked for weeks to reach this camp. The water here comes from a borehole—it is the cleanest water I have ever tasted. Back home, we drank from the river.'
+        },
+        impactExamples: [
+          { amount: 30, description: 'provide clean water for a displaced family for a month' },
+          { amount: 90, description: 'supply water treatment for a section of a refugee camp' },
+          { amount: 400, description: 'help drill a borehole in a displacement settlement' }
+        ],
       },
       education: {
         needLevel: 'critical',
@@ -410,6 +557,15 @@ export const countries: Record<string, CountryData> = {
         },
         description: 'The highest proportion of out-of-school children worldwide. A generation at risk.',
         whyItMatters: 'Education is foundational to building peace and stability.',
+        story: {
+          name: 'Peter, 8',
+          text: 'I am learning to read! In the camp, there is a tent where teachers come. I walk there every morning. One day I will read books all by myself.'
+        },
+        impactExamples: [
+          { amount: 25, description: 'provide school supplies for a child in a displacement camp' },
+          { amount: 70, description: 'support a camp-based teacher for one week' },
+          { amount: 200, description: 'help establish a learning tent for 30 children' }
+        ],
       },
     },
   },

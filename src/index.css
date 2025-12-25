@@ -51,9 +51,9 @@
     --cause-water: 195 65% 45%;
     --cause-education: 45 70% 50%;
 
-    /* Deep teal gradient backgrounds */
-    --gradient-ocean: linear-gradient(135deg, hsl(180 100% 90%) 0%, hsl(180 100% 80%) 50%, hsl(180 100% 75%) 100%);
-    --gradient-ocean-subtle: linear-gradient(180deg, hsl(180 100% 92%) 0%, hsl(180 100% 82%) 100%);
+    /* Vintage nautical blue gradient */
+    --gradient-ocean: linear-gradient(135deg, hsl(210 35% 65%) 0%, hsl(205 40% 55%) 50%, hsl(200 45% 48%) 100%);
+    --gradient-ocean-subtle: linear-gradient(180deg, hsl(210 30% 68%) 0%, hsl(205 38% 58%) 100%);
     
     /* Glass effects */
     --glass-bg: hsl(200 25% 99% / 0.8);
@@ -190,8 +190,8 @@
     position: absolute;
     inset: 0;
     background: 
-      radial-gradient(ellipse 80% 50% at 20% 40%, hsl(180 100% 70% / 0.5) 0%, transparent 50%),
-      radial-gradient(ellipse 60% 40% at 80% 60%, hsl(180 100% 65% / 0.4) 0%, transparent 50%);
+      radial-gradient(ellipse 80% 50% at 20% 40%, hsl(210 30% 58% / 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 80% 60%, hsl(200 35% 50% / 0.3) 0%, transparent 50%);
     pointer-events: none;
     animation: ocean-shimmer 20s ease-in-out infinite alternate;
   }

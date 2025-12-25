@@ -5,9 +5,11 @@ import {
   Geography,
   ZoomableGroup,
 } from 'react-simple-maps';
+import { Plus, Minus, RotateCcw } from 'lucide-react';
 import type { CauseId } from '@/data/causes';
 import type { CountryData, NeedLevel } from '@/data/countries';
 import { countries } from '@/data/countries';
+import { Button } from '@/components/ui/button';
 
 interface WorldMapProps {
   selectedCause: CauseId;
@@ -18,37 +20,13 @@ interface WorldMapProps {
 const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
 
 // Map from numeric country codes to our ISO_A3 codes
-// This maps the Natural Earth/world-atlas numeric IDs to ISO 3166-1 alpha-3
 const numericToISO3: Record<string, string> = {
-  '231': 'ETH', // Ethiopia
-  '404': 'KEN', // Kenya
-  '566': 'NGA', // Nigeria
-  '356': 'IND', // India
-  '050': 'BGD', // Bangladesh
-  '180': 'COD', // DR Congo
-  '834': 'TZA', // Tanzania
-  '800': 'UGA', // Uganda
-  '508': 'MOZ', // Mozambique
-  '450': 'MDG', // Madagascar
-  '586': 'PAK', // Pakistan
-  '004': 'AFG', // Afghanistan
-  '887': 'YEM', // Yemen
-  '332': 'HTI', // Haiti
-  '728': 'SSD', // South Sudan
-  '076': 'BRA', // Brazil
-  '604': 'PER', // Peru
-  '608': 'PHL', // Philippines
-  '704': 'VNM', // Vietnam
-  '716': 'ZWE', // Zimbabwe
-  '894': 'ZMB', // Zambia
-  '524': 'NPL', // Nepal
-  '104': 'MMR', // Myanmar
-  '120': 'CMR', // Cameroon
-  '706': 'SOM', // Somalia
-  '729': 'SDN', // Sudan
-  '454': 'MWI', // Malawi
-  '686': 'SEN', // Senegal
-  '288': 'GHA', // Ghana
+  '231': 'ETH', '404': 'KEN', '566': 'NGA', '356': 'IND', '050': 'BGD',
+  '180': 'COD', '834': 'TZA', '800': 'UGA', '508': 'MOZ', '450': 'MDG',
+  '586': 'PAK', '004': 'AFG', '887': 'YEM', '332': 'HTI', '728': 'SSD',
+  '076': 'BRA', '604': 'PER', '608': 'PHL', '704': 'VNM', '716': 'ZWE',
+  '894': 'ZMB', '524': 'NPL', '104': 'MMR', '120': 'CMR', '706': 'SOM',
+  '729': 'SDN', '454': 'MWI', '686': 'SEN', '288': 'GHA',
 };
 
 const needLevelColors: Record<NeedLevel, string> = {
@@ -62,29 +40,50 @@ const needLevelColors: Record<NeedLevel, string> = {
 const defaultCountryColor = '#e8e2d5';
 const hoverCountryColor = '#ddd7ca';
 
+const DEFAULT_CENTER: [number, number] = [20, 15];
+const DEFAULT_ZOOM = 1;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 8;
+
 export const WorldMap = memo(function WorldMap({ 
   selectedCause, 
   onCountrySelect, 
   onCountryHover 
 }: WorldMapProps) {
   const [hoveredCountryId, setHoveredCountryId] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(DEFAULT_ZOOM);
+  const [center, setCenter] = useState<[number, number]>(DEFAULT_CENTER);
+
+  const handleZoomIn = useCallback(() => {
+    setZoom(prev => Math.min(prev * 1.5, MAX_ZOOM));
+  }, []);
+
+  const handleZoomOut = useCallback(() => {
+    setZoom(prev => Math.max(prev / 1.5, MIN_ZOOM));
+  }, []);
+
+  const handleReset = useCallback(() => {
+    setZoom(DEFAULT_ZOOM);
+    setCenter(DEFAULT_CENTER);
+  }, []);
+
+  const handleMoveEnd = useCallback((position: { coordinates: [number, number]; zoom: number }) => {
+    setCenter(position.coordinates);
+    setZoom(position.zoom);
+  }, []);
 
   const getISOCode = useCallback((geo: any): string | null => {
-    // Try different property names used by various topojson sources
     const props = geo.properties || {};
     const id = geo.id;
     
-    // First check if we have a direct ISO_A3 property
     if (props.ISO_A3 && countries[props.ISO_A3]) {
       return props.ISO_A3;
     }
     
-    // Check numeric ID mapping
     if (id && numericToISO3[id]) {
       return numericToISO3[id];
     }
     
-    // Try padded numeric ID
     const paddedId = String(id).padStart(3, '0');
     if (numericToISO3[paddedId]) {
       return numericToISO3[paddedId];
@@ -159,6 +158,36 @@ export const WorldMap = memo(function WorldMap({
   return (
     <div className="w-full h-full flex flex-col">
       <div className="flex-1 relative animate-map-enter">
+        {/* Zoom Controls */}
+        <div className="absolute top-4 right-4 z-10 flex flex-col gap-1">
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={handleZoomIn}
+            disabled={zoom >= MAX_ZOOM}
+            className="glass-panel h-9 w-9 shadow-md hover:shadow-lg transition-shadow"
+          >
+            <Plus className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={handleZoomOut}
+            disabled={zoom <= MIN_ZOOM}
+            className="glass-panel h-9 w-9 shadow-md hover:shadow-lg transition-shadow"
+          >
+            <Minus className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={handleReset}
+            className="glass-panel h-9 w-9 shadow-md hover:shadow-lg transition-shadow mt-1"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </Button>
+        </div>
+
         <ComposableMap
           projection="geoMercator"
           projectionConfig={{
@@ -168,7 +197,13 @@ export const WorldMap = memo(function WorldMap({
           className="w-full h-full"
           style={{ width: '100%', height: '100%' }}
         >
-          <ZoomableGroup>
+          <ZoomableGroup
+            zoom={zoom}
+            center={center}
+            onMoveEnd={handleMoveEnd}
+            minZoom={MIN_ZOOM}
+            maxZoom={MAX_ZOOM}
+          >
             <Geographies geography={geoUrl}>
               {({ geographies }) =>
                 geographies.map((geo) => {

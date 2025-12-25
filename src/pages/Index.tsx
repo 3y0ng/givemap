@@ -3,6 +3,7 @@ import { Header } from '@/components/Header';
 import { WorldMap } from '@/components/WorldMap';
 import { CountryTooltip } from '@/components/CountryTooltip';
 import { CountryPanel } from '@/components/CountryPanel';
+import { FloatingLegend } from '@/components/FloatingLegend';
 import type { CauseId } from '@/data/causes';
 import type { CountryData } from '@/data/countries';
 
@@ -39,15 +40,18 @@ const Index = () => {
         content="Explore global needs through an interactive map and discover vetted charitable organizations. Make informed donations to causes like clean water and education access."
       />
 
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen ocean-bg">
         <Header selectedCause={selectedCause} onCauseChange={setSelectedCause} />
 
-        <main className="pt-[73px] h-screen">
+        <main className="pt-[73px] h-screen relative">
           <WorldMap
             selectedCause={selectedCause}
             onCountrySelect={handleCountrySelect}
             onCountryHover={handleCountryHover}
           />
+          
+          {/* Floating Legend */}
+          <FloatingLegend className="absolute bottom-6 left-6 z-10" />
         </main>
 
         {/* Country Tooltip */}
@@ -63,7 +67,7 @@ const Index = () => {
         {selectedCountry && (
           <>
             <div
-              className="fixed inset-0 bg-foreground/10 z-30"
+              className="fixed inset-0 bg-foreground/15 backdrop-blur-[2px] z-30 animate-fade-in"
               onClick={handleClosePanel}
             />
             <CountryPanel

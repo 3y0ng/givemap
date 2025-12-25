@@ -245,7 +245,7 @@
   }
 
   .animate-fade-in-up {
-    animation: fadeInUp var(--transition-smooth) ease-out forwards;
+    animation: fadeInUp var(--transition-smooth) ease-out both;
   }
 
   .animate-slide-in-right {

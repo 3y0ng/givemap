@@ -1,8 +1,13 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, memo } from 'react';
+import {
+  ComposableMap,
+  Geographies,
+  Geography,
+  ZoomableGroup,
+} from 'react-simple-maps';
 import type { CauseId } from '@/data/causes';
 import type { CountryData, NeedLevel } from '@/data/countries';
 import { countries } from '@/data/countries';
-import { cn } from '@/lib/utils';
 
 interface WorldMapProps {
   selectedCause: CauseId;
@@ -10,183 +15,226 @@ interface WorldMapProps {
   onCountryHover: (country: CountryData | null, position: { x: number; y: number } | null) => void;
 }
 
-// Simplified world map paths - focusing on countries with data
-const countryPaths: Record<string, string> = {
-  ETH: 'M 540 205 L 555 195 L 570 200 L 575 215 L 565 230 L 545 225 L 535 215 Z',
-  KEN: 'M 555 230 L 570 225 L 580 235 L 575 250 L 560 255 L 550 245 Z',
-  NGA: 'M 470 210 L 490 205 L 500 215 L 495 235 L 480 240 L 465 230 Z',
-  IND: 'M 640 160 L 680 150 L 700 165 L 695 200 L 670 220 L 640 210 L 630 180 Z',
-  BGD: 'M 695 175 L 710 170 L 715 185 L 705 195 L 695 190 Z',
-  COD: 'M 505 230 L 535 225 L 545 250 L 530 280 L 500 275 L 495 250 Z',
-  TZA: 'M 545 250 L 565 245 L 575 265 L 565 285 L 545 280 L 540 265 Z',
-  UGA: 'M 540 225 L 555 220 L 560 235 L 550 245 L 538 240 Z',
-  MOZ: 'M 555 280 L 570 275 L 580 300 L 565 320 L 550 310 L 548 290 Z',
-  MDG: 'M 590 295 L 605 285 L 615 300 L 610 325 L 595 330 L 585 315 Z',
-  PAK: 'M 620 145 L 645 140 L 655 155 L 645 175 L 625 175 L 615 160 Z',
-  AFG: 'M 620 130 L 645 125 L 655 140 L 645 155 L 625 155 L 615 145 Z',
-  YEM: 'M 575 190 L 600 185 L 610 195 L 600 210 L 580 210 L 570 200 Z',
-  HTI: 'M 260 190 L 275 185 L 280 195 L 275 205 L 262 205 L 258 198 Z',
-  SSD: 'M 530 205 L 550 200 L 555 215 L 545 230 L 525 225 L 520 215 Z',
-  BRA: 'M 290 250 L 340 230 L 360 260 L 350 310 L 310 330 L 280 300 L 275 270 Z',
-  PER: 'M 250 260 L 275 255 L 285 280 L 270 310 L 250 305 L 245 280 Z',
-  PHL: 'M 760 190 L 775 185 L 780 200 L 770 220 L 755 215 L 752 200 Z',
-  VNM: 'M 725 175 L 740 165 L 750 180 L 745 210 L 730 215 L 720 195 Z',
-  ZWE: 'M 535 295 L 555 290 L 560 305 L 550 320 L 535 315 L 530 305 Z',
-  ZMB: 'M 520 275 L 545 270 L 555 290 L 540 305 L 515 300 L 510 285 Z',
-  NPL: 'M 665 160 L 690 155 L 695 168 L 685 178 L 665 175 L 660 168 Z',
-  MMR: 'M 705 165 L 725 155 L 735 175 L 725 200 L 710 205 L 700 185 Z',
-  CMR: 'M 485 215 L 505 210 L 515 230 L 505 250 L 485 245 L 478 230 Z',
-  SOM: 'M 575 200 L 595 190 L 605 210 L 590 235 L 575 230 L 568 215 Z',
-  SDN: 'M 520 175 L 555 170 L 565 195 L 550 215 L 520 210 L 510 190 Z',
-  MWI: 'M 548 280 L 560 275 L 565 295 L 555 310 L 545 305 L 543 290 Z',
-  SEN: 'M 420 200 L 440 198 L 445 208 L 438 218 L 422 215 L 418 208 Z',
-  GHA: 'M 455 215 L 470 212 L 475 228 L 465 240 L 452 235 L 450 222 Z',
+const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
+
+// Map from numeric country codes to our ISO_A3 codes
+// This maps the Natural Earth/world-atlas numeric IDs to ISO 3166-1 alpha-3
+const numericToISO3: Record<string, string> = {
+  '231': 'ETH', // Ethiopia
+  '404': 'KEN', // Kenya
+  '566': 'NGA', // Nigeria
+  '356': 'IND', // India
+  '050': 'BGD', // Bangladesh
+  '180': 'COD', // DR Congo
+  '834': 'TZA', // Tanzania
+  '800': 'UGA', // Uganda
+  '508': 'MOZ', // Mozambique
+  '450': 'MDG', // Madagascar
+  '586': 'PAK', // Pakistan
+  '004': 'AFG', // Afghanistan
+  '887': 'YEM', // Yemen
+  '332': 'HTI', // Haiti
+  '728': 'SSD', // South Sudan
+  '076': 'BRA', // Brazil
+  '604': 'PER', // Peru
+  '608': 'PHL', // Philippines
+  '704': 'VNM', // Vietnam
+  '716': 'ZWE', // Zimbabwe
+  '894': 'ZMB', // Zambia
+  '524': 'NPL', // Nepal
+  '104': 'MMR', // Myanmar
+  '120': 'CMR', // Cameroon
+  '706': 'SOM', // Somalia
+  '729': 'SDN', // Sudan
+  '454': 'MWI', // Malawi
+  '686': 'SEN', // Senegal
+  '288': 'GHA', // Ghana
 };
 
 const needLevelColors: Record<NeedLevel, string> = {
-  critical: 'fill-need-critical hover:fill-need-critical/80',
-  high: 'fill-need-high hover:fill-need-high/80',
-  moderate: 'fill-need-moderate hover:fill-need-moderate/80',
-  low: 'fill-need-low hover:fill-need-low/80',
-  none: 'fill-need-none hover:fill-need-none/80',
+  critical: '#d96a3f',
+  high: '#db8a4d',
+  moderate: '#d4b86a',
+  low: '#9dc4a8',
+  none: '#d4d9d6',
 };
 
-export function WorldMap({ selectedCause, onCountrySelect, onCountryHover }: WorldMapProps) {
-  const [hoveredCountry, setHoveredCountry] = useState<string | null>(null);
+const defaultCountryColor = '#e8e5e0';
+const hoverCountryColor = '#d8d5d0';
+
+export const WorldMap = memo(function WorldMap({ 
+  selectedCause, 
+  onCountrySelect, 
+  onCountryHover 
+}: WorldMapProps) {
+  const [hoveredCountryId, setHoveredCountryId] = useState<string | null>(null);
+
+  const getISOCode = useCallback((geo: any): string | null => {
+    // Try different property names used by various topojson sources
+    const props = geo.properties || {};
+    const id = geo.id;
+    
+    // First check if we have a direct ISO_A3 property
+    if (props.ISO_A3 && countries[props.ISO_A3]) {
+      return props.ISO_A3;
+    }
+    
+    // Check numeric ID mapping
+    if (id && numericToISO3[id]) {
+      return numericToISO3[id];
+    }
+    
+    // Try padded numeric ID
+    const paddedId = String(id).padStart(3, '0');
+    if (numericToISO3[paddedId]) {
+      return numericToISO3[paddedId];
+    }
+    
+    return null;
+  }, []);
+
+  const getCountryColor = useCallback(
+    (geo: any, isHovered: boolean) => {
+      const isoCode = getISOCode(geo);
+      if (!isoCode) {
+        return isHovered ? hoverCountryColor : defaultCountryColor;
+      }
+      const country = countries[isoCode];
+      if (!country) {
+        return isHovered ? hoverCountryColor : defaultCountryColor;
+      }
+      const needLevel = country.causeData[selectedCause].needLevel;
+      return needLevelColors[needLevel];
+    },
+    [selectedCause, getISOCode]
+  );
 
   const handleMouseEnter = useCallback(
-    (countryId: string, e: React.MouseEvent) => {
-      setHoveredCountry(countryId);
-      const country = countries[countryId];
-      if (country) {
-        onCountryHover(country, { x: e.clientX, y: e.clientY });
+    (geo: any, e: React.MouseEvent) => {
+      const isoCode = getISOCode(geo);
+      setHoveredCountryId(geo.rsmKey);
+      if (isoCode) {
+        const country = countries[isoCode];
+        if (country) {
+          onCountryHover(country, { x: e.clientX, y: e.clientY });
+        }
       }
     },
-    [onCountryHover]
+    [onCountryHover, getISOCode]
   );
 
   const handleMouseMove = useCallback(
-    (countryId: string, e: React.MouseEvent) => {
-      const country = countries[countryId];
-      if (country) {
-        onCountryHover(country, { x: e.clientX, y: e.clientY });
+    (geo: any, e: React.MouseEvent) => {
+      const isoCode = getISOCode(geo);
+      if (isoCode) {
+        const country = countries[isoCode];
+        if (country) {
+          onCountryHover(country, { x: e.clientX, y: e.clientY });
+        }
       }
     },
-    [onCountryHover]
+    [onCountryHover, getISOCode]
   );
 
   const handleMouseLeave = useCallback(() => {
-    setHoveredCountry(null);
+    setHoveredCountryId(null);
     onCountryHover(null, null);
   }, [onCountryHover]);
 
   const handleClick = useCallback(
-    (countryId: string) => {
-      const country = countries[countryId];
-      if (country) {
-        onCountrySelect(country);
-        onCountryHover(null, null);
+    (geo: any) => {
+      const isoCode = getISOCode(geo);
+      if (isoCode) {
+        const country = countries[isoCode];
+        if (country) {
+          onCountrySelect(country);
+          onCountryHover(null, null);
+          setHoveredCountryId(null);
+        }
       }
     },
-    [onCountrySelect, onCountryHover]
+    [onCountrySelect, onCountryHover, getISOCode]
   );
 
   return (
-    <div className="w-full h-full flex items-center justify-center bg-background">
-      <svg
-        viewBox="0 0 900 450"
-        className="w-full h-full max-w-6xl"
-        style={{ maxHeight: 'calc(100vh - 120px)' }}
-      >
-        {/* Background */}
-        <rect x="0" y="0" width="900" height="450" className="fill-muted/30" />
+    <div className="w-full h-full flex flex-col">
+      <div className="flex-1 relative">
+        <ComposableMap
+          projection="geoMercator"
+          projectionConfig={{
+            scale: 140,
+            center: [20, 15],
+          }}
+          className="w-full h-full"
+          style={{ width: '100%', height: '100%' }}
+        >
+          <ZoomableGroup>
+            <Geographies geography={geoUrl}>
+              {({ geographies }) =>
+                geographies.map((geo) => {
+                  const isoCode = getISOCode(geo);
+                  const isHovered = hoveredCountryId === geo.rsmKey;
+                  const hasData = !!isoCode && !!countries[isoCode];
 
-        {/* Ocean styling */}
-        <defs>
-          <pattern id="ocean-pattern" patternUnits="userSpaceOnUse" width="20" height="20">
-            <rect width="20" height="20" className="fill-secondary/20" />
-          </pattern>
-        </defs>
-        <rect x="0" y="0" width="900" height="450" fill="url(#ocean-pattern)" />
+                  return (
+                    <Geography
+                      key={geo.rsmKey}
+                      geography={geo}
+                      fill={getCountryColor(geo, isHovered)}
+                      stroke="#fafaf8"
+                      strokeWidth={0.5}
+                      style={{
+                        default: {
+                          outline: 'none',
+                          transition: 'fill 200ms ease',
+                        },
+                        hover: {
+                          outline: 'none',
+                          cursor: hasData ? 'pointer' : 'default',
+                          fill: hasData 
+                            ? getCountryColor(geo, true) 
+                            : hoverCountryColor,
+                          filter: hasData ? 'brightness(0.92)' : 'none',
+                        },
+                        pressed: {
+                          outline: 'none',
+                        },
+                      }}
+                      onMouseEnter={(e) => handleMouseEnter(geo, e)}
+                      onMouseMove={(e) => handleMouseMove(geo, e)}
+                      onMouseLeave={handleMouseLeave}
+                      onClick={() => handleClick(geo)}
+                    />
+                  );
+                })
+              }
+            </Geographies>
+          </ZoomableGroup>
+        </ComposableMap>
+      </div>
 
-        {/* Simplified continent outlines */}
-        {/* Africa */}
-        <path
-          d="M 420 150 Q 520 120 580 160 Q 620 200 600 280 Q 560 360 520 350 Q 440 340 430 280 Q 410 220 420 150"
-          className="fill-muted/50 stroke-border stroke-[0.5]"
-        />
-        {/* Europe */}
-        <path
-          d="M 430 80 Q 500 60 550 80 Q 560 120 540 140 Q 490 150 450 140 Q 420 120 430 80"
-          className="fill-muted/50 stroke-border stroke-[0.5]"
-        />
-        {/* Asia */}
-        <path
-          d="M 560 80 Q 700 50 800 100 Q 820 180 780 250 Q 720 280 650 260 Q 600 220 570 160 Q 555 120 560 80"
-          className="fill-muted/50 stroke-border stroke-[0.5]"
-        />
-        {/* South America */}
-        <path
-          d="M 250 200 Q 320 180 360 240 Q 370 320 340 380 Q 290 400 260 360 Q 230 300 250 200"
-          className="fill-muted/50 stroke-border stroke-[0.5]"
-        />
-        {/* North America */}
-        <path
-          d="M 100 80 Q 200 50 300 80 Q 350 120 340 180 Q 280 200 200 180 Q 120 150 100 80"
-          className="fill-muted/50 stroke-border stroke-[0.5]"
-        />
-        {/* Australia */}
-        <path
-          d="M 760 300 Q 820 290 850 320 Q 860 360 830 380 Q 780 390 760 360 Q 750 330 760 300"
-          className="fill-muted/50 stroke-border stroke-[0.5]"
-        />
-
-        {/* Country paths with data */}
-        {Object.entries(countryPaths).map(([countryId, path]) => {
-          const country = countries[countryId];
-          if (!country) return null;
-
-          const needLevel = country.causeData[selectedCause].needLevel;
-          const isHovered = hoveredCountry === countryId;
-
-          return (
-            <path
-              key={countryId}
-              d={path}
-              className={cn(
-                'cursor-pointer transition-all duration-200 stroke-background stroke-[0.5]',
-                needLevelColors[needLevel],
-                isHovered && 'stroke-foreground stroke-[1.5]'
-              )}
-              onMouseEnter={(e) => handleMouseEnter(countryId, e)}
-              onMouseMove={(e) => handleMouseMove(countryId, e)}
-              onMouseLeave={handleMouseLeave}
-              onClick={() => handleClick(countryId)}
-            />
-          );
-        })}
-
-        {/* Legend */}
-        <g transform="translate(30, 380)">
-          <text className="fill-muted-foreground text-[10px] font-medium">Need Level</text>
-          <g transform="translate(0, 15)">
-            <rect x="0" y="0" width="12" height="12" rx="2" className="fill-need-critical" />
-            <text x="18" y="10" className="fill-muted-foreground text-[9px]">Critical</text>
-          </g>
-          <g transform="translate(60, 15)">
-            <rect x="0" y="0" width="12" height="12" rx="2" className="fill-need-high" />
-            <text x="18" y="10" className="fill-muted-foreground text-[9px]">High</text>
-          </g>
-          <g transform="translate(105, 15)">
-            <rect x="0" y="0" width="12" height="12" rx="2" className="fill-need-moderate" />
-            <text x="18" y="10" className="fill-muted-foreground text-[9px]">Moderate</text>
-          </g>
-          <g transform="translate(170, 15)">
-            <rect x="0" y="0" width="12" height="12" rx="2" className="fill-need-low" />
-            <text x="18" y="10" className="fill-muted-foreground text-[9px]">Low</text>
-          </g>
-        </g>
-      </svg>
+      {/* Legend */}
+      <div className="flex items-center justify-center gap-6 py-4 bg-background border-t border-border">
+        <span className="text-sm font-medium text-muted-foreground">Need Level:</span>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1.5">
+            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: needLevelColors.critical }} />
+            <span className="text-xs text-muted-foreground">Critical</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: needLevelColors.high }} />
+            <span className="text-xs text-muted-foreground">High</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: needLevelColors.moderate }} />
+            <span className="text-xs text-muted-foreground">Moderate</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: needLevelColors.low }} />
+            <span className="text-xs text-muted-foreground">Low</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
-}
+});

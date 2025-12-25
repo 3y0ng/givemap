@@ -158,53 +158,51 @@ export const WorldMap = memo(function WorldMap({
 
   return (
     <div className="w-full h-full flex flex-col">
-      {/* Zoom Controls Bar */}
-      <div className="glass-panel border-b border-border/30 px-4 py-2 flex items-center justify-center gap-3 z-10">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleZoomOut}
-          disabled={zoom <= MIN_ZOOM}
-          className="h-8 w-8 text-muted-foreground hover:text-foreground"
-        >
-          <Minus className="h-4 w-4" />
-        </Button>
-        
-        <div className="w-40">
-          <Slider
-            value={[zoom]}
-            onValueChange={(value) => setZoom(value[0])}
-            min={MIN_ZOOM}
-            max={MAX_ZOOM}
-            step={0.1}
-            className="cursor-pointer"
-          />
-        </div>
-        
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleZoomIn}
-          disabled={zoom >= MAX_ZOOM}
-          className="h-8 w-8 text-muted-foreground hover:text-foreground"
-        >
-          <Plus className="h-4 w-4" />
-        </Button>
-        
-        <div className="w-px h-5 bg-border/50 mx-1" />
-        
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleReset}
-          className="h-8 w-8 text-muted-foreground hover:text-foreground"
-          title="Reset view"
-        >
-          <RotateCcw className="h-4 w-4" />
-        </Button>
-      </div>
-
       <div className="flex-1 relative animate-map-enter">
+        {/* Zoom Controls - Bottom Right */}
+        <div className="absolute bottom-6 right-6 z-10 flex flex-col gap-1">
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={handleZoomIn}
+            disabled={zoom >= MAX_ZOOM}
+            className="glass-panel h-10 w-10 shadow-md hover:shadow-lg transition-shadow"
+          >
+            <Plus className="h-4 w-4" />
+          </Button>
+          
+          <div className="glass-panel px-2 py-3 flex flex-col items-center">
+            <Slider
+              value={[zoom]}
+              onValueChange={(value) => setZoom(value[0])}
+              min={MIN_ZOOM}
+              max={MAX_ZOOM}
+              step={0.1}
+              orientation="vertical"
+              className="h-24 cursor-pointer"
+            />
+          </div>
+          
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={handleZoomOut}
+            disabled={zoom <= MIN_ZOOM}
+            className="glass-panel h-10 w-10 shadow-md hover:shadow-lg transition-shadow"
+          >
+            <Minus className="h-4 w-4" />
+          </Button>
+          
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={handleReset}
+            className="glass-panel h-10 w-10 shadow-md hover:shadow-lg transition-shadow mt-2"
+            title="Reset view"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </Button>
+        </div>
         <ComposableMap
           projection="geoMercator"
           projectionConfig={{

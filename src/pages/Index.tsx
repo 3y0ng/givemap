@@ -1,13 +1,80 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState, useCallback } from 'react';
+import { Header } from '@/components/Header';
+import { WorldMap } from '@/components/WorldMap';
+import { CountryTooltip } from '@/components/CountryTooltip';
+import { CountryPanel } from '@/components/CountryPanel';
+import type { CauseId } from '@/data/causes';
+import type { CountryData } from '@/data/countries';
 
 const Index = () => {
+  const [selectedCause, setSelectedCause] = useState<CauseId>('water');
+  const [selectedCountry, setSelectedCountry] = useState<CountryData | null>(null);
+  const [hoveredCountry, setHoveredCountry] = useState<CountryData | null>(null);
+  const [tooltipPosition, setTooltipPosition] = useState<{ x: number; y: number } | null>(null);
+
+  const handleCountryHover = useCallback(
+    (country: CountryData | null, position: { x: number; y: number } | null) => {
+      setHoveredCountry(country);
+      setTooltipPosition(position);
+    },
+    []
+  );
+
+  const handleCountrySelect = useCallback((country: CountryData | null) => {
+    setSelectedCountry(country);
+    setHoveredCountry(null);
+    setTooltipPosition(null);
+  }, []);
+
+  const handleClosePanel = useCallback(() => {
+    setSelectedCountry(null);
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <>
+      {/* SEO Meta Tags */}
+      <title>GiveMap - Find Trusted Ways to Help | Charity Donation Guide</title>
+      <meta
+        name="description"
+        content="Explore global needs through an interactive map and discover vetted charitable organizations. Make informed donations to causes like clean water and education access."
+      />
+
+      <div className="min-h-screen bg-background">
+        <Header selectedCause={selectedCause} onCauseChange={setSelectedCause} />
+
+        <main className="pt-[73px] h-screen">
+          <WorldMap
+            selectedCause={selectedCause}
+            onCountrySelect={handleCountrySelect}
+            onCountryHover={handleCountryHover}
+          />
+        </main>
+
+        {/* Country Tooltip */}
+        {hoveredCountry && tooltipPosition && !selectedCountry && (
+          <CountryTooltip
+            country={hoveredCountry}
+            cause={selectedCause}
+            position={tooltipPosition}
+          />
+        )}
+
+        {/* Country Side Panel */}
+        {selectedCountry && (
+          <>
+            <div
+              className="fixed inset-0 bg-foreground/10 z-30"
+              onClick={handleClosePanel}
+            />
+            <CountryPanel
+              country={selectedCountry}
+              cause={selectedCause}
+              onClose={handleClosePanel}
+            />
+          </>
+        )}
       </div>
-    </div>
+    </>
   );
 };
 

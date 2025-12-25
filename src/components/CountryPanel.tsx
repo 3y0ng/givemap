@@ -4,6 +4,8 @@ import type { CountryData } from '@/data/countries';
 import { causes } from '@/data/causes';
 import { getOrganizationsForCountryAndCause } from '@/data/organizations';
 import { OrganizationCard } from './OrganizationCard';
+import { StorySnippet } from './StorySnippet';
+import { ImpactCalculator } from './ImpactCalculator';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -61,6 +63,13 @@ export function CountryPanel({ country, cause, onClose }: CountryPanelProps) {
           {needLevelLabels[causeData.needLevel]}
         </div>
 
+        {/* Story Snippet - Human connection first */}
+        {causeData.story && (
+          <div className="mb-6">
+            <StorySnippet story={causeData.story} />
+          </div>
+        )}
+
         {/* Description */}
         <p className="text-foreground leading-relaxed mb-6">
           {causeData.description}
@@ -86,12 +95,22 @@ export function CountryPanel({ country, cause, onClose }: CountryPanelProps) {
         </div>
 
         {/* Why It Matters */}
-        <div className="bg-secondary/50 rounded-lg p-4 mb-8">
+        <div className="bg-secondary/50 rounded-lg p-4 mb-6">
           <p className="text-sm font-medium text-foreground mb-1">Why this matters</p>
           <p className="text-sm text-muted-foreground leading-relaxed">
             {causeData.whyItMatters}
           </p>
         </div>
+
+        {/* Impact Calculator - Show what donations can achieve */}
+        {causeData.impactExamples && causeData.impactExamples.length > 0 && (
+          <div className="mb-8">
+            <ImpactCalculator 
+              impactExamples={causeData.impactExamples} 
+              causeName={causeInfo.name} 
+            />
+          </div>
+        )}
 
         {/* Organizations */}
         <div>

@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { Target, Flame, Award, ChevronRight } from 'lucide-react';
+import { Target, Award, ChevronRight } from 'lucide-react';
 import type { MissionProgress } from '@/hooks/useMissionProgress';
 import { getUnlockedAchievements, achievements } from '@/data/achievements';
 import { countries } from '@/data/countries';
@@ -44,18 +44,6 @@ export const MissionHUD = memo(function MissionHUD({ progress }: MissionHUDProps
           </div>
         </div>
 
-        {/* Streak Counter */}
-        {progress.currentStreak > 0 && (
-          <div className="tactical-panel px-3 py-2 flex items-center gap-2">
-            <Flame className={`h-4 w-4 ${progress.currentStreak >= 3 ? 'text-accent' : 'text-muted-foreground'}`} />
-            <div className="flex flex-col">
-              <span className="stat-label">Streak</span>
-              <span className="font-mono text-sm font-semibold text-foreground">
-                Day {progress.currentStreak}
-              </span>
-            </div>
-          </div>
-        )}
 
         {/* Achievements Button */}
         <button

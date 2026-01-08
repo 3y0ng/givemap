@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         sans: ['DM Sans', 'system-ui', 'sans-serif'],
         serif: ['Newsreader', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -72,6 +73,11 @@ export default {
           water: "hsl(var(--cause-water))",
           education: "hsl(var(--cause-education))",
         },
+        // Tactical theme specific
+        tactical: {
+          cyan: "hsl(185 70% 45%)",
+          glow: "hsl(185 75% 55%)",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -84,6 +90,7 @@ export default {
         'soft-lg': 'var(--shadow-lg)',
         'glow': 'var(--shadow-glow)',
         'glass': 'var(--glass-shadow)',
+        'tactical': '0 0 20px hsl(185 70% 45% / 0.3)',
       },
       transitionDuration: {
         'base': '200ms',
@@ -100,12 +107,27 @@ export default {
           to: { height: "0" },
         },
         "pulse-soft": {
-          "0%, 100%": { opacity: "0.9" },
+          "0%, 100%": { opacity: "0.85" },
           "50%": { opacity: "1" },
         },
         "float": {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-4px)" },
+        },
+        "glow-pulse": {
+          "0%, 100%": { 
+            boxShadow: "0 0 10px hsl(185 70% 50% / 0.3)",
+            borderColor: "hsl(185 70% 50% / 0.3)",
+          },
+          "50%": { 
+            boxShadow: "0 0 20px hsl(185 70% 50% / 0.5)",
+            borderColor: "hsl(185 70% 50% / 0.5)",
+          },
+        },
+        "data-stream": {
+          "0%": { opacity: "0.3" },
+          "50%": { opacity: "1" },
+          "100%": { opacity: "0.3" },
         },
       },
       animation: {
@@ -113,6 +135,8 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
         "pulse-soft": "pulse-soft 3s ease-in-out infinite",
         "float": "float 4s ease-in-out infinite",
+        "glow-pulse": "glow-pulse 2s ease-in-out infinite",
+        "data-stream": "data-stream 2s ease-in-out infinite",
       },
     },
   },

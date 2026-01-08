@@ -30,16 +30,17 @@ const numericToISO3: Record<string, string> = {
   '729': 'SDN', '454': 'MWI', '686': 'SEN', '288': 'GHA',
 };
 
+// Tactical color scheme for map
 const needLevelColors: Record<NeedLevel, string> = {
-  critical: '#d96a3f',
-  high: '#db8a4d',
-  moderate: '#d4b86a',
-  low: '#9dc4a8',
-  none: '#c8cdc9',
+  critical: '#ef4444',  // Red alert
+  high: '#f97316',      // Orange warning
+  moderate: '#eab308',  // Yellow caution
+  low: '#22c55e',       // Green stable
+  none: '#475569',      // Slate unknown
 };
 
-const defaultCountryColor = '#e8e2d5';
-const hoverCountryColor = '#ddd7ca';
+const defaultCountryColor = '#1e293b';  // Dark slate for untracked
+const hoverCountryColor = '#334155';    // Lighter slate on hover
 
 const DEFAULT_CENTER: [number, number] = [20, 15];
 const DEFAULT_ZOOM = 1;
@@ -234,14 +235,14 @@ export const WorldMap = memo(function WorldMap({
                       key={geo.rsmKey}
                       geography={geo}
                       fill={getCountryColor(geo, isHovered)}
-                      stroke="#fafaf8"
-                      strokeWidth={0.5}
+                      stroke="#0f172a"
+                      strokeWidth={0.4}
                       className={isCritical ? 'critical-pulse' : ''}
                       style={{
                         default: {
                           outline: 'none',
                           transition: 'all 250ms ease-out',
-                          filter: isCritical ? 'drop-shadow(0 0 4px hsl(18 70% 50% / 0.3))' : 'none',
+                          filter: isCritical ? 'drop-shadow(0 0 6px rgba(239, 68, 68, 0.5))' : 'none',
                         },
                         hover: {
                           outline: 'none',
@@ -250,9 +251,9 @@ export const WorldMap = memo(function WorldMap({
                             ? getCountryColor(geo, true) 
                             : hoverCountryColor,
                           filter: hasData 
-                            ? 'brightness(0.92) drop-shadow(0 0 8px hsl(175 45% 32% / 0.35))' 
+                            ? 'brightness(1.15) drop-shadow(0 0 12px hsl(185 70% 50% / 0.5))' 
                             : 'none',
-                          transform: hasData ? 'scale(1.005)' : 'none',
+                          transform: hasData ? 'scale(1.01)' : 'none',
                           transformOrigin: 'center',
                         },
                         pressed: {

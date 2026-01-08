@@ -1,4 +1,4 @@
-import { X, AlertCircle } from 'lucide-react';
+import { X, AlertTriangle, Target, FileText, Users } from 'lucide-react';
 import type { CauseId } from '@/data/causes';
 import type { CountryData } from '@/data/countries';
 import { causes } from '@/data/causes';
@@ -16,11 +16,11 @@ interface CountryPanelProps {
 }
 
 const needLevelLabels = {
-  critical: 'Critical need',
-  high: 'High need',
-  moderate: 'Moderate need',
-  low: 'Lower need',
-  none: 'Data unavailable',
+  critical: 'Critical Alert',
+  high: 'High Priority',
+  moderate: 'Moderate',
+  low: 'Low Priority',
+  none: 'Data Unavailable',
 };
 
 export function CountryPanel({ country, cause, onClose }: CountryPanelProps) {
@@ -31,10 +31,13 @@ export function CountryPanel({ country, cause, onClose }: CountryPanelProps) {
   return (
     <div className="fixed right-0 top-0 h-full w-full max-w-md glass-panel z-40 animate-slide-in-right overflow-hidden flex flex-col">
       {/* Header */}
-      <div className="flex items-center justify-between p-6 border-b border-border/50 animate-fade-in-up [animation-fill-mode:both]">
+      <div className="flex items-center justify-between p-5 border-b border-border/50 animate-fade-in-up [animation-fill-mode:both]">
         <div>
+          <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono mb-1">
+            Mission Briefing
+          </p>
           <h2 className="text-xl font-semibold text-foreground">{country.name}</h2>
-          <p className="text-sm text-muted-foreground mt-0.5">{causeInfo.name}</p>
+          <p className="text-xs text-muted-foreground mt-0.5 font-mono uppercase tracking-wider">{causeInfo.name} Operations</p>
         </div>
         <Button
           variant="ghost"
@@ -47,64 +50,75 @@ export function CountryPanel({ country, cause, onClose }: CountryPanelProps) {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto p-6">
-        {/* Need Level Badge */}
+      <div className="flex-1 overflow-y-auto p-5">
+        {/* Status Badge */}
         <div
           className={cn(
-            'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium mb-6 animate-fade-in-up stagger-1 [animation-fill-mode:both]',
-            causeData.needLevel === 'critical' && 'bg-need-critical/15 text-need-critical',
-            causeData.needLevel === 'high' && 'bg-need-high/15 text-need-high',
-            causeData.needLevel === 'moderate' && 'bg-need-moderate/15 text-need-moderate',
-            causeData.needLevel === 'low' && 'bg-need-low/15 text-need-low',
-            causeData.needLevel === 'none' && 'bg-muted text-muted-foreground'
+            'inline-flex items-center gap-2 px-3 py-1.5 rounded border text-xs font-mono uppercase tracking-wider mb-5 animate-fade-in-up stagger-1 [animation-fill-mode:both]',
+            causeData.needLevel === 'critical' && 'bg-need-critical/10 text-need-critical border-need-critical/30',
+            causeData.needLevel === 'high' && 'bg-need-high/10 text-need-high border-need-high/30',
+            causeData.needLevel === 'moderate' && 'bg-need-moderate/10 text-need-moderate border-need-moderate/30',
+            causeData.needLevel === 'low' && 'bg-need-low/10 text-need-low border-need-low/30',
+            causeData.needLevel === 'none' && 'bg-muted text-muted-foreground border-border'
           )}
         >
-          <AlertCircle className="h-4 w-4" />
+          <AlertTriangle className="h-3.5 w-3.5" />
           {needLevelLabels[causeData.needLevel]}
         </div>
 
-        {/* Story Snippet - Human connection first */}
+        {/* Field Report (Story) */}
         {causeData.story && (
-          <div className="mb-6 animate-fade-in-up stagger-2 [animation-fill-mode:both]">
+          <div className="mb-5 animate-fade-in-up stagger-2 [animation-fill-mode:both]">
+            <div className="flex items-center gap-2 mb-2">
+              <FileText className="h-3.5 w-3.5 text-primary" />
+              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Field Report</p>
+            </div>
             <StorySnippet story={causeData.story} />
           </div>
         )}
 
-        {/* Description */}
-        <p className="text-foreground leading-relaxed mb-6 animate-fade-in-up stagger-3 [animation-fill-mode:both]">
-          {causeData.description}
-        </p>
+        {/* Situation Brief */}
+        <div className="mb-5 animate-fade-in-up stagger-3 [animation-fill-mode:both]">
+          <div className="flex items-center gap-2 mb-2">
+            <Target className="h-3.5 w-3.5 text-primary" />
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Situation Brief</p>
+          </div>
+          <p className="text-foreground leading-relaxed text-sm">
+            {causeData.description}
+          </p>
+        </div>
 
-        {/* Stats */}
-        <div className="space-y-4 mb-6">
-          <div className="bg-card/80 rounded-lg p-4 border border-border/50 animate-fade-in-up stagger-3 [animation-fill-mode:both] hover:shadow-soft-md transition-shadow">
-            <p className="stat-label mb-1">{causeInfo.statLabels.primary}</p>
-            <p className="stat-value">{causeData.stats.primary.value}</p>
-            <p className="text-xs text-muted-foreground mt-1">Source: {causeData.stats.primary.source}</p>
+        {/* Intel Data */}
+        <div className="space-y-3 mb-5">
+          <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Intel Data</p>
+          <div className="tactical-panel rounded-lg p-4 animate-fade-in-up stagger-3 [animation-fill-mode:both] hover:shadow-tactical transition-shadow">
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono mb-1">{causeInfo.statLabels.primary}</p>
+            <p className="text-lg font-semibold text-primary font-mono">{causeData.stats.primary.value}</p>
+            <p className="text-[10px] text-muted-foreground mt-1 font-mono">Source: {causeData.stats.primary.source}</p>
           </div>
-          <div className="bg-card/80 rounded-lg p-4 border border-border/50 animate-fade-in-up stagger-4 [animation-fill-mode:both] hover:shadow-soft-md transition-shadow">
-            <p className="stat-label mb-1">{causeInfo.statLabels.secondary}</p>
-            <p className="stat-value">{causeData.stats.secondary.value}</p>
-            <p className="text-xs text-muted-foreground mt-1">Source: {causeData.stats.secondary.source}</p>
+          <div className="tactical-panel rounded-lg p-4 animate-fade-in-up stagger-4 [animation-fill-mode:both] hover:shadow-tactical transition-shadow">
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono mb-1">{causeInfo.statLabels.secondary}</p>
+            <p className="text-lg font-semibold text-primary font-mono">{causeData.stats.secondary.value}</p>
+            <p className="text-[10px] text-muted-foreground mt-1 font-mono">Source: {causeData.stats.secondary.source}</p>
           </div>
-          <div className="bg-card/80 rounded-lg p-4 border border-border/50 animate-fade-in-up stagger-5 [animation-fill-mode:both] hover:shadow-soft-md transition-shadow">
-            <p className="stat-label mb-1">{causeInfo.statLabels.tertiary}</p>
-            <p className="stat-value">{causeData.stats.tertiary.value}</p>
-            <p className="text-xs text-muted-foreground mt-1">Source: {causeData.stats.tertiary.source}</p>
+          <div className="tactical-panel rounded-lg p-4 animate-fade-in-up stagger-5 [animation-fill-mode:both] hover:shadow-tactical transition-shadow">
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono mb-1">{causeInfo.statLabels.tertiary}</p>
+            <p className="text-lg font-semibold text-primary font-mono">{causeData.stats.tertiary.value}</p>
+            <p className="text-[10px] text-muted-foreground mt-1 font-mono">Source: {causeData.stats.tertiary.source}</p>
           </div>
         </div>
 
-        {/* Why It Matters */}
-        <div className="bg-secondary/40 rounded-lg p-4 mb-6 animate-fade-in-up [animation-fill-mode:both]" style={{ animationDelay: '300ms' }}>
-          <p className="text-sm font-medium text-foreground mb-1">Why this matters</p>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+        {/* Strategic Importance */}
+        <div className="bg-secondary/40 rounded-lg p-4 mb-5 border border-primary/10 animate-fade-in-up [animation-fill-mode:both]" style={{ animationDelay: '300ms' }}>
+          <p className="text-[10px] uppercase tracking-widest text-primary font-mono mb-2">Strategic Importance</p>
+          <p className="text-sm text-foreground leading-relaxed">
             {causeData.whyItMatters}
           </p>
         </div>
 
-        {/* Impact Calculator - Show what donations can achieve */}
+        {/* Impact Calculator */}
         {causeData.impactExamples && causeData.impactExamples.length > 0 && (
-          <div className="mb-8 animate-fade-in-up [animation-fill-mode:both]" style={{ animationDelay: '350ms' }}>
+          <div className="mb-6 animate-fade-in-up [animation-fill-mode:both]" style={{ animationDelay: '350ms' }}>
             <ImpactCalculator 
               impactExamples={causeData.impactExamples} 
               causeName={causeInfo.name} 
@@ -112,11 +126,12 @@ export function CountryPanel({ country, cause, onClose }: CountryPanelProps) {
           </div>
         )}
 
-        {/* Organizations */}
+        {/* Allied Organizations */}
         <div className="animate-fade-in-up [animation-fill-mode:both]" style={{ animationDelay: '400ms' }}>
-          <h3 className="text-sm font-semibold text-foreground mb-4">
-            Vetted organizations working here
-          </h3>
+          <div className="flex items-center gap-2 mb-4">
+            <Users className="h-3.5 w-3.5 text-primary" />
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Allied Organizations</p>
+          </div>
           {organizations.length > 0 ? (
             <div className="space-y-3">
               {organizations.map((org, index) => (
@@ -130,8 +145,8 @@ export function CountryPanel({ country, cause, onClose }: CountryPanelProps) {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">
-              No vetted organizations found for this region. Check back soon.
+            <p className="text-sm text-muted-foreground font-mono">
+              No allied organizations currently deployed. Intel pending.
             </p>
           )}
         </div>

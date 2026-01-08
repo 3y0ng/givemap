@@ -16,6 +16,7 @@ interface WorldMapProps {
   selectedCause: CauseId;
   onCountrySelect: (country: CountryData | null) => void;
   onCountryHover: (country: CountryData | null, position: { x: number; y: number } | null) => void;
+  exploredCountries?: string[];
 }
 
 const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
@@ -50,7 +51,8 @@ const MAX_ZOOM = 8;
 export const WorldMap = memo(function WorldMap({ 
   selectedCause, 
   onCountrySelect, 
-  onCountryHover 
+  onCountryHover,
+  exploredCountries = [],
 }: WorldMapProps) {
   const [hoveredCountryId, setHoveredCountryId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(DEFAULT_ZOOM);
@@ -229,42 +231,48 @@ export const WorldMap = memo(function WorldMap({
                   const country = isoCode ? countries[isoCode] : null;
                   const needLevel = country?.causeData[selectedCause]?.needLevel;
                   const isCritical = needLevel === 'critical';
+                  const isExplored = isoCode ? exploredCountries.includes(isoCode) : false;
 
                   return (
-                    <Geography
-                      key={geo.rsmKey}
-                      geography={geo}
-                      fill={getCountryColor(geo, isHovered)}
-                      stroke="#0f172a"
-                      strokeWidth={0.4}
-                      className={isCritical ? 'critical-pulse' : ''}
-                      style={{
-                        default: {
-                          outline: 'none',
-                          transition: 'all 250ms ease-out',
-                          filter: isCritical ? 'drop-shadow(0 0 6px rgba(239, 68, 68, 0.5))' : 'none',
-                        },
-                        hover: {
-                          outline: 'none',
-                          cursor: hasData ? 'pointer' : 'default',
-                          fill: hasData 
-                            ? getCountryColor(geo, true) 
-                            : hoverCountryColor,
-                          filter: hasData 
-                            ? 'brightness(1.15) drop-shadow(0 0 12px hsl(185 70% 50% / 0.5))' 
-                            : 'none',
-                          transform: hasData ? 'scale(1.01)' : 'none',
-                          transformOrigin: 'center',
-                        },
-                        pressed: {
-                          outline: 'none',
-                        },
-                      }}
-                      onMouseEnter={(e) => handleMouseEnter(geo, e)}
-                      onMouseMove={(e) => handleMouseMove(geo, e)}
-                      onMouseLeave={handleMouseLeave}
-                      onClick={() => handleClick(geo)}
-                    />
+                    <g key={geo.rsmKey}>
+                      <Geography
+                        geography={geo}
+                        fill={getCountryColor(geo, isHovered)}
+                        stroke={isExplored ? '#22d3ee' : '#0f172a'}
+                        strokeWidth={isExplored ? 0.8 : 0.4}
+                        className={isCritical ? 'critical-pulse' : ''}
+                        style={{
+                          default: {
+                            outline: 'none',
+                            transition: 'all 250ms ease-out',
+                            filter: isCritical 
+                              ? 'drop-shadow(0 0 6px rgba(239, 68, 68, 0.5))' 
+                              : isExplored 
+                                ? 'drop-shadow(0 0 4px rgba(34, 211, 238, 0.3))' 
+                                : 'none',
+                          },
+                          hover: {
+                            outline: 'none',
+                            cursor: hasData ? 'pointer' : 'default',
+                            fill: hasData 
+                              ? getCountryColor(geo, true) 
+                              : hoverCountryColor,
+                            filter: hasData 
+                              ? 'brightness(1.15) drop-shadow(0 0 12px hsl(185 70% 50% / 0.5))' 
+                              : 'none',
+                            transform: hasData ? 'scale(1.01)' : 'none',
+                            transformOrigin: 'center',
+                          },
+                          pressed: {
+                            outline: 'none',
+                          },
+                        }}
+                        onMouseEnter={(e) => handleMouseEnter(geo, e)}
+                        onMouseMove={(e) => handleMouseMove(geo, e)}
+                        onMouseLeave={handleMouseLeave}
+                        onClick={() => handleClick(geo)}
+                      />
+                    </g>
                   );
                 })
               }

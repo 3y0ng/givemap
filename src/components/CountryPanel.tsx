@@ -1,4 +1,5 @@
-import { X, AlertTriangle, Target, FileText, Users } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { X, AlertTriangle, Target, FileText, Users, CheckCircle } from 'lucide-react';
 import type { CauseId } from '@/data/causes';
 import type { CountryData } from '@/data/countries';
 import { causes } from '@/data/causes';
@@ -13,6 +14,9 @@ interface CountryPanelProps {
   country: CountryData;
   cause: CauseId;
   onClose: () => void;
+  onStoryRead?: (storyId: string) => void;
+  onOrgDiscovered?: (orgId: string) => void;
+  isStoryRead?: (storyId: string) => boolean;
 }
 
 const needLevelLabels = {
@@ -23,13 +27,54 @@ const needLevelLabels = {
   none: 'Data Unavailable',
 };
 
-export function CountryPanel({ country, cause, onClose }: CountryPanelProps) {
+export function CountryPanel({ 
+  country, 
+  cause, 
+  onClose,
+  onStoryRead,
+  onOrgDiscovered,
+  isStoryRead,
+}: CountryPanelProps) {
   const causeData = country.causeData[cause];
   const causeInfo = causes[cause];
   const organizations = getOrganizationsForCountryAndCause(country.id, cause);
+  const [showIntelCollected, setShowIntelCollected] = useState(false);
+
+  const storyId = causeData.story ? `${country.id}-${cause}-story` : null;
+  const storyAlreadyRead = storyId && isStoryRead ? isStoryRead(storyId) : false;
+
+  // Show intel collected animation on mount
+  useEffect(() => {
+    setShowIntelCollected(true);
+    const timer = setTimeout(() => setShowIntelCollected(false), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Track org discoveries
+  useEffect(() => {
+    if (onOrgDiscovered) {
+      organizations.forEach(org => onOrgDiscovered(org.id));
+    }
+  }, [organizations, onOrgDiscovered]);
+
+  const handleStoryRead = () => {
+    if (storyId && onStoryRead) {
+      onStoryRead(storyId);
+    }
+  };
 
   return (
     <div className="fixed right-0 top-0 h-full w-full max-w-md glass-panel z-40 animate-slide-in-right overflow-hidden flex flex-col">
+      {/* Intel Collected Toast */}
+      {showIntelCollected && (
+        <div className="absolute top-20 left-1/2 -translate-x-1/2 z-50 animate-fade-in">
+          <div className="tactical-panel px-4 py-2 flex items-center gap-2 text-primary">
+            <CheckCircle className="h-4 w-4" />
+            <span className="font-mono text-sm">+1 Intel Collected</span>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex items-center justify-between p-5 border-b border-border/50 animate-fade-in-up [animation-fill-mode:both]">
         <div>
@@ -69,11 +114,21 @@ export function CountryPanel({ country, cause, onClose }: CountryPanelProps) {
         {/* Field Report (Story) */}
         {causeData.story && (
           <div className="mb-5 animate-fade-in-up stagger-2 [animation-fill-mode:both]">
-            <div className="flex items-center gap-2 mb-2">
-              <FileText className="h-3.5 w-3.5 text-primary" />
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Field Report</p>
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <FileText className="h-3.5 w-3.5 text-primary" />
+                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Field Report</p>
+              </div>
+              {storyAlreadyRead && (
+                <span className="text-[10px] uppercase tracking-widest text-primary font-mono flex items-center gap-1">
+                  <CheckCircle className="h-3 w-3" />
+                  Filed
+                </span>
+              )}
             </div>
-            <StorySnippet story={causeData.story} />
+            <div onClick={handleStoryRead}>
+              <StorySnippet story={causeData.story} />
+            </div>
           </div>
         )}
 

@@ -248,8 +248,8 @@ export const WorldMap = memo(function WorldMap({
                             filter: isCritical 
                               ? 'drop-shadow(0 0 6px rgba(239, 68, 68, 0.5))' 
                               : isExplored 
-                                ? 'brightness(1.15)' 
-                                : 'brightness(0.85) saturate(0.9)',
+                                ? 'brightness(1.25) saturate(1.1)' 
+                                : 'brightness(0.65) saturate(0.7)',
                           },
                           hover: {
                             outline: 'none',

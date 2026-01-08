@@ -1,9 +1,14 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { Header } from '@/components/Header';
 import { WorldMap } from '@/components/WorldMap';
 import { CountryTooltip } from '@/components/CountryTooltip';
 import { CountryPanel } from '@/components/CountryPanel';
 import { FloatingLegend } from '@/components/FloatingLegend';
+import { MissionHUD } from '@/components/MissionHUD';
+import { ActivityFeed } from '@/components/ActivityFeed';
+import { AchievementToast } from '@/components/AchievementToast';
+import { useMissionProgress } from '@/hooks/useMissionProgress';
+import { getUnlockedAchievements, type Achievement } from '@/data/achievements';
 import type { CauseId } from '@/data/causes';
 import type { CountryData } from '@/data/countries';
 
@@ -12,6 +17,31 @@ const Index = () => {
   const [selectedCountry, setSelectedCountry] = useState<CountryData | null>(null);
   const [hoveredCountry, setHoveredCountry] = useState<CountryData | null>(null);
   const [tooltipPosition, setTooltipPosition] = useState<{ x: number; y: number } | null>(null);
+  const [newAchievement, setNewAchievement] = useState<Achievement | null>(null);
+  
+  const mission = useMissionProgress();
+  const previousUnlockedRef = useRef<Set<string>>(new Set());
+
+  // Track new achievement unlocks
+  useEffect(() => {
+    const currentUnlocked = getUnlockedAchievements(mission.progress);
+    const currentIds = new Set(currentUnlocked.map(a => a.id));
+    
+    // Find newly unlocked achievements
+    for (const achievement of currentUnlocked) {
+      if (!previousUnlockedRef.current.has(achievement.id)) {
+        setNewAchievement(achievement);
+        break;
+      }
+    }
+    
+    previousUnlockedRef.current = currentIds;
+  }, [mission.progress]);
+
+  // Track cause changes
+  useEffect(() => {
+    mission.investigateCause(selectedCause);
+  }, [selectedCause, mission.investigateCause]);
 
   const handleCountryHover = useCallback(
     (country: CountryData | null, position: { x: number; y: number } | null) => {
@@ -25,10 +55,19 @@ const Index = () => {
     setSelectedCountry(country);
     setHoveredCountry(null);
     setTooltipPosition(null);
-  }, []);
+    
+    // Track exploration
+    if (country) {
+      mission.exploreCountry(country.id);
+    }
+  }, [mission]);
 
   const handleClosePanel = useCallback(() => {
     setSelectedCountry(null);
+  }, []);
+
+  const handleDismissAchievement = useCallback(() => {
+    setNewAchievement(null);
   }, []);
 
   return (
@@ -48,10 +87,17 @@ const Index = () => {
             selectedCause={selectedCause}
             onCountrySelect={handleCountrySelect}
             onCountryHover={handleCountryHover}
+            exploredCountries={mission.progress.exploredCountries}
           />
           
           {/* Floating Legend */}
           <FloatingLegend className="absolute bottom-6 left-6 z-10" />
+          
+          {/* Mission HUD */}
+          <MissionHUD progress={mission.progress} />
+          
+          {/* Activity Feed */}
+          <ActivityFeed />
         </main>
 
         {/* Country Tooltip */}
@@ -74,8 +120,19 @@ const Index = () => {
               country={selectedCountry}
               cause={selectedCause}
               onClose={handleClosePanel}
+              onStoryRead={mission.readStory}
+              onOrgDiscovered={mission.discoverOrganization}
+              isStoryRead={mission.isStoryRead}
             />
           </>
+        )}
+
+        {/* Achievement Toast */}
+        {newAchievement && (
+          <AchievementToast 
+            achievement={newAchievement} 
+            onDismiss={handleDismissAchievement} 
+          />
         )}
       </div>
     </>

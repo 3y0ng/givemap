@@ -238,8 +238,8 @@ export const WorldMap = memo(function WorldMap({
                       <Geography
                         geography={geo}
                         fill={getCountryColor(geo, isHovered)}
-                        stroke={isExplored ? '#22d3ee' : '#0f172a'}
-                        strokeWidth={isExplored ? 0.8 : 0.4}
+                        stroke="#0f172a"
+                        strokeWidth={0.4}
                         className={isCritical ? 'critical-pulse' : ''}
                         style={{
                           default: {
@@ -248,7 +248,7 @@ export const WorldMap = memo(function WorldMap({
                             filter: isCritical 
                               ? 'drop-shadow(0 0 6px rgba(239, 68, 68, 0.5))' 
                               : isExplored 
-                                ? 'drop-shadow(0 0 4px rgba(34, 211, 238, 0.3))' 
+                                ? 'brightness(1.1)' 
                                 : 'none',
                           },
                           hover: {

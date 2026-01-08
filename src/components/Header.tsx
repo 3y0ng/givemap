@@ -1,4 +1,5 @@
-import { Crosshair, Radio } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Crosshair, Radio, Info } from 'lucide-react';
 import { CauseSelector } from './CauseSelector';
 import type { CauseId } from '@/data/causes';
 
@@ -33,15 +34,21 @@ export function Header({ selectedCause, onCauseChange }: HeaderProps) {
         {/* Center: Cause Selector */}
         <CauseSelector selectedCause={selectedCause} onCauseChange={onCauseChange} />
         
-        {/* Right: Data stream indicator */}
-        <div className="hidden md:flex items-center gap-3 text-muted-foreground">
-          <div className="flex items-center gap-2">
+        {/* Right: Data stream indicator + About link */}
+        <div className="flex items-center gap-3 text-muted-foreground">
+          <div className="hidden md:flex items-center gap-2">
             <Radio className="h-4 w-4 text-primary animate-pulse-soft" />
             <span className="text-[10px] uppercase tracking-widest font-mono">Data Stream Active</span>
           </div>
+          
+          <Link 
+            to="/about" 
+            className="flex items-center justify-center w-9 h-9 rounded-lg hover:bg-primary/10 transition-colors group"
+            title="About & Methodology"
+          >
+            <Info className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+          </Link>
         </div>
-        
-        <div className="md:hidden w-10" /> {/* Mobile spacer */}
       </div>
     </header>
   );

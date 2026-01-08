@@ -1,13 +1,14 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { Header } from '@/components/Header';
 import { WorldMap } from '@/components/WorldMap';
+import { CountryListView } from '@/components/CountryListView';
 import { CountryTooltip } from '@/components/CountryTooltip';
 import { CountryPanel } from '@/components/CountryPanel';
 import { FloatingLegend } from '@/components/FloatingLegend';
 import { MissionHUD } from '@/components/MissionHUD';
-
 import { AchievementToast } from '@/components/AchievementToast';
 import { useMissionProgress } from '@/hooks/useMissionProgress';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { getUnlockedAchievements, type Achievement } from '@/data/achievements';
 import type { CauseId } from '@/data/causes';
 import type { CountryData } from '@/data/countries';
@@ -20,6 +21,7 @@ const Index = () => {
   const [newAchievement, setNewAchievement] = useState<Achievement | null>(null);
   
   const mission = useMissionProgress();
+  const isMobile = useIsMobile();
   const previousUnlockedRef = useRef<Set<string>>(new Set());
 
   // Track new achievement unlocks
@@ -83,19 +85,28 @@ const Index = () => {
         <Header selectedCause={selectedCause} onCauseChange={setSelectedCause} />
 
         <main className="pt-[73px] h-screen relative">
-          <WorldMap
-            selectedCause={selectedCause}
-            onCountrySelect={handleCountrySelect}
-            onCountryHover={handleCountryHover}
-            exploredCountries={mission.progress.exploredCountries}
-          />
-          
-          {/* Floating Legend */}
-          <FloatingLegend className="absolute bottom-6 left-6 z-10" />
-          
-          {/* Mission HUD */}
-          <MissionHUD progress={mission.progress} />
-          
+          {isMobile ? (
+            <CountryListView
+              selectedCause={selectedCause}
+              onCountrySelect={handleCountrySelect}
+              exploredCountries={mission.progress.exploredCountries}
+            />
+          ) : (
+            <>
+              <WorldMap
+                selectedCause={selectedCause}
+                onCountrySelect={handleCountrySelect}
+                onCountryHover={handleCountryHover}
+                exploredCountries={mission.progress.exploredCountries}
+              />
+              
+              {/* Floating Legend */}
+              <FloatingLegend className="absolute bottom-6 left-6 z-10" />
+              
+              {/* Mission HUD */}
+              <MissionHUD progress={mission.progress} />
+            </>
+          )}
         </main>
 
         {/* Country Tooltip */}

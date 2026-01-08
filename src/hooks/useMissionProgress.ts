@@ -6,6 +6,7 @@ export interface MissionProgress {
   storiesRead: string[];
   causesInvestigated: CauseId[];
   organizationsDiscovered: string[];
+  savedOrganizations: string[];
   firstVisit: number;
   sessionCount: number;
   lastVisit: number;
@@ -20,6 +21,7 @@ const getInitialState = (): MissionProgress => ({
   storiesRead: [],
   causesInvestigated: [],
   organizationsDiscovered: [],
+  savedOrganizations: [],
   firstVisit: Date.now(),
   sessionCount: 1,
   lastVisit: Date.now(),
@@ -109,6 +111,30 @@ export function useMissionProgress() {
     });
   }, []);
 
+  const saveOrganization = useCallback((orgId: string) => {
+    setProgress(prev => {
+      if (prev.savedOrganizations.includes(orgId)) return prev;
+      return {
+        ...prev,
+        savedOrganizations: [...prev.savedOrganizations, orgId],
+      };
+    });
+  }, []);
+
+  const unsaveOrganization = useCallback((orgId: string) => {
+    setProgress(prev => {
+      if (!prev.savedOrganizations.includes(orgId)) return prev;
+      return {
+        ...prev,
+        savedOrganizations: prev.savedOrganizations.filter(id => id !== orgId),
+      };
+    });
+  }, []);
+
+  const isOrganizationSaved = useCallback((orgId: string) => {
+    return progress.savedOrganizations.includes(orgId);
+  }, [progress.savedOrganizations]);
+
   const isCountryExplored = useCallback((countryId: string) => {
     return progress.exploredCountries.includes(countryId);
   }, [progress.exploredCountries]);
@@ -123,6 +149,9 @@ export function useMissionProgress() {
     readStory,
     investigateCause,
     discoverOrganization,
+    saveOrganization,
+    unsaveOrganization,
+    isOrganizationSaved,
     isCountryExplored,
     isStoryRead,
   };

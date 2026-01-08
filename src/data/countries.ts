@@ -10,6 +10,11 @@ export interface CountryStat {
 export interface StoryData {
   name: string;
   text: string;
+  age?: number;
+  location?: string;
+  imageUrl?: string;
+  outcome?: string;
+  donationConnection?: string;
 }
 
 export interface ImpactExample {
@@ -49,8 +54,12 @@ export const countries: Record<string, CountryData> = {
         description: 'Rural communities travel hours to reach water sources that are often contaminated. Women and girls bear most of this burden.',
         whyItMatters: 'Clean water transforms communities—reducing disease, freeing time for education, and enabling economic growth.',
         story: {
-          name: 'Amara, 14',
-          text: 'Every morning before sunrise, I walk 3 hours to collect water for my family. I dream of becoming a nurse, but water collection leaves little time for school.'
+          name: 'Amara',
+          age: 14,
+          location: 'Oromia Region',
+          text: 'Every morning before sunrise, I walk 3 hours to collect water for my family. I dream of becoming a nurse, but water collection leaves little time for school.',
+          outcome: 'After a well was built in her village, Amara now attends school full-time and is top of her class in science.',
+          donationConnection: 'Donations funded the construction of a solar-powered well that now serves 300 families in her community.'
         },
         impactExamples: [
           { amount: 25, description: 'provide safe water access for one person for a year' },
@@ -68,8 +77,12 @@ export const countries: Record<string, CountryData> = {
         description: 'Millions of children lack access to schools, particularly in rural areas. Teacher shortages compound the challenge.',
         whyItMatters: 'Education is the foundation for breaking cycles of poverty and building resilient communities.',
         story: {
-          name: 'Desta, 11',
-          text: 'My school is a 2-hour walk away. Sometimes I miss class to help at home, but I love learning. My teacher says I could be anything if I keep studying.'
+          name: 'Desta',
+          age: 11,
+          location: 'Amhara Region',
+          text: 'My school is a 2-hour walk away. Sometimes I miss class to help at home, but I love learning. My teacher says I could be anything if I keep studying.',
+          outcome: 'A new school opened just 20 minutes from Desta\'s home. She hasn\'t missed a day since.',
+          donationConnection: 'Community donations helped build the school and fund teacher training programs.'
         },
         impactExamples: [
           { amount: 30, description: 'provide school supplies for one child for a year' },

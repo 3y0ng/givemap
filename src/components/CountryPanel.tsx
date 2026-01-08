@@ -5,7 +5,7 @@ import type { CountryData } from '@/data/countries';
 import { causes } from '@/data/causes';
 import { getOrganizationsForCountryAndCause } from '@/data/organizations';
 import { OrganizationCard } from './OrganizationCard';
-import { StorySnippet } from './StorySnippet';
+import { StoryCard } from './StoryCard';
 import { ImpactCalculator } from './ImpactCalculator';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -64,7 +64,7 @@ export function CountryPanel({
   };
 
   return (
-    <div className="fixed right-0 top-0 h-full w-full max-w-md glass-panel z-40 animate-slide-in-right overflow-hidden flex flex-col">
+    <div className="fixed right-0 top-0 h-full w-full md:max-w-md glass-panel z-40 animate-slide-in-right overflow-hidden flex flex-col">
       {/* Intel Collected Toast */}
       {showIntelCollected && (
         <div className="absolute top-20 left-1/2 -translate-x-1/2 z-50 animate-fade-in">
@@ -127,7 +127,7 @@ export function CountryPanel({
               )}
             </div>
             <div onClick={handleStoryRead}>
-              <StorySnippet story={causeData.story} />
+              <StoryCard story={causeData.story} countryName={country.name} />
             </div>
           </div>
         )}

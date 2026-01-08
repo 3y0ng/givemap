@@ -5,7 +5,7 @@ import { CountryTooltip } from '@/components/CountryTooltip';
 import { CountryPanel } from '@/components/CountryPanel';
 import { FloatingLegend } from '@/components/FloatingLegend';
 import { MissionHUD } from '@/components/MissionHUD';
-import { ActivityFeed } from '@/components/ActivityFeed';
+
 import { AchievementToast } from '@/components/AchievementToast';
 import { useMissionProgress } from '@/hooks/useMissionProgress';
 import { getUnlockedAchievements, type Achievement } from '@/data/achievements';
@@ -96,8 +96,6 @@ const Index = () => {
           {/* Mission HUD */}
           <MissionHUD progress={mission.progress} />
           
-          {/* Activity Feed */}
-          <ActivityFeed />
         </main>
 
         {/* Country Tooltip */}

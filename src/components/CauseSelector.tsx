@@ -15,7 +15,7 @@ const iconMap = {
 
 export function CauseSelector({ selectedCause, onCauseChange }: CauseSelectorProps) {
   return (
-    <div className="relative flex items-center gap-1 p-1.5 glass-panel rounded-xl animate-scale-in">
+    <div className="relative flex items-center gap-1 p-1 tactical-panel rounded-lg animate-scale-in border border-primary/20">
       {Object.values(causes).map((cause) => {
         const Icon = iconMap[cause.id];
         const isSelected = selectedCause === cause.id;
@@ -25,22 +25,22 @@ export function CauseSelector({ selectedCause, onCauseChange }: CauseSelectorPro
             key={cause.id}
             onClick={() => onCauseChange(cause.id)}
             className={cn(
-              'relative flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-300',
+              'relative flex items-center gap-2 px-4 py-2 rounded text-xs font-mono uppercase tracking-wider transition-all duration-300',
               isSelected
-                ? 'bg-primary text-primary-foreground shadow-glow'
-                : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
+                ? 'bg-primary text-primary-foreground shadow-tactical'
+                : 'text-muted-foreground hover:text-primary hover:bg-primary/10'
             )}
             aria-pressed={isSelected}
           >
             <Icon 
               className={cn(
-                'h-4 w-4 transition-transform duration-300',
+                'h-3.5 w-3.5 transition-transform duration-300',
                 isSelected && 'scale-110'
               )} 
             />
             <span>{cause.name}</span>
             {isSelected && (
-              <span className="absolute inset-0 rounded-lg bg-primary/10 animate-pulse-soft pointer-events-none" />
+              <span className="absolute inset-0 rounded bg-primary/5 animate-glow-pulse pointer-events-none" />
             )}
           </button>
         );

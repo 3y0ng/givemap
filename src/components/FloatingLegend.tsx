@@ -27,27 +27,35 @@ export const FloatingLegend = memo(function FloatingLegend({ className }: Floati
 
   return (
     <div className={cn(
-      'floating-legend animate-fade-in-up',
+      'floating-legend hud-bracket animate-fade-in-up',
       className
     )}>
-      <p className="text-xs font-medium text-muted-foreground mb-2.5">Need Level</p>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between mb-3">
+        <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Threat Level</p>
+        <div className="flex items-center gap-1.5">
+          <span className="status-indicator status-active" />
+          <span className="text-[9px] uppercase tracking-wider text-primary font-mono">Active</span>
+        </div>
+      </div>
+      <div className="flex items-center gap-4">
         {levels.map((level, index) => (
           <div 
             key={level} 
             className={cn(
-              'flex items-center gap-1.5 transition-transform duration-200 hover:scale-105 cursor-default',
+              'flex items-center gap-2 transition-all duration-200 hover:scale-105 cursor-default group',
               `stagger-${index + 1}`
             )}
           >
             <div 
               className={cn(
-                'w-3 h-3 rounded-sm shadow-sm',
+                'w-3 h-3 rounded-sm shadow-sm transition-shadow duration-200',
                 needLevelColors[level],
-                level === 'critical' && 'animate-pulse-soft'
+                level === 'critical' && 'animate-pulse-soft shadow-destructive/30'
               )} 
             />
-            <span className="text-xs text-muted-foreground">{needLevelLabels[level]}</span>
+            <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono group-hover:text-foreground transition-colors">
+              {needLevelLabels[level]}
+            </span>
           </div>
         ))}
       </div>

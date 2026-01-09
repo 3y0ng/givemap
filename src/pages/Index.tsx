@@ -9,6 +9,7 @@ import { FloatingLegend } from '@/components/FloatingLegend';
 import { MissionHUD } from '@/components/MissionHUD';
 import { AchievementToast } from '@/components/AchievementToast';
 import { MissionBriefing } from '@/components/MissionBriefing';
+import { TacticalOverlay } from '@/components/TacticalOverlay';
 import { useMissionProgress } from '@/hooks/useMissionProgress';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { getUnlockedAchievements, type Achievement } from '@/data/achievements';
@@ -89,6 +90,9 @@ const Index = () => {
       />
 
       <div className="min-h-screen ocean-bg">
+        {/* Tactical Overlay - subtle immersive elements */}
+        {!isMobile && <TacticalOverlay />}
+        
         <Header 
           selectedCause={selectedCause} 
           onCauseChange={setSelectedCause}

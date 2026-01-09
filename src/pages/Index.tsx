@@ -1,11 +1,12 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { Header } from '@/components/Header';
-import { WorldMap } from '@/components/WorldMap';
+import { WorldMap, MIN_ZOOM, MAX_ZOOM, type WorldMapHandle } from '@/components/WorldMap';
 import { CountryListView } from '@/components/CountryListView';
 import { CountryTooltip } from '@/components/CountryTooltip';
 import { CountryPanel } from '@/components/CountryPanel';
 import { MobileCountryPanel } from '@/components/MobileCountryPanel';
 import { FloatingLegend } from '@/components/FloatingLegend';
+import { ZoomControls } from '@/components/ZoomControls';
 import { MissionHUD } from '@/components/MissionHUD';
 import { AchievementToast } from '@/components/AchievementToast';
 import { MissionBriefing } from '@/components/MissionBriefing';
@@ -22,10 +23,12 @@ const Index = () => {
   const [hoveredCountry, setHoveredCountry] = useState<CountryData | null>(null);
   const [tooltipPosition, setTooltipPosition] = useState<{ x: number; y: number } | null>(null);
   const [newAchievement, setNewAchievement] = useState<Achievement | null>(null);
+  const [mapZoom, setMapZoom] = useState(1);
   
   const mission = useMissionProgress();
   const isMobile = useIsMobile();
   const previousUnlockedRef = useRef<Set<string>>(new Set());
+  const mapRef = useRef<WorldMapHandle>(null);
 
   // Track new achievement unlocks
   useEffect(() => {
@@ -110,14 +113,30 @@ const Index = () => {
           ) : (
             <>
               <WorldMap
+                ref={mapRef}
                 selectedCause={selectedCause}
                 onCountrySelect={handleCountrySelect}
                 onCountryHover={handleCountryHover}
                 exploredCountries={mission.progress.exploredCountries}
               />
               
-              {/* Floating Legend */}
+              {/* Floating Legend - Bottom Left */}
               <FloatingLegend className="absolute bottom-6 left-6 z-10" />
+              
+              {/* Zoom Controls - Bottom Right */}
+              <ZoomControls
+                zoom={mapRef.current?.zoom ?? mapZoom}
+                onZoomChange={(z) => {
+                  mapRef.current?.setZoom(z);
+                  setMapZoom(z);
+                }}
+                onZoomIn={() => mapRef.current?.zoomIn()}
+                onZoomOut={() => mapRef.current?.zoomOut()}
+                onReset={() => mapRef.current?.reset()}
+                minZoom={MIN_ZOOM}
+                maxZoom={MAX_ZOOM}
+                className="absolute bottom-6 right-6 z-10"
+              />
               
               {/* Mission HUD */}
               <MissionHUD progress={mission.progress} />

@@ -1,22 +1,27 @@
-import { useState, useCallback, memo } from 'react';
+import { useState, useCallback, memo, useImperativeHandle, forwardRef } from 'react';
 import {
   ComposableMap,
   Geographies,
   Geography,
   ZoomableGroup,
 } from 'react-simple-maps';
-import { Plus, Minus, RotateCcw } from 'lucide-react';
 import type { CauseId } from '@/data/causes';
 import type { CountryData, NeedLevel } from '@/data/countries';
 import { countries } from '@/data/countries';
-import { Button } from '@/components/ui/button';
-import { Slider } from '@/components/ui/slider';
 
 interface WorldMapProps {
   selectedCause: CauseId;
   onCountrySelect: (country: CountryData | null) => void;
   onCountryHover: (country: CountryData | null, position: { x: number; y: number } | null) => void;
   exploredCountries?: string[];
+}
+
+export interface WorldMapHandle {
+  zoom: number;
+  setZoom: (zoom: number) => void;
+  zoomIn: () => void;
+  zoomOut: () => void;
+  reset: () => void;
 }
 
 const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
@@ -86,15 +91,15 @@ const hoverCountryColor = '#334155';    // Lighter slate on hover
 
 const DEFAULT_CENTER: [number, number] = [20, 15];
 const DEFAULT_ZOOM = 1;
-const MIN_ZOOM = 1;
-const MAX_ZOOM = 8;
+export const MIN_ZOOM = 1;
+export const MAX_ZOOM = 8;
 
-export const WorldMap = memo(function WorldMap({ 
+export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function WorldMap({ 
   selectedCause, 
   onCountrySelect, 
   onCountryHover,
   exploredCountries = [],
-}: WorldMapProps) {
+}, ref) {
   const [hoveredCountryId, setHoveredCountryId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(DEFAULT_ZOOM);
   const [center, setCenter] = useState<[number, number]>(DEFAULT_CENTER);
@@ -111,6 +116,15 @@ export const WorldMap = memo(function WorldMap({
     setZoom(DEFAULT_ZOOM);
     setCenter(DEFAULT_CENTER);
   }, []);
+
+  // Expose zoom controls via ref
+  useImperativeHandle(ref, () => ({
+    zoom,
+    setZoom,
+    zoomIn: handleZoomIn,
+    zoomOut: handleZoomOut,
+    reset: handleReset,
+  }), [zoom, handleZoomIn, handleZoomOut, handleReset]);
 
   const handleMoveEnd = useCallback((position: { coordinates: [number, number]; zoom: number }) => {
     setCenter(position.coordinates);
@@ -206,50 +220,6 @@ export const WorldMap = memo(function WorldMap({
   return (
     <div className="w-full h-full flex flex-col">
       <div className="flex-1 relative animate-map-enter">
-        {/* Zoom Controls - Bottom Right */}
-        <div className="absolute bottom-6 right-6 z-10 flex flex-col gap-1">
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={handleZoomIn}
-            disabled={zoom >= MAX_ZOOM}
-            className="glass-panel h-10 w-10 shadow-md hover:shadow-lg transition-shadow"
-          >
-            <Plus className="h-4 w-4" />
-          </Button>
-          
-          <div className="glass-panel px-2 py-3 flex flex-col items-center">
-            <Slider
-              value={[zoom]}
-              onValueChange={(value) => setZoom(value[0])}
-              min={MIN_ZOOM}
-              max={MAX_ZOOM}
-              step={0.1}
-              orientation="vertical"
-              className="h-24 cursor-pointer"
-            />
-          </div>
-          
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={handleZoomOut}
-            disabled={zoom <= MIN_ZOOM}
-            className="glass-panel h-10 w-10 shadow-md hover:shadow-lg transition-shadow"
-          >
-            <Minus className="h-4 w-4" />
-          </Button>
-          
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={handleReset}
-            className="glass-panel h-10 w-10 shadow-md hover:shadow-lg transition-shadow mt-2"
-            title="Reset view"
-          >
-            <RotateCcw className="h-4 w-4" />
-          </Button>
-        </div>
         <ComposableMap
           projection="geoMercator"
           projectionConfig={{
@@ -327,4 +297,4 @@ export const WorldMap = memo(function WorldMap({
       </div>
     </div>
   );
-});
+}));

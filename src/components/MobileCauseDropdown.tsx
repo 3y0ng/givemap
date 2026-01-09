@@ -29,12 +29,12 @@ export function MobileCauseDropdown({ selectedCause, onCauseChange }: MobileCaus
   };
 
   return (
-    <div className="relative">
+    <div className="relative flex-1 max-w-[220px]">
       {/* Trigger button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'flex items-center gap-2 px-3 py-2 rounded-lg tactical-panel border border-primary/20',
+          'w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg tactical-panel border border-primary/20',
           'text-sm font-mono uppercase tracking-wider transition-all duration-300',
           'text-primary hover:border-primary/40'
         )}

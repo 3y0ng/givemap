@@ -1,4 +1,4 @@
-export type CauseId = 'water' | 'education' | 'healthcare' | 'hunger' | 'climate' | 'emergency';
+export type CauseId = 'water' | 'education' | 'healthcare' | 'hunger' | 'climate';
 
 export interface Cause {
   id: CauseId;
@@ -66,17 +66,6 @@ export const causes: Record<CauseId, Cause> = {
       primary: 'Climate vulnerable',
       secondary: 'Disasters annually',
       tertiary: 'Forest loss rate',
-    },
-  },
-  emergency: {
-    id: 'emergency',
-    name: 'Emergency Relief',
-    description: 'Disaster and crisis response',
-    icon: 'siren',
-    statLabels: {
-      primary: 'People in crisis',
-      secondary: 'Displaced people',
-      tertiary: 'Camps and shelters',
     },
   },
 };

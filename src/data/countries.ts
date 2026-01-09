@@ -131,21 +131,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 150, description: 'support a family with seeds and tools to grow food' }
         ],
       },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '21M people', source: 'OCHA 2023' },
-          secondary: { value: '4.5M displaced', source: 'UNHCR' },
-          tertiary: { value: '120+ camps', source: 'OCHA' },
-        },
-        description: 'Ongoing conflict and natural disasters have displaced millions. Humanitarian needs are immense.',
-        whyItMatters: 'Emergency response saves lives and provides hope during crisis.',
-        impactExamples: [
-          { amount: 35, description: 'provide emergency supplies for a displaced family' },
-          { amount: 100, description: 'supply shelter materials for one family' },
-          { amount: 250, description: 'support emergency healthcare for a camp clinic for one day' }
-        ],
-      },
     },
   },
   
@@ -221,21 +206,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'provide emergency food for a family for one week' },
           { amount: 70, description: 'supply therapeutic food for a malnourished child' },
           { amount: 180, description: 'support a farming cooperative with seeds and tools' }
-        ],
-      },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '8.3M people', source: 'OCHA 2023' },
-          secondary: { value: '3.1M displaced', source: 'UNHCR' },
-          tertiary: { value: '50+ camps', source: 'OCHA' },
-        },
-        description: 'Conflict in the northeast has displaced millions. Flooding creates additional emergencies.',
-        whyItMatters: 'Emergency response provides lifesaving assistance to the most vulnerable.',
-        impactExamples: [
-          { amount: 30, description: 'provide emergency supplies for a displaced family' },
-          { amount: 90, description: 'supply shelter materials for one family' },
-          { amount: 220, description: 'support emergency health services for one day' }
         ],
       },
     },
@@ -330,21 +300,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 200, description: 'protect one hectare of rainforest for one year' }
         ],
       },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '25M people', source: 'OCHA 2023' },
-          secondary: { value: '6.9M displaced', source: 'UNHCR' },
-          tertiary: { value: '100+ camps', source: 'OCHA' },
-        },
-        description: 'One of the world\'s largest and most complex humanitarian crises. Millions are displaced.',
-        whyItMatters: 'Emergency response saves lives in active conflict zones.',
-        impactExamples: [
-          { amount: 30, description: 'provide emergency supplies for a displaced family' },
-          { amount: 90, description: 'supply shelter materials for one family' },
-          { amount: 250, description: 'support emergency health services for one day' }
-        ],
-      },
     },
   },
   
@@ -422,21 +377,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 180, description: 'support emergency food distribution' }
         ],
       },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '9.4M people', source: 'OCHA 2023' },
-          secondary: { value: '2.3M displaced', source: 'UNHCR' },
-          tertiary: { value: '50+ camps', source: 'OCHA' },
-        },
-        description: 'One of the world\'s worst humanitarian crises. Most of the population needs assistance.',
-        whyItMatters: 'Emergency response saves lives daily.',
-        impactExamples: [
-          { amount: 30, description: 'provide emergency supplies for a family' },
-          { amount: 90, description: 'supply shelter materials' },
-          { amount: 250, description: 'support emergency health services for one day' }
-        ],
-      },
     },
   },
   
@@ -504,21 +444,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 180, description: 'support emergency food distribution' }
         ],
       },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '8.3M people', source: 'OCHA 2023' },
-          secondary: { value: '3.8M displaced', source: 'UNHCR' },
-          tertiary: { value: 'Multiple crises', source: 'OCHA' },
-        },
-        description: 'Decades of conflict and climate shocks have created a protracted crisis.',
-        whyItMatters: 'Emergency response provides lifelines to millions.',
-        impactExamples: [
-          { amount: 30, description: 'provide emergency supplies' },
-          { amount: 85, description: 'supply shelter materials' },
-          { amount: 230, description: 'support emergency health services' }
-        ],
-      },
     },
   },
   
@@ -569,21 +494,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'provide emergency food' },
           { amount: 70, description: 'supply nutrition for children' },
           { amount: 180, description: 'support food distribution' }
-        ],
-      },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '25M people', source: 'OCHA 2023' },
-          secondary: { value: '9M displaced', source: 'UNHCR' },
-          tertiary: { value: 'Active conflict', source: 'OCHA' },
-        },
-        description: 'Civil war has created a catastrophic humanitarian crisis. Millions are displaced.',
-        whyItMatters: 'Emergency response saves lives in active conflict.',
-        impactExamples: [
-          { amount: 35, description: 'provide emergency supplies' },
-          { amount: 100, description: 'supply shelter materials' },
-          { amount: 280, description: 'support emergency services' }
         ],
       },
     },
@@ -696,21 +606,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'provide school supplies for 3 students' },
           { amount: 60, description: 'support a scholarship for one term' },
           { amount: 150, description: 'train a community teacher' }
-        ],
-      },
-      emergency: {
-        needLevel: 'high',
-        stats: {
-          primary: { value: '4M people', source: 'OCHA 2023' },
-          secondary: { value: '1.5M refugees', source: 'UNHCR' },
-          tertiary: { value: '10+ settlements', source: 'UNHCR' },
-        },
-        description: 'Uganda hosts one of the largest refugee populations in Africa.',
-        whyItMatters: 'Supporting refugees and host communities builds stability.',
-        impactExamples: [
-          { amount: 25, description: 'provide supplies for a refugee family' },
-          { amount: 70, description: 'support education for a refugee child' },
-          { amount: 180, description: 'help establish a small livelihood' }
         ],
       },
     },
@@ -877,21 +772,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 200, description: 'support food distribution for 50 families' }
         ],
       },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '21M people', source: 'OCHA 2023' },
-          secondary: { value: '4.5M displaced', source: 'UNHCR' },
-          tertiary: { value: '8+ years of war', source: 'OCHA' },
-        },
-        description: 'One of the world\'s worst humanitarian crises. Most of the population needs assistance.',
-        whyItMatters: 'Humanitarian aid keeps millions alive.',
-        impactExamples: [
-          { amount: 40, description: 'provide emergency supplies for a family' },
-          { amount: 120, description: 'supply shelter and basic needs' },
-          { amount: 300, description: 'support comprehensive emergency care for a family' }
-        ],
-      },
     },
   },
   
@@ -969,21 +849,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 220, description: 'support a family livelihood project' }
         ],
       },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '28M people', source: 'OCHA 2023' },
-          secondary: { value: '6.3M displaced', source: 'UNHCR' },
-          tertiary: { value: 'Multiple crises', source: 'OCHA' },
-        },
-        description: 'One of the world\'s largest humanitarian crises. Two-thirds of the population needs aid.',
-        whyItMatters: 'Humanitarian support keeps millions alive.',
-        impactExamples: [
-          { amount: 40, description: 'provide emergency supplies for a family' },
-          { amount: 100, description: 'supply winter survival kit' },
-          { amount: 280, description: 'support comprehensive aid for a family' }
-        ],
-      },
     },
   },
   
@@ -1019,21 +884,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'provide food for a family for one week' },
           { amount: 70, description: 'supply nutrition for children' },
           { amount: 180, description: 'support food distribution' }
-        ],
-      },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '15M people', source: 'OCHA 2023' },
-          secondary: { value: '7M internally displaced', source: 'UNHCR' },
-          tertiary: { value: '12+ years of war', source: 'OCHA' },
-        },
-        description: 'A prolonged humanitarian catastrophe affecting millions.',
-        whyItMatters: 'Humanitarian aid sustains hope.',
-        impactExamples: [
-          { amount: 35, description: 'provide emergency supplies' },
-          { amount: 100, description: 'supply shelter' },
-          { amount: 260, description: 'support comprehensive aid' }
         ],
       },
     },
@@ -1114,21 +964,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'provide emergency food for a family for one week' },
           { amount: 70, description: 'supply therapeutic food for a malnourished child' },
           { amount: 180, description: 'support a community feeding program for one day' }
-        ],
-      },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '5.5M people', source: 'OCHA 2023' },
-          secondary: { value: '600K displaced', source: 'UNHCR' },
-          tertiary: { value: 'Ongoing crisis', source: 'OCHA' },
-        },
-        description: 'Gang violence and natural disasters have created a severe humanitarian crisis.',
-        whyItMatters: 'Emergency response provides lifelines to millions.',
-        impactExamples: [
-          { amount: 30, description: 'provide emergency supplies for a family' },
-          { amount: 90, description: 'supply shelter materials' },
-          { amount: 240, description: 'support emergency medical care for one day' }
         ],
       },
     },
@@ -1238,21 +1073,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 160, description: 'support a family to raise their home above flood level' }
         ],
       },
-      emergency: {
-        needLevel: 'high',
-        stats: {
-          primary: { value: '4.5M people', source: 'OCHA 2023' },
-          secondary: { value: '1M Rohingya refugees', source: 'UNHCR' },
-          tertiary: { value: '30+ camps', source: 'UNHCR' },
-        },
-        description: 'Bangladesh hosts one of the largest refugee populations. Annual flooding creates additional emergencies.',
-        whyItMatters: 'Humanitarian support protects both refugees and flood-affected communities.',
-        impactExamples: [
-          { amount: 25, description: 'provide emergency supplies for a refugee family' },
-          { amount: 70, description: 'support education for a refugee child for one term' },
-          { amount: 180, description: 'help establish a small livelihood for a refugee family' }
-        ],
-      },
     },
   },
   
@@ -1303,21 +1123,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'plant trees for flood prevention' },
           { amount: 70, description: 'provide flood-resilient seeds' },
           { amount: 190, description: 'support community flood defenses' }
-        ],
-      },
-      emergency: {
-        needLevel: 'high',
-        stats: {
-          primary: { value: '10M people', source: 'OCHA 2023' },
-          secondary: { value: '1.7M displaced', source: 'OCHA' },
-          tertiary: { value: 'Flood recovery', source: 'OCHA' },
-        },
-        description: 'Recovery from catastrophic floods continues. Millions remain affected.',
-        whyItMatters: 'Supporting recovery rebuilds lives.',
-        impactExamples: [
-          { amount: 25, description: 'provide emergency supplies' },
-          { amount: 75, description: 'supply shelter materials' },
-          { amount: 200, description: 'support livelihood recovery' }
         ],
       },
     },
@@ -1424,21 +1229,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 180, description: 'support food distribution' }
         ],
       },
-      emergency: {
-        needLevel: 'critical',
-        stats: {
-          primary: { value: '18.6M people', source: 'OCHA 2023' },
-          secondary: { value: '2M displaced', source: 'UNHCR' },
-          tertiary: { value: 'Ongoing crisis', source: 'OCHA' },
-        },
-        description: 'One of the world\'s worst humanitarian crises following the 2021 coup.',
-        whyItMatters: 'Emergency response provides lifelines.',
-        impactExamples: [
-          { amount: 30, description: 'provide supplies' },
-          { amount: 85, description: 'supply shelter' },
-          { amount: 240, description: 'support emergency services' }
-        ],
-      },
     },
   },
 
@@ -1477,21 +1267,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'plant mangroves for coastal protection' },
           { amount: 65, description: 'support climate-resilient farming' },
           { amount: 180, description: 'help communities adapt to flooding' }
-        ],
-      },
-      emergency: {
-        needLevel: 'moderate',
-        stats: {
-          primary: { value: '3M people', source: 'OCHA 2023' },
-          secondary: { value: 'Typhoon impacts', source: 'OCHA' },
-          tertiary: { value: 'Flood displacement', source: 'OCHA' },
-        },
-        description: 'Typhoons and flooding create recurring emergencies, especially in central regions.',
-        whyItMatters: 'Disaster preparedness and response saves lives.',
-        impactExamples: [
-          { amount: 25, description: 'provide emergency supplies' },
-          { amount: 65, description: 'support disaster recovery' },
-          { amount: 170, description: 'help rebuild communities' }
         ],
       },
     },
@@ -1583,21 +1358,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 200, description: 'support community disaster preparedness' }
         ],
       },
-      emergency: {
-        needLevel: 'high',
-        stats: {
-          primary: { value: '5M people', source: 'OCHA 2023' },
-          secondary: { value: '500K displaced annually', source: 'OCHA' },
-          tertiary: { value: 'Recurring typhoons', source: 'OCHA' },
-        },
-        description: 'Typhoons create annual emergencies affecting millions.',
-        whyItMatters: 'Rapid response saves lives.',
-        impactExamples: [
-          { amount: 25, description: 'provide emergency supplies' },
-          { amount: 75, description: 'supply shelter materials' },
-          { amount: 200, description: 'support recovery efforts' }
-        ],
-      },
     },
   },
   
@@ -1648,21 +1408,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'protect rainforest' },
           { amount: 70, description: 'restore peatlands' },
           { amount: 200, description: 'support community forest guardians' }
-        ],
-      },
-      emergency: {
-        needLevel: 'moderate',
-        stats: {
-          primary: { value: '3M people', source: 'OCHA 2023' },
-          secondary: { value: 'Earthquakes & tsunamis', source: 'BMKG' },
-          tertiary: { value: 'Volcanic activity', source: 'OCHA' },
-        },
-        description: 'Located on the Ring of Fire, Indonesia faces multiple disaster risks.',
-        whyItMatters: 'Disaster preparedness saves lives.',
-        impactExamples: [
-          { amount: 25, description: 'provide emergency supplies' },
-          { amount: 70, description: 'support disaster preparedness' },
-          { amount: 190, description: 'help build resilient communities' }
         ],
       },
     },
@@ -1772,21 +1517,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 200, description: 'fund rainforest restoration' }
         ],
       },
-      emergency: {
-        needLevel: 'moderate',
-        stats: {
-          primary: { value: '2M people', source: 'OCHA 2023' },
-          secondary: { value: '400K affected by floods', source: 'OCHA' },
-          tertiary: { value: 'Regional crises', source: 'OCHA' },
-        },
-        description: 'Flooding and drought create periodic emergencies.',
-        whyItMatters: 'Emergency response supports recovery.',
-        impactExamples: [
-          { amount: 25, description: 'provide emergency supplies' },
-          { amount: 70, description: 'support shelter' },
-          { amount: 180, description: 'help communities rebuild' }
-        ],
-      },
     },
   },
   
@@ -1807,21 +1537,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'protect rainforest' },
           { amount: 65, description: 'support conservation' },
           { amount: 175, description: 'fund restoration projects' }
-        ],
-      },
-      emergency: {
-        needLevel: 'moderate',
-        stats: {
-          primary: { value: '4M people', source: 'OCHA 2023' },
-          secondary: { value: '2M Venezuelan refugees', source: 'UNHCR' },
-          tertiary: { value: 'Internal displacement', source: 'OCHA' },
-        },
-        description: 'Colombia hosts millions of Venezuelan refugees while addressing internal challenges.',
-        whyItMatters: 'Supporting refugees builds regional stability.',
-        impactExamples: [
-          { amount: 25, description: 'provide supplies for refugees' },
-          { amount: 70, description: 'support refugee livelihoods' },
-          { amount: 180, description: 'help integration programs' }
         ],
       },
     },
@@ -2113,21 +1828,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 170, description: 'fund climate adaptation' }
         ],
       },
-      emergency: {
-        needLevel: 'moderate',
-        stats: {
-          primary: { value: '2M people', source: 'OCHA 2023' },
-          secondary: { value: 'Hurricane recovery', source: 'OCHA' },
-          tertiary: { value: 'Displacement', source: 'OCHA' },
-        },
-        description: 'Recovery from hurricanes Eta and Iota continues.',
-        whyItMatters: 'Disaster recovery supports community resilience.',
-        impactExamples: [
-          { amount: 25, description: 'provide emergency supplies' },
-          { amount: 70, description: 'support shelter' },
-          { amount: 180, description: 'help rebuild communities' }
-        ],
-      },
     },
   },
 
@@ -2153,21 +1853,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 200, description: 'fund community resilience projects' }
         ],
       },
-      emergency: {
-        needLevel: 'moderate',
-        stats: {
-          primary: { value: '10M affected annually', source: 'FEMA' },
-          secondary: { value: 'Major disasters declared', source: 'FEMA' },
-          tertiary: { value: 'Climate-driven events', source: 'NOAA' },
-        },
-        description: 'Hurricanes, wildfires, and extreme weather create recurring emergencies.',
-        whyItMatters: 'Disaster response and resilience save lives.',
-        impactExamples: [
-          { amount: 30, description: 'provide emergency supplies' },
-          { amount: 80, description: 'support disaster relief' },
-          { amount: 220, description: 'fund community rebuilding' }
-        ],
-      },
     },
   },
   
@@ -2188,21 +1873,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'plant native trees' },
           { amount: 70, description: 'protect coral reefs' },
           { amount: 200, description: 'support bushfire recovery' }
-        ],
-      },
-      emergency: {
-        needLevel: 'moderate',
-        stats: {
-          primary: { value: '5M affected annually', source: 'BOM' },
-          secondary: { value: 'Major fire seasons', source: 'AFAC' },
-          tertiary: { value: 'Flooding events', source: 'BOM' },
-        },
-        description: 'Bushfires and floods create recurring emergencies.',
-        whyItMatters: 'Community resilience saves lives.',
-        impactExamples: [
-          { amount: 30, description: 'provide emergency supplies' },
-          { amount: 75, description: 'support disaster recovery' },
-          { amount: 200, description: 'help rebuild communities' }
         ],
       },
     },
@@ -2294,21 +1964,6 @@ export const countries: Record<string, CountryData> = {
           { amount: 25, description: 'plant mangroves for coastal protection' },
           { amount: 70, description: 'support community relocation planning' },
           { amount: 200, description: 'build climate-resilient infrastructure' }
-        ],
-      },
-      emergency: {
-        needLevel: 'high',
-        stats: {
-          primary: { value: '200K affected', source: 'OCHA 2023' },
-          secondary: { value: 'Cyclone impacts', source: 'OCHA' },
-          tertiary: { value: 'Flooding', source: 'OCHA' },
-        },
-        description: 'Cyclones create recurring emergencies affecting entire island communities.',
-        whyItMatters: 'Disaster response saves lives on vulnerable islands.',
-        impactExamples: [
-          { amount: 25, description: 'provide emergency supplies' },
-          { amount: 70, description: 'rebuild after cyclones' },
-          { amount: 180, description: 'support community recovery' }
         ],
       },
     },

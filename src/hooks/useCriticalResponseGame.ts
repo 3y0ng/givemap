@@ -20,14 +20,16 @@ export interface GameState {
   targetCountries: string[];
   foundCountries: string[];
   wrongClicks: string[];
+  duplicateClicks: number;
   timeRemaining: number;
   score: number;
   startTime: number;
 }
 
-const GAME_DURATION = 45; // seconds
+const GAME_DURATION = 30; // seconds (harder time limit)
 const POINTS_CORRECT = 100;
-const POINTS_WRONG = -25;
+const POINTS_WRONG = -50; // increased penalty for wrong clicks
+const POINTS_DUPLICATE = -25; // penalty for clicking same country twice
 const POINTS_TIME_BONUS = 10; // per second remaining
 const POINTS_PERFECT_BONUS = 500;
 
@@ -60,6 +62,7 @@ export function useCriticalResponseGame() {
     targetCountries: [],
     foundCountries: [],
     wrongClicks: [],
+    duplicateClicks: 0,
     timeRemaining: GAME_DURATION,
     score: 0,
     startTime: 0,
@@ -79,6 +82,7 @@ export function useCriticalResponseGame() {
       targetCountries: targets,
       foundCountries: [],
       wrongClicks: [],
+      duplicateClicks: 0,
       timeRemaining: GAME_DURATION,
       score: 0,
       startTime: Date.now(),
@@ -89,8 +93,13 @@ export function useCriticalResponseGame() {
   const handleCountryClick = useCallback((countryId: string): 'correct' | 'wrong' | 'already' => {
     if (!gameState.isActive || gameState.isComplete) return 'wrong';
     
-    // Already clicked this country
+    // Already clicked this country - apply duplicate penalty
     if (gameState.foundCountries.includes(countryId) || gameState.wrongClicks.includes(countryId)) {
+      setGameState(prev => ({
+        ...prev,
+        duplicateClicks: prev.duplicateClicks + 1,
+        score: prev.score + POINTS_DUPLICATE,
+      }));
       return 'already';
     }
     
@@ -169,6 +178,7 @@ export function useCriticalResponseGame() {
       targetCountries: [],
       foundCountries: [],
       wrongClicks: [],
+      duplicateClicks: 0,
       timeRemaining: GAME_DURATION,
       score: 0,
       startTime: 0,

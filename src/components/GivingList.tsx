@@ -19,7 +19,7 @@ export function GivingList({ savedOrganizationIds, onRemove }: GivingListProps) 
       <SheetTrigger asChild>
         <Button variant="outline" size="sm" className="gap-2 relative">
           <Bookmark className="h-4 w-4" />
-          <span className="hidden sm:inline text-[10px] uppercase tracking-widest font-mono">Targets</span>
+          <span className="hidden sm:inline text-xs font-mono uppercase tracking-wider">Targets</span>
           {savedOrgs.length > 0 && (
             <Badge 
               variant="secondary" 

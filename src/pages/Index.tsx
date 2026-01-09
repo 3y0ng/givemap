@@ -13,6 +13,7 @@ import { AchievementToast } from '@/components/AchievementToast';
 import { MissionBriefing } from '@/components/MissionBriefing';
 import { TacticalOverlay } from '@/components/TacticalOverlay';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { CriticalResponseGame } from '@/components/CriticalResponseGame';
 import { useMissionProgress } from '@/hooks/useMissionProgress';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { getUnlockedAchievements, type Achievement } from '@/data/achievements';
@@ -27,6 +28,7 @@ const Index = () => {
   const [newAchievement, setNewAchievement] = useState<Achievement | null>(null);
   const [mapZoom, setMapZoom] = useState(1);
   const [showCountryList, setShowCountryList] = useState(false);
+  const [isGameMode, setIsGameMode] = useState(false);
   
   const mission = useMissionProgress();
   const isMobile = useIsMobile();
@@ -81,9 +83,38 @@ const Index = () => {
     setNewAchievement(null);
   }, []);
 
+  const handleStartSecretMission = useCallback(() => {
+    setSelectedCountry(null);
+    setIsGameMode(true);
+  }, []);
+
+  const handleGameClose = useCallback(() => {
+    setIsGameMode(false);
+  }, []);
+
+  const handleGameComplete = useCallback((stats: {
+    gamesPlayed: number;
+    gamesCompleted: number;
+    perfectGames: number;
+    bestGameScore: number;
+    fastestGameTime: number;
+  }) => {
+    mission.recordGameComplete(stats);
+  }, [mission]);
+
   // Show mission briefing for first-time visitors
   if (!mission.progress.hasSeenBriefing) {
     return <MissionBriefing onAccept={mission.markBriefingSeen} />;
+  }
+
+  // Show game mode
+  if (isGameMode) {
+    return (
+      <CriticalResponseGame
+        onClose={handleGameClose}
+        onGameComplete={handleGameComplete}
+      />
+    );
   }
 
   return (
@@ -184,6 +215,7 @@ const Index = () => {
             onOrgSave={mission.saveOrganization}
             onOrgUnsave={mission.unsaveOrganization}
             isOrgSaved={mission.isOrganizationSaved}
+            onStartSecretMission={handleStartSecretMission}
           />
         ) : (
           selectedCountry && (
@@ -202,6 +234,7 @@ const Index = () => {
                 onOrgSave={mission.saveOrganization}
                 onOrgUnsave={mission.unsaveOrganization}
                 isOrgSaved={mission.isOrganizationSaved}
+                onStartSecretMission={handleStartSecretMission}
               />
             </>
           )

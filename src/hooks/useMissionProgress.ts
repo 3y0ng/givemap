@@ -12,6 +12,12 @@ export interface MissionProgress {
   lastVisit: number;
   currentStreak: number;
   hasSeenBriefing: boolean;
+  // Game stats
+  gamesPlayed: number;
+  gamesCompleted: number;
+  perfectGames: number;
+  bestGameScore: number;
+  fastestGameTime: number;
 }
 
 const STORAGE_KEY = 'givemap-mission-progress';
@@ -28,6 +34,11 @@ const getInitialState = (): MissionProgress => ({
   lastVisit: Date.now(),
   currentStreak: 1,
   hasSeenBriefing: false,
+  gamesPlayed: 0,
+  gamesCompleted: 0,
+  perfectGames: 0,
+  bestGameScore: 0,
+  fastestGameTime: Infinity,
 });
 
 const loadProgress = (): MissionProgress => {
@@ -68,6 +79,11 @@ const loadProgress = (): MissionProgress => {
       lastVisit: now,
       currentStreak: newStreak,
       hasSeenBriefing: parsed.hasSeenBriefing ?? defaults.hasSeenBriefing,
+      gamesPlayed: parsed.gamesPlayed ?? defaults.gamesPlayed,
+      gamesCompleted: parsed.gamesCompleted ?? defaults.gamesCompleted,
+      perfectGames: parsed.perfectGames ?? defaults.perfectGames,
+      bestGameScore: parsed.bestGameScore ?? defaults.bestGameScore,
+      fastestGameTime: parsed.fastestGameTime ?? defaults.fastestGameTime,
     };
   } catch {
     return getInitialState();
@@ -149,6 +165,25 @@ export function useMissionProgress() {
     }));
   }, []);
 
+  const recordGameComplete = useCallback((stats: {
+    gamesPlayed: number;
+    gamesCompleted: number;
+    perfectGames: number;
+    bestGameScore: number;
+    fastestGameTime: number;
+  }) => {
+    setProgress(prev => ({
+      ...prev,
+      gamesPlayed: prev.gamesPlayed + stats.gamesPlayed,
+      gamesCompleted: prev.gamesCompleted + stats.gamesCompleted,
+      perfectGames: prev.perfectGames + stats.perfectGames,
+      bestGameScore: Math.max(prev.bestGameScore, stats.bestGameScore),
+      fastestGameTime: stats.gamesCompleted > 0 
+        ? Math.min(prev.fastestGameTime === Infinity ? stats.fastestGameTime : prev.fastestGameTime, stats.fastestGameTime)
+        : prev.fastestGameTime,
+    }));
+  }, []);
+
   const isOrganizationSaved = useCallback((orgId: string) => {
     return progress.savedOrganizations.includes(orgId);
   }, [progress.savedOrganizations]);
@@ -170,6 +205,7 @@ export function useMissionProgress() {
     saveOrganization,
     unsaveOrganization,
     markBriefingSeen,
+    recordGameComplete,
     isOrganizationSaved,
     isCountryExplored,
     isStoryRead,

@@ -26,6 +26,7 @@ interface MobileCountryPanelProps {
   onOrgSave?: (orgId: string) => void;
   onOrgUnsave?: (orgId: string) => void;
   isOrgSaved?: (orgId: string) => boolean;
+  onStartSecretMission?: () => void;
 }
 
 const needLevelLabels = {
@@ -46,6 +47,7 @@ export function MobileCountryPanel({
   onOrgSave,
   onOrgUnsave,
   isOrgSaved,
+  onStartSecretMission,
 }: MobileCountryPanelProps) {
   const [showIntelCollected, setShowIntelCollected] = useState(false);
   
@@ -220,6 +222,19 @@ export function MobileCountryPanel({
                   </p>
                 )}
               </div>
+
+              {/* Secret Mission Easter Egg */}
+              {onStartSecretMission && (
+                <div className="mt-8 pt-4 border-t border-border/20">
+                  <button
+                    onClick={onStartSecretMission}
+                    className="w-full text-center text-[10px] font-mono text-muted-foreground/50 
+                               hover:text-primary/70 transition-colors py-2"
+                  >
+                    [ start secret mission ]
+                  </button>
+                </div>
+              )}
             </div>
           </>
         ) : country ? (

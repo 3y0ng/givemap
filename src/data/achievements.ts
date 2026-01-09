@@ -144,6 +144,39 @@ export const achievements: Achievement[] = [
     category: 'engagement',
     checkUnlocked: (p) => p.currentStreak >= 7,
   },
+  // Game achievements
+  {
+    id: 'secret_agent',
+    name: 'Secret Agent',
+    description: 'Discovered the hidden game',
+    icon: 'Gamepad2',
+    category: 'engagement',
+    checkUnlocked: (p) => (p.gamesPlayed ?? 0) >= 1,
+  },
+  {
+    id: 'speed_responder',
+    name: 'Speed Responder',
+    description: 'Completed Critical Response',
+    icon: 'Timer',
+    category: 'engagement',
+    checkUnlocked: (p) => (p.gamesCompleted ?? 0) >= 1,
+  },
+  {
+    id: 'perfect_response',
+    name: 'Perfect Response',
+    description: 'Completed with no wrong clicks',
+    icon: 'Target',
+    category: 'engagement',
+    checkUnlocked: (p) => (p.perfectGames ?? 0) >= 1,
+  },
+  {
+    id: 'crisis_expert',
+    name: 'Crisis Expert',
+    description: 'Completed with 15+ seconds left',
+    icon: 'Zap',
+    category: 'engagement',
+    checkUnlocked: (p) => (p.fastestGameTime ?? Infinity) <= 30,
+  },
 ];
 
 export const getUnlockedAchievements = (progress: MissionProgress): Achievement[] => {

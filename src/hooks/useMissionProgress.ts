@@ -35,17 +35,18 @@ const loadProgress = (): MissionProgress => {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) return getInitialState();
     
-    const parsed = JSON.parse(stored) as MissionProgress;
+    const parsed = JSON.parse(stored) as Partial<MissionProgress>;
     const now = Date.now();
-    const daysSinceLastVisit = (now - parsed.lastVisit) / DAY_MS;
+    const lastVisit = parsed.lastVisit ?? now;
+    const daysSinceLastVisit = (now - lastVisit) / DAY_MS;
     
     // Update streak logic
-    let newStreak = parsed.currentStreak;
-    let sessionCount = parsed.sessionCount;
+    let newStreak = parsed.currentStreak ?? 1;
+    let sessionCount = parsed.sessionCount ?? 1;
     
     if (daysSinceLastVisit >= 1 && daysSinceLastVisit < 2) {
       // Visited yesterday, increment streak
-      newStreak = parsed.currentStreak + 1;
+      newStreak = (parsed.currentStreak ?? 0) + 1;
       sessionCount += 1;
     } else if (daysSinceLastVisit >= 2) {
       // Missed a day, reset streak
@@ -54,11 +55,19 @@ const loadProgress = (): MissionProgress => {
     }
     // If same day, keep current streak
     
+    // Merge with defaults to ensure all fields exist
+    const defaults = getInitialState();
     return {
-      ...parsed,
+      exploredCountries: parsed.exploredCountries ?? defaults.exploredCountries,
+      storiesRead: parsed.storiesRead ?? defaults.storiesRead,
+      causesInvestigated: parsed.causesInvestigated ?? defaults.causesInvestigated,
+      organizationsDiscovered: parsed.organizationsDiscovered ?? defaults.organizationsDiscovered,
+      savedOrganizations: parsed.savedOrganizations ?? defaults.savedOrganizations,
+      firstVisit: parsed.firstVisit ?? defaults.firstVisit,
+      sessionCount,
       lastVisit: now,
       currentStreak: newStreak,
-      sessionCount,
+      hasSeenBriefing: parsed.hasSeenBriefing ?? defaults.hasSeenBriefing,
     };
   } catch {
     return getInitialState();

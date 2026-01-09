@@ -1443,12 +1443,131 @@ export const countries: Record<string, CountryData> = {
   },
 
   // ==========================================
-  // SOUTHEAST ASIA/PACIFIC - Climate and disaster focus
+  // SOUTHEAST ASIA/PACIFIC - Climate and disaster focus, with low-level development needs
   // ==========================================
+  VNM: {
+    id: 'VNM',
+    name: 'Vietnam',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '5M people', source: 'WHO 2023' },
+          secondary: { value: '~2,000', source: 'UNICEF 2022' },
+          tertiary: { value: '<1 hour daily', source: 'WaterAid' },
+        },
+        description: 'While significant progress has been made, rural mountainous regions still lack reliable access to safe water.',
+        whyItMatters: 'Reaching the last mile ensures no one is left behind.',
+        impactExamples: [
+          { amount: 20, description: 'provide water filters for a family' },
+          { amount: 50, description: 'support rainwater harvesting' },
+          { amount: 140, description: 'help build community water systems' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '20M people', source: 'OCHA 2023' },
+          secondary: { value: 'Mekong Delta sinking', source: 'World Bank' },
+          tertiary: { value: 'Typhoons & flooding', source: 'OCHA' },
+        },
+        description: 'The Mekong Delta faces existential threat from rising seas. Typhoons and flooding affect millions annually.',
+        whyItMatters: 'Climate adaptation protects agricultural heartlands and coastal communities.',
+        impactExamples: [
+          { amount: 25, description: 'plant mangroves for coastal protection' },
+          { amount: 65, description: 'support climate-resilient farming' },
+          { amount: 180, description: 'help communities adapt to flooding' }
+        ],
+      },
+      emergency: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '3M people', source: 'OCHA 2023' },
+          secondary: { value: 'Typhoon impacts', source: 'OCHA' },
+          tertiary: { value: 'Flood displacement', source: 'OCHA' },
+        },
+        description: 'Typhoons and flooding create recurring emergencies, especially in central regions.',
+        whyItMatters: 'Disaster preparedness and response saves lives.',
+        impactExamples: [
+          { amount: 25, description: 'provide emergency supplies' },
+          { amount: 65, description: 'support disaster recovery' },
+          { amount: 170, description: 'help rebuild communities' }
+        ],
+      },
+    },
+  },
+  
+  THA: {
+    id: 'THA',
+    name: 'Thailand',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '3M people', source: 'WHO 2023' },
+          secondary: { value: '~800', source: 'UNICEF 2022' },
+          tertiary: { value: '<1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Remote border regions and migrant communities face challenges accessing safe water.',
+        whyItMatters: 'Inclusive water access leaves no community behind.',
+        impactExamples: [
+          { amount: 20, description: 'provide water filters' },
+          { amount: 50, description: 'support water point maintenance' },
+          { amount: 130, description: 'help extend water systems to remote areas' }
+        ],
+      },
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '12M people', source: 'OCHA 2023' },
+          secondary: { value: 'Severe flooding', source: 'OCHA' },
+          tertiary: { value: 'Drought cycles', source: 'FAO' },
+        },
+        description: 'Bangkok and the central plains face flood risks. Agricultural regions experience drought.',
+        whyItMatters: 'Climate adaptation protects communities and agriculture.',
+        impactExamples: [
+          { amount: 25, description: 'support flood prevention' },
+          { amount: 60, description: 'provide drought-resistant crops' },
+          { amount: 160, description: 'fund community resilience projects' }
+        ],
+      },
+    },
+  },
+  
   PHL: {
     id: 'PHL',
     name: 'Philippines',
     causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '8M people', source: 'WHO 2023' },
+          secondary: { value: '~3,000', source: 'UNICEF 2022' },
+          tertiary: { value: '1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Island communities and urban informal settlements face water access challenges.',
+        whyItMatters: 'Universal water access supports health and development.',
+        impactExamples: [
+          { amount: 20, description: 'provide water purification' },
+          { amount: 55, description: 'support community water systems' },
+          { amount: 150, description: 'help extend water infrastructure' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '1.5M children', source: 'UNESCO 2023' },
+          secondary: { value: '72%', source: 'World Bank' },
+          tertiary: { value: '3% gap', source: 'UNICEF' },
+        },
+        description: 'While enrollment is high, quality varies. Remote island communities face barriers.',
+        whyItMatters: 'Quality education for all strengthens communities.',
+        impactExamples: [
+          { amount: 20, description: 'provide school supplies' },
+          { amount: 50, description: 'support teacher training' },
+          { amount: 140, description: 'help improve rural schools' }
+        ],
+      },
       climate: {
         needLevel: 'critical',
         stats: {
@@ -1486,6 +1605,36 @@ export const countries: Record<string, CountryData> = {
     id: 'IDN',
     name: 'Indonesia',
     causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '15M people', source: 'WHO 2023' },
+          secondary: { value: '~8,000', source: 'UNICEF 2022' },
+          tertiary: { value: '1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Remote islands and eastern provinces face ongoing water access challenges.',
+        whyItMatters: 'Water infrastructure supports development across the archipelago.',
+        impactExamples: [
+          { amount: 25, description: 'provide water access' },
+          { amount: 60, description: 'support rainwater harvesting' },
+          { amount: 170, description: 'help build island water systems' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '2M children', source: 'UNESCO 2023' },
+          secondary: { value: '65%', source: 'World Bank' },
+          tertiary: { value: '4% gap', source: 'UNICEF' },
+        },
+        description: 'Remote islands and disadvantaged communities face educational gaps.',
+        whyItMatters: 'Education for all builds a stronger nation.',
+        impactExamples: [
+          { amount: 20, description: 'provide school materials' },
+          { amount: 55, description: 'support teacher placement in remote areas' },
+          { amount: 150, description: 'help build island schools' }
+        ],
+      },
       climate: {
         needLevel: 'high',
         stats: {
@@ -1520,12 +1669,94 @@ export const countries: Record<string, CountryData> = {
   },
 
   // ==========================================
-  // LATIN AMERICA - Climate focus (Amazon, glaciers)
+  // LATIN AMERICA - Climate focus, with development needs in marginalized areas
   // ==========================================
+  MEX: {
+    id: 'MEX',
+    name: 'Mexico',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '10M people', source: 'WHO 2023' },
+          secondary: { value: '~3,500', source: 'UNICEF 2022' },
+          tertiary: { value: '1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Indigenous and rural communities in southern states face persistent water access challenges.',
+        whyItMatters: 'Universal water access supports equity and health.',
+        impactExamples: [
+          { amount: 20, description: 'provide water filters' },
+          { amount: 55, description: 'support community water systems' },
+          { amount: 150, description: 'help extend infrastructure to remote areas' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '1.8M children', source: 'UNESCO 2023' },
+          secondary: { value: '68%', source: 'World Bank' },
+          tertiary: { value: '4% gap', source: 'UNICEF' },
+        },
+        description: 'Indigenous communities and migrant children face educational barriers.',
+        whyItMatters: 'Inclusive education builds stronger communities.',
+        impactExamples: [
+          { amount: 20, description: 'provide school supplies' },
+          { amount: 50, description: 'support bilingual education' },
+          { amount: 140, description: 'help improve rural schools' }
+        ],
+      },
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '15M people', source: 'OCHA 2023' },
+          secondary: { value: 'Drought & hurricanes', source: 'CONAGUA' },
+          tertiary: { value: 'Coastal erosion', source: 'SEMARNAT' },
+        },
+        description: 'Northern regions face severe drought while coasts face hurricane risks.',
+        whyItMatters: 'Climate adaptation protects vulnerable communities.',
+        impactExamples: [
+          { amount: 25, description: 'support water conservation' },
+          { amount: 65, description: 'provide drought-resistant crops' },
+          { amount: 180, description: 'fund coastal protection' }
+        ],
+      },
+    },
+  },
+  
   BRA: {
     id: 'BRA',
     name: 'Brazil',
     causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '12M people', source: 'WHO 2023' },
+          secondary: { value: '~4,000', source: 'UNICEF 2022' },
+          tertiary: { value: '1 hour daily', source: 'WaterAid' },
+        },
+        description: 'The semi-arid northeast and remote Amazon communities face water access challenges.',
+        whyItMatters: 'Water access in challenging regions supports resilience.',
+        impactExamples: [
+          { amount: 20, description: 'provide water storage' },
+          { amount: 55, description: 'support rainwater harvesting' },
+          { amount: 160, description: 'help build community cisterns' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '2.5M children', source: 'UNESCO 2023' },
+          secondary: { value: '70%', source: 'World Bank' },
+          tertiary: { value: '5% gap', source: 'UNICEF' },
+        },
+        description: 'Rural and favela communities face educational quality gaps.',
+        whyItMatters: 'Education equity builds opportunity for all.',
+        impactExamples: [
+          { amount: 20, description: 'provide learning materials' },
+          { amount: 50, description: 'support after-school programs' },
+          { amount: 140, description: 'help improve community schools' }
+        ],
+      },
       climate: {
         needLevel: 'high',
         stats: {

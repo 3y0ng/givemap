@@ -1,6 +1,7 @@
-import { Trophy, Target, XCircle, Clock, Sparkles, RotateCcw, ArrowLeft } from 'lucide-react';
+import { Trophy, Target, XCircle, Clock, Sparkles, RotateCcw, ArrowLeft, Brain, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { GameStats } from '@/hooks/useCriticalResponseGame';
+import { DIFFICULTY_CONFIGS } from '@/hooks/useCriticalResponseGame';
 import { causes } from '@/data/causes';
 import { cn } from '@/lib/utils';
 
@@ -15,30 +16,58 @@ const getGrade = (stats: GameStats): { grade: string; label: string; color: stri
     ? (stats.targetsFound / stats.totalTargets) * 100 
     : 0;
   
+  // Adjust expectations based on difficulty
+  const config = DIFFICULTY_CONFIGS[stats.difficulty];
+  const isMemoryMode = config.previewDuration > 0;
+  
   if (stats.isPerfect) {
     return { grade: 'S', label: 'PERFECT', color: 'text-yellow-400' };
   }
-  if (percentage === 100) {
-    return { grade: 'A', label: 'EXCELLENT', color: 'text-primary' };
+  
+  // Memory modes are harder, so be more lenient with grading
+  if (isMemoryMode) {
+    if (percentage === 100) {
+      return { grade: 'A', label: 'EXCELLENT', color: 'text-primary' };
+    }
+    if (percentage >= 60) {
+      return { grade: 'B', label: 'GOOD', color: 'text-green-400' };
+    }
+    if (percentage >= 40) {
+      return { grade: 'C', label: 'PASS', color: 'text-need-moderate' };
+    }
+  } else {
+    if (percentage === 100) {
+      return { grade: 'A', label: 'EXCELLENT', color: 'text-primary' };
+    }
+    if (percentage >= 75) {
+      return { grade: 'B', label: 'GOOD', color: 'text-green-400' };
+    }
+    if (percentage >= 50) {
+      return { grade: 'C', label: 'PASS', color: 'text-need-moderate' };
+    }
   }
-  if (percentage >= 75) {
-    return { grade: 'B', label: 'GOOD', color: 'text-green-400' };
-  }
-  if (percentage >= 50) {
-    return { grade: 'C', label: 'PASS', color: 'text-need-moderate' };
-  }
+  
   return { grade: 'F', label: 'FAILED', color: 'text-need-critical' };
+};
+
+const difficultyColors: Record<string, string> = {
+  recruit: 'text-green-400 bg-green-500/10 border-green-400/30',
+  operative: 'text-primary bg-primary/10 border-primary/30',
+  commander: 'text-purple-400 bg-purple-500/10 border-purple-400/30',
+  legend: 'text-yellow-400 bg-yellow-500/10 border-yellow-400/30',
 };
 
 export function GameResults({ stats, onPlayAgain, onClose }: GameResultsProps) {
   const grade = getGrade(stats);
   const allFound = stats.targetsFound === stats.totalTargets;
   const causeInfo = causes[stats.cause];
+  const config = DIFFICULTY_CONFIGS[stats.difficulty];
+  const isMemoryMode = config.previewDuration > 0;
   
   // Calculate score breakdown
-  const baseScore = stats.targetsFound * 100;
-  const wrongPenalty = stats.wrongClicks * 25;
-  const timeBonus = allFound ? (45 - stats.timeUsed) * 10 : 0;
+  const baseTargetScore = stats.targetsFound * 100;
+  const wrongPenalty = Math.abs(stats.wrongClicks * config.wrongClickPenalty);
+  const timeBonus = allFound ? (config.gameDuration - stats.timeUsed) * 10 : 0;
   const perfectBonus = stats.isPerfect ? 500 : 0;
 
   return (
@@ -58,6 +87,16 @@ export function GameResults({ stats, onPlayAgain, onClose }: GameResultsProps) {
           <p className={cn("text-sm font-mono uppercase tracking-wider", grade.color)}>
             {grade.label}
           </p>
+          
+          {/* Difficulty Badge */}
+          <div className={cn(
+            "inline-flex items-center gap-1 mt-3 px-3 py-1 rounded-full text-xs font-mono uppercase border",
+            difficultyColors[stats.difficulty]
+          )}>
+            {isMemoryMode && <Brain className="h-3 w-3" />}
+            {config.name}
+            <span className="opacity-60">({stats.multiplier}x)</span>
+          </div>
         </div>
 
         {/* Mission Status */}
@@ -82,7 +121,7 @@ export function GameResults({ stats, onPlayAgain, onClose }: GameResultsProps) {
               <Target className="h-4 w-4" />
               <span>Targets Found ({stats.targetsFound}/{stats.totalTargets})</span>
             </div>
-            <span className="font-mono text-primary">+{baseScore}</span>
+            <span className="font-mono text-primary">+{baseTargetScore}</span>
           </div>
           
           {stats.wrongClicks > 0 && (
@@ -99,7 +138,7 @@ export function GameResults({ stats, onPlayAgain, onClose }: GameResultsProps) {
             <div className="flex items-center justify-between text-sm">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Clock className="h-4 w-4" />
-                <span>Time Bonus ({45 - stats.timeUsed}s remaining)</span>
+                <span>Time Bonus ({config.gameDuration - stats.timeUsed}s left)</span>
               </div>
               <span className="font-mono text-primary">+{timeBonus}</span>
             </div>
@@ -115,11 +154,24 @@ export function GameResults({ stats, onPlayAgain, onClose }: GameResultsProps) {
             </div>
           )}
           
+          {/* Multiplier row */}
+          {stats.multiplier !== 1 && (
+            <div className="flex items-center justify-between text-sm pt-2 border-t border-border/30">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Zap className="h-4 w-4" />
+                <span>Difficulty Multiplier</span>
+              </div>
+              <span className={cn("font-mono", difficultyColors[stats.difficulty].split(' ')[0])}>
+                ×{stats.multiplier}
+              </span>
+            </div>
+          )}
+          
           <div className="pt-3 border-t border-border/50">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Trophy className="h-5 w-5 text-primary" />
-                <span className="font-semibold">Total Score</span>
+                <span className="font-semibold">Final Score</span>
               </div>
               <span className="font-mono text-xl font-bold text-primary">{stats.score}</span>
             </div>
@@ -141,7 +193,7 @@ export function GameResults({ stats, onPlayAgain, onClose }: GameResultsProps) {
             className="flex-1"
           >
             <RotateCcw className="h-4 w-4 mr-2" />
-            Try Again
+            Play Again
           </Button>
         </div>
       </div>

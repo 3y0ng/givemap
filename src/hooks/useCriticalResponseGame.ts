@@ -3,14 +3,73 @@ import type { CauseId } from '@/data/causes';
 import { causes, causesList } from '@/data/causes';
 import { countries } from '@/data/countries';
 
+export type GameDifficulty = 'recruit' | 'operative' | 'commander' | 'legend';
+
+export interface DifficultyConfig {
+  name: string;
+  description: string;
+  gameDuration: number;
+  previewDuration: number; // 0 = no preview (targets always visible)
+  wrongClickPenalty: number;
+  duplicatePenalty: number;
+  scoreMultiplier: number;
+  showTargetsHint: boolean;
+}
+
+export const DIFFICULTY_CONFIGS: Record<GameDifficulty, DifficultyConfig> = {
+  recruit: {
+    name: 'RECRUIT',
+    description: 'Training Mode',
+    gameDuration: 45,
+    previewDuration: 0,
+    wrongClickPenalty: 0,
+    duplicatePenalty: 0,
+    scoreMultiplier: 0.5,
+    showTargetsHint: true,
+  },
+  operative: {
+    name: 'OPERATIVE',
+    description: 'Standard Ops',
+    gameDuration: 30,
+    previewDuration: 0,
+    wrongClickPenalty: -50,
+    duplicatePenalty: -25,
+    scoreMultiplier: 1.0,
+    showTargetsHint: true,
+  },
+  commander: {
+    name: 'COMMANDER',
+    description: 'Memory Protocol',
+    gameDuration: 30,
+    previewDuration: 5,
+    wrongClickPenalty: -50,
+    duplicatePenalty: -25,
+    scoreMultiplier: 1.5,
+    showTargetsHint: false,
+  },
+  legend: {
+    name: 'LEGEND',
+    description: 'Deep Cover',
+    gameDuration: 25,
+    previewDuration: 3,
+    wrongClickPenalty: -75,
+    duplicatePenalty: -50,
+    scoreMultiplier: 2.0,
+    showTargetsHint: false,
+  },
+};
+
 export interface GameStats {
   score: number;
+  baseScore: number;
   targetsFound: number;
   totalTargets: number;
   wrongClicks: number;
   timeUsed: number;
   isPerfect: boolean;
   cause: CauseId;
+  difficulty: GameDifficulty;
+  multiplier: number;
 }
 
 export interface GameState {
@@ -24,12 +83,13 @@ export interface GameState {
   timeRemaining: number;
   score: number;
   startTime: number;
+  difficulty: GameDifficulty;
+  isPreviewPhase: boolean;
+  previewTimeRemaining: number;
+  config: DifficultyConfig;
 }
 
-const GAME_DURATION = 30; // seconds (harder time limit)
 const POINTS_CORRECT = 100;
-const POINTS_WRONG = -50; // increased penalty for wrong clicks
-const POINTS_DUPLICATE = -25; // penalty for clicking same country twice
 const POINTS_TIME_BONUS = 10; // per second remaining
 const POINTS_PERFECT_BONUS = 500;
 
@@ -54,6 +114,8 @@ const getRandomCause = (): CauseId => {
   return causesWithCritical[randomIndex].id;
 };
 
+const defaultConfig = DIFFICULTY_CONFIGS.operative;
+
 export function useCriticalResponseGame() {
   const [gameState, setGameState] = useState<GameState>({
     isActive: false,
@@ -63,17 +125,24 @@ export function useCriticalResponseGame() {
     foundCountries: [],
     wrongClicks: [],
     duplicateClicks: 0,
-    timeRemaining: GAME_DURATION,
+    timeRemaining: defaultConfig.gameDuration,
     score: 0,
     startTime: 0,
+    difficulty: 'operative',
+    isPreviewPhase: false,
+    previewTimeRemaining: 0,
+    config: defaultConfig,
   });
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const previewTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Start the game
-  const startGame = useCallback(() => {
+  // Start the game with selected difficulty
+  const startGame = useCallback((difficulty: GameDifficulty = 'operative') => {
     const cause = getRandomCause();
     const targets = getTargetCountries(cause);
+    const config = DIFFICULTY_CONFIGS[difficulty];
+    const hasPreview = config.previewDuration > 0;
     
     setGameState({
       isActive: true,
@@ -83,22 +152,28 @@ export function useCriticalResponseGame() {
       foundCountries: [],
       wrongClicks: [],
       duplicateClicks: 0,
-      timeRemaining: GAME_DURATION,
+      timeRemaining: config.gameDuration,
       score: 0,
-      startTime: Date.now(),
+      startTime: hasPreview ? 0 : Date.now(),
+      difficulty,
+      isPreviewPhase: hasPreview,
+      previewTimeRemaining: config.previewDuration,
+      config,
     });
   }, []);
 
   // Handle country click during game
   const handleCountryClick = useCallback((countryId: string): 'correct' | 'wrong' | 'already' => {
-    if (!gameState.isActive || gameState.isComplete) return 'wrong';
+    if (!gameState.isActive || gameState.isComplete || gameState.isPreviewPhase) return 'wrong';
+    
+    const config = gameState.config;
     
     // Already clicked this country - apply duplicate penalty
     if (gameState.foundCountries.includes(countryId) || gameState.wrongClicks.includes(countryId)) {
       setGameState(prev => ({
         ...prev,
         duplicateClicks: prev.duplicateClicks + 1,
-        score: prev.score + POINTS_DUPLICATE,
+        score: prev.score + config.duplicatePenalty,
       }));
       return 'already';
     }
@@ -123,13 +198,13 @@ export function useCriticalResponseGame() {
         return {
           ...prev,
           wrongClicks: [...prev.wrongClicks, countryId],
-          score: prev.score + POINTS_WRONG,
+          score: prev.score + config.wrongClickPenalty,
         };
       }
     });
     
     return isTarget ? 'correct' : 'wrong';
-  }, [gameState.isActive, gameState.isComplete, gameState.foundCountries, gameState.wrongClicks, gameState.targetCountries]);
+  }, [gameState.isActive, gameState.isComplete, gameState.isPreviewPhase, gameState.foundCountries, gameState.wrongClicks, gameState.targetCountries, gameState.config]);
 
   // End the game (time up or all found)
   const endGame = useCallback(() => {
@@ -137,23 +212,31 @@ export function useCriticalResponseGame() {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
+    if (previewTimerRef.current) {
+      clearInterval(previewTimerRef.current);
+      previewTimerRef.current = null;
+    }
     
     setGameState(prev => {
-      const timeUsed = GAME_DURATION - prev.timeRemaining;
+      const config = prev.config;
+      const timeUsed = config.gameDuration - prev.timeRemaining;
       const allFound = prev.foundCountries.length === prev.targetCountries.length;
-      const isPerfect = allFound && prev.wrongClicks.length === 0;
+      const isPerfect = allFound && prev.wrongClicks.length === 0 && prev.duplicateClicks === 0;
       
-      let finalScore = prev.score;
+      let baseScore = prev.score;
       
       // Time bonus only if all targets found
       if (allFound) {
-        finalScore += prev.timeRemaining * POINTS_TIME_BONUS;
+        baseScore += prev.timeRemaining * POINTS_TIME_BONUS;
       }
       
       // Perfect bonus
       if (isPerfect) {
-        finalScore += POINTS_PERFECT_BONUS;
+        baseScore += POINTS_PERFECT_BONUS;
       }
+      
+      // Apply multiplier
+      const finalScore = Math.round(baseScore * config.scoreMultiplier);
       
       return {
         ...prev,
@@ -170,6 +253,10 @@ export function useCriticalResponseGame() {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
+    if (previewTimerRef.current) {
+      clearInterval(previewTimerRef.current);
+      previewTimerRef.current = null;
+    }
     
     setGameState({
       isActive: false,
@@ -179,32 +266,77 @@ export function useCriticalResponseGame() {
       foundCountries: [],
       wrongClicks: [],
       duplicateClicks: 0,
-      timeRemaining: GAME_DURATION,
+      timeRemaining: defaultConfig.gameDuration,
       score: 0,
       startTime: 0,
+      difficulty: 'operative',
+      isPreviewPhase: false,
+      previewTimeRemaining: 0,
+      config: defaultConfig,
     });
   }, []);
 
   // Get game summary for results
   const getGameSummary = useCallback((): GameStats => {
-    const timeUsed = GAME_DURATION - gameState.timeRemaining;
+    const config = gameState.config;
+    const timeUsed = config.gameDuration - gameState.timeRemaining;
     const allFound = gameState.foundCountries.length === gameState.targetCountries.length;
-    const isPerfect = allFound && gameState.wrongClicks.length === 0;
+    const isPerfect = allFound && gameState.wrongClicks.length === 0 && gameState.duplicateClicks === 0;
+    
+    // Calculate base score before multiplier
+    let baseScore = gameState.foundCountries.length * POINTS_CORRECT;
+    baseScore += gameState.wrongClicks.length * config.wrongClickPenalty;
+    baseScore += gameState.duplicateClicks * config.duplicatePenalty;
+    if (allFound) {
+      baseScore += gameState.timeRemaining * POINTS_TIME_BONUS;
+    }
+    if (isPerfect) {
+      baseScore += POINTS_PERFECT_BONUS;
+    }
     
     return {
       score: gameState.score,
+      baseScore,
       targetsFound: gameState.foundCountries.length,
       totalTargets: gameState.targetCountries.length,
       wrongClicks: gameState.wrongClicks.length,
       timeUsed,
       isPerfect,
       cause: gameState.cause,
+      difficulty: gameState.difficulty,
+      multiplier: config.scoreMultiplier,
     };
   }, [gameState]);
 
-  // Timer effect
+  // Preview phase timer effect
   useEffect(() => {
-    if (gameState.isActive && !gameState.isComplete && gameState.timeRemaining > 0) {
+    if (gameState.isActive && gameState.isPreviewPhase && gameState.previewTimeRemaining > 0) {
+      previewTimerRef.current = setInterval(() => {
+        setGameState(prev => {
+          if (prev.previewTimeRemaining <= 1) {
+            return { 
+              ...prev, 
+              previewTimeRemaining: 0,
+              isPreviewPhase: false,
+              startTime: Date.now(),
+            };
+          }
+          return { ...prev, previewTimeRemaining: prev.previewTimeRemaining - 1 };
+        });
+      }, 1000);
+      
+      return () => {
+        if (previewTimerRef.current) {
+          clearInterval(previewTimerRef.current);
+          previewTimerRef.current = null;
+        }
+      };
+    }
+  }, [gameState.isActive, gameState.isPreviewPhase]);
+
+  // Main game timer effect
+  useEffect(() => {
+    if (gameState.isActive && !gameState.isComplete && !gameState.isPreviewPhase && gameState.timeRemaining > 0) {
       timerRef.current = setInterval(() => {
         setGameState(prev => {
           if (prev.timeRemaining <= 1) {
@@ -221,24 +353,25 @@ export function useCriticalResponseGame() {
         }
       };
     }
-  }, [gameState.isActive, gameState.isComplete]);
+  }, [gameState.isActive, gameState.isComplete, gameState.isPreviewPhase]);
 
   // End game when time runs out
   useEffect(() => {
-    if (gameState.isActive && gameState.timeRemaining === 0 && !gameState.isComplete) {
+    if (gameState.isActive && !gameState.isPreviewPhase && gameState.timeRemaining === 0 && !gameState.isComplete) {
       endGame();
     }
-  }, [gameState.isActive, gameState.timeRemaining, gameState.isComplete, endGame]);
+  }, [gameState.isActive, gameState.isPreviewPhase, gameState.timeRemaining, gameState.isComplete, endGame]);
 
   // End game when all targets found
   useEffect(() => {
     if (gameState.isActive && 
+        !gameState.isPreviewPhase &&
         gameState.foundCountries.length === gameState.targetCountries.length && 
         gameState.targetCountries.length > 0 &&
         !gameState.isComplete) {
       endGame();
     }
-  }, [gameState.isActive, gameState.foundCountries.length, gameState.targetCountries.length, gameState.isComplete, endGame]);
+  }, [gameState.isActive, gameState.isPreviewPhase, gameState.foundCountries.length, gameState.targetCountries.length, gameState.isComplete, endGame]);
 
   // Check if a country is a target
   const isTarget = useCallback((countryId: string): boolean => {

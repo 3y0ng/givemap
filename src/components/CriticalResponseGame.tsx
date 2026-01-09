@@ -5,16 +5,25 @@ import {
   Geography,
   ZoomableGroup,
 } from 'react-simple-maps';
-import { useCriticalResponseGame } from '@/hooks/useCriticalResponseGame';
+import { useCriticalResponseGame, type GameDifficulty } from '@/hooks/useCriticalResponseGame';
 import { GameHUD } from '@/components/game/GameHUD';
 import { GameResults } from '@/components/game/GameResults';
+import { DifficultySelector } from '@/components/game/DifficultySelector';
+import { PreviewOverlay } from '@/components/game/PreviewOverlay';
 import { countries } from '@/data/countries';
 import { cn } from '@/lib/utils';
 import { Crosshair } from 'lucide-react';
 
 interface CriticalResponseGameProps {
   onClose: () => void;
-  onGameComplete?: (stats: { gamesPlayed: number; gamesCompleted: number; perfectGames: number; bestGameScore: number; fastestGameTime: number }) => void;
+  onGameComplete?: (stats: { 
+    gamesPlayed: number; 
+    gamesCompleted: number; 
+    perfectGames: number; 
+    bestGameScore: number; 
+    fastestGameTime: number;
+    difficulty: GameDifficulty;
+  }) => void;
 }
 
 const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
@@ -65,6 +74,7 @@ const defaultCountryColor = '#1e293b';
 const targetCountryColor = '#ef4444';
 const foundCountryColor = '#22c55e';
 const wrongClickColor = '#ef4444';
+const memoryHiddenColor = '#1e293b';
 
 export function CriticalResponseGame({ onClose, onGameComplete }: CriticalResponseGameProps) {
   const {
@@ -79,14 +89,19 @@ export function CriticalResponseGame({ onClose, onGameComplete }: CriticalRespon
     causeName,
   } = useCriticalResponseGame();
 
+  const [showDifficultySelect, setShowDifficultySelect] = useState(true);
   const [flashCountry, setFlashCountry] = useState<string | null>(null);
   const [scorePopup, setScorePopup] = useState<{ id: string; score: number; x: number; y: number } | null>(null);
 
-  // Start game on mount
+  // Don't auto-start - wait for difficulty selection
   useEffect(() => {
-    startGame();
     return () => resetGame();
   }, []);
+
+  const handleDifficultySelect = useCallback((difficulty: GameDifficulty) => {
+    setShowDifficultySelect(false);
+    startGame(difficulty);
+  }, [startGame]);
 
   const getISOCode = useCallback((geo: any): string | null => {
     const props = geo.properties || {};
@@ -111,37 +126,54 @@ export function CriticalResponseGame({ onClose, onGameComplete }: CriticalRespon
   const getCountryColor = useCallback((isoCode: string | null): string => {
     if (!isoCode) return defaultCountryColor;
     
+    // Always show found countries
     if (isFound(isoCode)) return foundCountryColor;
+    
+    // Flash wrong clicks
     if (flashCountry === isoCode && isWrongClick(isoCode)) return wrongClickColor;
-    if (isTarget(isoCode)) return targetCountryColor;
+    
+    // Memory mode logic: hide targets after preview
+    if (!gameState.config.showTargetsHint && !gameState.isPreviewPhase && gameState.isActive) {
+      // In memory mode after preview, all non-found countries are hidden
+      return memoryHiddenColor;
+    }
+    
+    // Preview phase or normal mode: show target colors
+    if (gameState.isPreviewPhase || gameState.config.showTargetsHint) {
+      if (isTarget(isoCode)) return targetCountryColor;
+    }
     
     return defaultCountryColor;
-  }, [isFound, isTarget, isWrongClick, flashCountry]);
+  }, [isFound, isTarget, isWrongClick, flashCountry, gameState.config.showTargetsHint, gameState.isPreviewPhase, gameState.isActive]);
 
   const handleClick = useCallback((geo: any, e: React.MouseEvent) => {
-    if (!gameState.isActive || gameState.isComplete) return;
+    if (!gameState.isActive || gameState.isComplete || gameState.isPreviewPhase) return;
     
     const isoCode = getISOCode(geo);
     if (!isoCode) return;
     
     const result = handleCountryClick(isoCode);
+    const config = gameState.config;
     
     if (result === 'correct') {
       setScorePopup({ id: isoCode, score: 100, x: e.clientX, y: e.clientY });
       setTimeout(() => setScorePopup(null), 1000);
     } else if (result === 'wrong') {
       setFlashCountry(isoCode);
-      setScorePopup({ id: isoCode, score: -25, x: e.clientX, y: e.clientY });
+      setScorePopup({ id: isoCode, score: config.wrongClickPenalty, x: e.clientX, y: e.clientY });
       setTimeout(() => {
         setFlashCountry(null);
         setScorePopup(null);
       }, 500);
+    } else if (result === 'already') {
+      setScorePopup({ id: isoCode, score: config.duplicatePenalty, x: e.clientX, y: e.clientY });
+      setTimeout(() => setScorePopup(null), 500);
     }
-  }, [gameState.isActive, gameState.isComplete, getISOCode, handleCountryClick]);
+  }, [gameState.isActive, gameState.isComplete, gameState.isPreviewPhase, gameState.config, getISOCode, handleCountryClick]);
 
   const handlePlayAgain = useCallback(() => {
-    startGame();
-  }, [startGame]);
+    setShowDifficultySelect(true);
+  }, []);
 
   const handleExit = useCallback(() => {
     resetGame();
@@ -158,9 +190,15 @@ export function CriticalResponseGame({ onClose, onGameComplete }: CriticalRespon
         perfectGames: stats.isPerfect ? 1 : 0,
         bestGameScore: stats.score,
         fastestGameTime: stats.timeUsed,
+        difficulty: stats.difficulty,
       });
     }
   }, [gameState.isComplete, onGameComplete, getGameSummary]);
+
+  // Show difficulty selector
+  if (showDifficultySelect) {
+    return <DifficultySelector onSelect={handleDifficultySelect} onClose={handleExit} />;
+  }
 
   return (
     <div className="fixed inset-0 z-50 bg-background">
@@ -175,14 +213,25 @@ export function CriticalResponseGame({ onClose, onGameComplete }: CriticalRespon
         </div>
       </div>
 
+      {/* Preview Phase Overlay */}
+      {gameState.isPreviewPhase && (
+        <PreviewOverlay 
+          timeRemaining={gameState.previewTimeRemaining}
+          difficultyName={gameState.config.name}
+          causeName={causeName}
+        />
+      )}
+
       {/* Game HUD */}
-      {gameState.isActive && !gameState.isComplete && (
+      {gameState.isActive && !gameState.isComplete && !gameState.isPreviewPhase && (
         <GameHUD
           timeRemaining={gameState.timeRemaining}
           score={gameState.score}
           targetsFound={gameState.foundCountries.length}
           totalTargets={gameState.targetCountries.length}
           causeName={causeName}
+          difficulty={gameState.config.name}
+          isMemoryMode={!gameState.config.showTargetsHint}
           onExit={handleExit}
         />
       )}
@@ -229,6 +278,8 @@ export function CriticalResponseGame({ onClose, onGameComplete }: CriticalRespon
                   const isFoundCountry = isoCode ? isFound(isoCode) : false;
                   const isWrongCountry = isoCode ? isWrongClick(isoCode) : false;
                   const isFlashing = flashCountry === isoCode;
+                  const showTargetPulse = isTargetCountry && !isFoundCountry && 
+                    (gameState.isPreviewPhase || gameState.config.showTargetsHint);
 
                   return (
                     <Geography
@@ -238,7 +289,7 @@ export function CriticalResponseGame({ onClose, onGameComplete }: CriticalRespon
                       stroke="#0f172a"
                       strokeWidth={0.4}
                       className={cn(
-                        isTargetCountry && !isFoundCountry && "critical-pulse"
+                        showTargetPulse && "critical-pulse"
                       )}
                       style={{
                         default: {
@@ -246,14 +297,14 @@ export function CriticalResponseGame({ onClose, onGameComplete }: CriticalRespon
                           transition: 'all 150ms ease-out',
                           filter: isFoundCountry 
                             ? 'drop-shadow(0 0 8px rgba(34, 197, 94, 0.6))'
-                            : isTargetCountry 
+                            : showTargetPulse 
                               ? 'drop-shadow(0 0 6px rgba(239, 68, 68, 0.5))'
                               : 'brightness(0.7)',
                           opacity: isFlashing ? 0.5 : 1,
                         },
                         hover: {
                           outline: 'none',
-                          cursor: 'crosshair',
+                          cursor: gameState.isPreviewPhase ? 'not-allowed' : 'crosshair',
                           filter: 'brightness(1.2)',
                         },
                         pressed: {

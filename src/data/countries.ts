@@ -1943,6 +1943,963 @@ export const countries: Record<string, CountryData> = {
       },
     },
   },
+  
+  FRA: {
+    id: 'FRA',
+    name: 'France',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '8M at risk', source: 'ONERC 2023' },
+          secondary: { value: 'Heat waves & floods', source: 'Météo-France' },
+          tertiary: { value: 'Alpine glaciers retreating', source: 'CNRS' },
+        },
+        description: 'Record heat waves and flooding affect communities. Alpine ecosystems under threat.',
+        whyItMatters: 'Climate adaptation protects lives and heritage.',
+        impactExamples: [
+          { amount: 25, description: 'plant urban trees for cooling' },
+          { amount: 65, description: 'support flood prevention' },
+          { amount: 180, description: 'fund ecosystem restoration' }
+        ],
+      },
+    },
+  },
+  
+  ITA: {
+    id: 'ITA',
+    name: 'Italy',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '6M at risk', source: 'ISPRA 2023' },
+          secondary: { value: 'Drought & floods', source: 'ISPRA' },
+          tertiary: { value: 'Venice sea level rise', source: 'MOSE' },
+        },
+        description: 'The Po Valley faces severe drought. Venice and coastal areas threatened by rising seas.',
+        whyItMatters: 'Climate action protects cultural heritage and agriculture.',
+        impactExamples: [
+          { amount: 25, description: 'support water conservation' },
+          { amount: 70, description: 'protect coastal communities' },
+          { amount: 190, description: 'fund flood defenses' }
+        ],
+      },
+    },
+  },
+  
+  ESP: {
+    id: 'ESP',
+    name: 'Spain',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '10M at risk', source: 'AEMET 2023' },
+          secondary: { value: 'Severe drought', source: 'MITECO' },
+          tertiary: { value: 'Desertification', source: 'UNCCD' },
+        },
+        description: 'Southern regions face severe drought and desertification. Water scarcity increasing.',
+        whyItMatters: 'Climate adaptation protects agriculture and communities.',
+        impactExamples: [
+          { amount: 25, description: 'support water-saving technology' },
+          { amount: 65, description: 'restore degraded lands' },
+          { amount: 175, description: 'fund drought resilience' }
+        ],
+      },
+    },
+  },
+  
+  GRC: {
+    id: 'GRC',
+    name: 'Greece',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '3M at risk', source: 'NCDP 2023' },
+          secondary: { value: 'Devastating wildfires', source: 'GSCP' },
+          tertiary: { value: 'Heat extremes', source: 'NOA' },
+        },
+        description: 'Record wildfires devastate forests and communities. Heat waves intensifying.',
+        whyItMatters: 'Fire prevention and heat adaptation save lives.',
+        impactExamples: [
+          { amount: 25, description: 'support fire prevention' },
+          { amount: 65, description: 'restore burned forests' },
+          { amount: 170, description: 'fund community resilience' }
+        ],
+      },
+    },
+  },
+  
+  PRT: {
+    id: 'PRT',
+    name: 'Portugal',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '2.5M at risk', source: 'IPMA 2023' },
+          secondary: { value: 'Severe wildfires', source: 'ICNF' },
+          tertiary: { value: 'Drought conditions', source: 'APA' },
+        },
+        description: 'Deadly wildfires and severe drought affect the interior. Climate change accelerating.',
+        whyItMatters: 'Fire prevention and water management are urgent.',
+        impactExamples: [
+          { amount: 25, description: 'support forest management' },
+          { amount: 65, description: 'fund fire prevention' },
+          { amount: 170, description: 'restore burned areas' }
+        ],
+      },
+    },
+  },
+
+  // ==========================================
+  // ADDITIONAL AFRICA - More comprehensive coverage
+  // ==========================================
+  TZA: {
+    id: 'TZA',
+    name: 'Tanzania',
+    causeData: {
+      water: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '25M people', source: 'WHO 2023' },
+          secondary: { value: '~12,000', source: 'UNICEF 2022' },
+          tertiary: { value: '2-4 hours daily', source: 'WaterAid' },
+        },
+        description: 'Rural communities face significant water access challenges. Infrastructure gaps persist.',
+        whyItMatters: 'Water access enables health and development.',
+        impactExamples: [
+          { amount: 25, description: 'provide water access for a family' },
+          { amount: 65, description: 'repair community water points' },
+          { amount: 180, description: 'help build sustainable systems' }
+        ],
+      },
+      education: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '3.5M children', source: 'UNESCO 2023' },
+          secondary: { value: '65%', source: 'World Bank' },
+          tertiary: { value: '7% gap', source: 'UNICEF' },
+        },
+        description: 'While enrollment improved, quality and secondary access remain challenges.',
+        whyItMatters: 'Quality education builds futures.',
+        impactExamples: [
+          { amount: 25, description: 'provide school supplies' },
+          { amount: 60, description: 'support teacher training' },
+          { amount: 160, description: 'help improve schools' }
+        ],
+      },
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '15M people', source: 'OCHA 2023' },
+          secondary: { value: 'Kilimanjaro glaciers melting', source: 'TANAPA' },
+          tertiary: { value: 'Drought cycles', source: 'FAO' },
+        },
+        description: 'Iconic Kilimanjaro glaciers nearly gone. Climate affects agriculture and wildlife.',
+        whyItMatters: 'Climate action protects ecosystems and livelihoods.',
+        impactExamples: [
+          { amount: 25, description: 'plant trees for reforestation' },
+          { amount: 65, description: 'support sustainable farming' },
+          { amount: 175, description: 'protect wildlife corridors' }
+        ],
+      },
+    },
+  },
+  
+  MOZ: {
+    id: 'MOZ',
+    name: 'Mozambique',
+    causeData: {
+      water: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '18M people', source: 'WHO 2023' },
+          secondary: { value: '~15,000', source: 'UNICEF 2022' },
+          tertiary: { value: '3-5 hours daily', source: 'WaterAid' },
+        },
+        description: 'Cyclones have destroyed water infrastructure. Rural access extremely limited.',
+        whyItMatters: 'Rebuilding water systems saves lives.',
+        impactExamples: [
+          { amount: 25, description: 'provide emergency water' },
+          { amount: 70, description: 'repair cyclone damage' },
+          { amount: 200, description: 'build resilient systems' }
+        ],
+      },
+      healthcare: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '15M people', source: 'WHO 2023' },
+          secondary: { value: '~45,000', source: 'UNICEF 2022' },
+          tertiary: { value: '4+ hours', source: 'WHO' },
+        },
+        description: 'Healthcare infrastructure devastated by cyclones. Many communities lack access.',
+        whyItMatters: 'Healthcare rebuilding is essential.',
+        impactExamples: [
+          { amount: 25, description: 'provide medicines' },
+          { amount: 70, description: 'support mobile clinics' },
+          { amount: 190, description: 'help rebuild facilities' }
+        ],
+      },
+      climate: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '12M people', source: 'OCHA 2023' },
+          secondary: { value: 'Cyclone Idai & Kenneth', source: 'OCHA' },
+          tertiary: { value: 'Recurring disasters', source: 'INGC' },
+        },
+        description: 'Among the most climate-vulnerable countries. Devastating cyclones increasing.',
+        whyItMatters: 'Climate resilience is survival.',
+        impactExamples: [
+          { amount: 25, description: 'plant coastal mangroves' },
+          { amount: 70, description: 'build cyclone shelters' },
+          { amount: 200, description: 'support early warning systems' }
+        ],
+      },
+    },
+  },
+  
+  AGO: {
+    id: 'AGO',
+    name: 'Angola',
+    causeData: {
+      water: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '15M people', source: 'WHO 2023' },
+          secondary: { value: '~18,000', source: 'UNICEF 2022' },
+          tertiary: { value: '2-4 hours daily', source: 'WaterAid' },
+        },
+        description: 'Despite oil wealth, rural water access remains very limited.',
+        whyItMatters: 'Water equity ensures development benefits all.',
+        impactExamples: [
+          { amount: 25, description: 'provide water access' },
+          { amount: 65, description: 'build community systems' },
+          { amount: 175, description: 'extend infrastructure' }
+        ],
+      },
+      hunger: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '3.8M people', source: 'WFP 2023' },
+          secondary: { value: '1.5M children', source: 'UNICEF' },
+          tertiary: { value: '2+ meals/week', source: 'WFP' },
+        },
+        description: 'Drought in the south has created food insecurity affecting millions.',
+        whyItMatters: 'Food security supports families and communities.',
+        impactExamples: [
+          { amount: 25, description: 'provide food assistance' },
+          { amount: 65, description: 'supply nutrition support' },
+          { amount: 170, description: 'support drought recovery' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '5M people', source: 'OCHA 2023' },
+          secondary: { value: 'Severe drought', source: 'OCHA' },
+          tertiary: { value: 'Flooding in north', source: 'INGH' },
+        },
+        description: 'Southern drought and northern flooding affect millions. Climate extremes increasing.',
+        whyItMatters: 'Climate adaptation protects vulnerable communities.',
+        impactExamples: [
+          { amount: 25, description: 'support drought resilience' },
+          { amount: 70, description: 'provide climate-smart agriculture' },
+          { amount: 190, description: 'fund adaptation programs' }
+        ],
+      },
+    },
+  },
+  
+  NER: {
+    id: 'NER',
+    name: 'Niger',
+    causeData: {
+      water: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '15M people', source: 'WHO 2023' },
+          secondary: { value: '~20,000', source: 'UNICEF 2022' },
+          tertiary: { value: '3-6 hours daily', source: 'WaterAid' },
+        },
+        description: 'Sahel drought severely limits water access. Desert conditions expanding.',
+        whyItMatters: 'Water is survival in the Sahel.',
+        impactExamples: [
+          { amount: 30, description: 'provide water for a family' },
+          { amount: 80, description: 'support community wells' },
+          { amount: 220, description: 'build drought-resistant systems' }
+        ],
+      },
+      education: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '4M children', source: 'UNESCO 2023' },
+          secondary: { value: '80%', source: 'World Bank' },
+          tertiary: { value: '18% gap', source: 'UNICEF' },
+        },
+        description: 'Among the lowest enrollment rates globally. Girls face severe barriers.',
+        whyItMatters: 'Education is transformational in the Sahel.',
+        impactExamples: [
+          { amount: 30, description: 'provide school supplies' },
+          { amount: 75, description: 'support girls education' },
+          { amount: 200, description: 'train community teachers' }
+        ],
+      },
+      hunger: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '4.4M people', source: 'WFP 2023' },
+          secondary: { value: '2M children', source: 'UNICEF' },
+          tertiary: { value: '4+ meals/week', source: 'WFP' },
+        },
+        description: 'Chronic food insecurity in the Sahel. Climate change worsening conditions.',
+        whyItMatters: 'Food assistance saves lives.',
+        impactExamples: [
+          { amount: 25, description: 'provide emergency food' },
+          { amount: 70, description: 'supply nutrition treatment' },
+          { amount: 180, description: 'support sustainable farming' }
+        ],
+      },
+      climate: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '10M people', source: 'OCHA 2023' },
+          secondary: { value: 'Sahel desertification', source: 'UNCCD' },
+          tertiary: { value: 'Extreme heat', source: 'WMO' },
+        },
+        description: 'The Sahel faces desertification and extreme heat. Climate impacts are severe.',
+        whyItMatters: 'Climate action is existential in the Sahel.',
+        impactExamples: [
+          { amount: 25, description: 'plant trees against desertification' },
+          { amount: 70, description: 'support the Great Green Wall' },
+          { amount: 200, description: 'fund community adaptation' }
+        ],
+      },
+    },
+  },
+  
+  MLI: {
+    id: 'MLI',
+    name: 'Mali',
+    causeData: {
+      water: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '12M people', source: 'WHO 2023' },
+          secondary: { value: '~15,000', source: 'UNICEF 2022' },
+          tertiary: { value: '3-5 hours daily', source: 'WaterAid' },
+        },
+        description: 'Conflict and climate have disrupted water access across much of the country.',
+        whyItMatters: 'Water access is humanitarian priority.',
+        impactExamples: [
+          { amount: 30, description: 'provide emergency water' },
+          { amount: 80, description: 'repair damaged systems' },
+          { amount: 220, description: 'build conflict-resilient infrastructure' }
+        ],
+      },
+      education: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '2.8M children', source: 'UNESCO 2023' },
+          secondary: { value: '75%', source: 'World Bank' },
+          tertiary: { value: '16% gap', source: 'UNICEF' },
+        },
+        description: 'Conflict has closed schools across the north and center. Education under attack.',
+        whyItMatters: 'Safe schools protect children\'s futures.',
+        impactExamples: [
+          { amount: 30, description: 'provide learning materials' },
+          { amount: 75, description: 'support safe learning spaces' },
+          { amount: 200, description: 'train teachers in conflict areas' }
+        ],
+      },
+      hunger: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '3.8M people', source: 'WFP 2023' },
+          secondary: { value: '1.2M children', source: 'UNICEF' },
+          tertiary: { value: '4+ meals/week', source: 'WFP' },
+        },
+        description: 'Conflict and drought have created widespread food insecurity.',
+        whyItMatters: 'Food assistance is lifesaving.',
+        impactExamples: [
+          { amount: 25, description: 'provide emergency food' },
+          { amount: 70, description: 'supply nutrition support' },
+          { amount: 180, description: 'support farming communities' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '8M people', source: 'OCHA 2023' },
+          secondary: { value: 'Sahel drought', source: 'UNCCD' },
+          tertiary: { value: 'Niger River shrinking', source: 'FAO' },
+        },
+        description: 'The Niger River is shrinking. Desertification threatens communities.',
+        whyItMatters: 'Climate adaptation is urgent.',
+        impactExamples: [
+          { amount: 25, description: 'support reforestation' },
+          { amount: 70, description: 'protect river ecosystems' },
+          { amount: 190, description: 'fund adaptation' }
+        ],
+      },
+    },
+  },
+  
+  BFA: {
+    id: 'BFA',
+    name: 'Burkina Faso',
+    causeData: {
+      water: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '10M people', source: 'WHO 2023' },
+          secondary: { value: '~12,000', source: 'UNICEF 2022' },
+          tertiary: { value: '2-5 hours daily', source: 'WaterAid' },
+        },
+        description: 'Conflict has displaced millions and disrupted water access.',
+        whyItMatters: 'Humanitarian water response saves lives.',
+        impactExamples: [
+          { amount: 30, description: 'provide emergency water' },
+          { amount: 75, description: 'support displaced communities' },
+          { amount: 200, description: 'rebuild water systems' }
+        ],
+      },
+      education: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '1.5M children', source: 'UNESCO 2023' },
+          secondary: { value: '70%', source: 'World Bank' },
+          tertiary: { value: '14% gap', source: 'UNICEF' },
+        },
+        description: 'Thousands of schools closed due to conflict. Education crisis escalating.',
+        whyItMatters: 'Children need safe learning spaces.',
+        impactExamples: [
+          { amount: 30, description: 'provide learning materials' },
+          { amount: 75, description: 'support temporary schools' },
+          { amount: 200, description: 'train teachers' }
+        ],
+      },
+      hunger: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '3.5M people', source: 'WFP 2023' },
+          secondary: { value: '1.3M children', source: 'UNICEF' },
+          tertiary: { value: '4+ meals/week', source: 'WFP' },
+        },
+        description: 'Conflict and displacement have created severe food insecurity.',
+        whyItMatters: 'Food assistance is essential.',
+        impactExamples: [
+          { amount: 25, description: 'provide emergency food' },
+          { amount: 70, description: 'supply nutrition treatment' },
+          { amount: 180, description: 'support food distribution' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '6M people', source: 'OCHA 2023' },
+          secondary: { value: 'Sahel drought', source: 'UNCCD' },
+          tertiary: { value: 'Land degradation', source: 'FAO' },
+        },
+        description: 'Climate change compounds conflict challenges in the Sahel.',
+        whyItMatters: 'Climate resilience supports peace.',
+        impactExamples: [
+          { amount: 25, description: 'plant trees' },
+          { amount: 70, description: 'support sustainable farming' },
+          { amount: 190, description: 'fund adaptation' }
+        ],
+      },
+    },
+  },
+  
+  TCD: {
+    id: 'TCD',
+    name: 'Chad',
+    causeData: {
+      water: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '11M people', source: 'WHO 2023' },
+          secondary: { value: '~18,000', source: 'UNICEF 2022' },
+          tertiary: { value: '4-6 hours daily', source: 'WaterAid' },
+        },
+        description: 'Lake Chad has shrunk dramatically. Water scarcity affects millions.',
+        whyItMatters: 'Water is survival in an arid climate.',
+        impactExamples: [
+          { amount: 30, description: 'provide water access' },
+          { amount: 80, description: 'support communities' },
+          { amount: 220, description: 'build sustainable systems' }
+        ],
+      },
+      education: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '3M children', source: 'UNESCO 2023' },
+          secondary: { value: '78%', source: 'World Bank' },
+          tertiary: { value: '20% gap', source: 'UNICEF' },
+        },
+        description: 'Among the lowest enrollment globally. Conflict zones face school closures.',
+        whyItMatters: 'Education transforms communities.',
+        impactExamples: [
+          { amount: 30, description: 'provide school supplies' },
+          { amount: 75, description: 'support girls education' },
+          { amount: 200, description: 'train teachers' }
+        ],
+      },
+      hunger: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '2.8M people', source: 'WFP 2023' },
+          secondary: { value: '1M children', source: 'UNICEF' },
+          tertiary: { value: '4+ meals/week', source: 'WFP' },
+        },
+        description: 'Food insecurity chronic in the Sahel region.',
+        whyItMatters: 'Food security is foundational.',
+        impactExamples: [
+          { amount: 25, description: 'provide food' },
+          { amount: 70, description: 'supply nutrition' },
+          { amount: 180, description: 'support farming' }
+        ],
+      },
+      climate: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '7M people', source: 'OCHA 2023' },
+          secondary: { value: 'Lake Chad shrinking', source: 'LCBC' },
+          tertiary: { value: '90% lake loss', source: 'UNEP' },
+        },
+        description: 'Lake Chad has shrunk by 90%. One of the clearest examples of climate crisis.',
+        whyItMatters: 'Saving Lake Chad saves millions of livelihoods.',
+        impactExamples: [
+          { amount: 25, description: 'support lake conservation' },
+          { amount: 70, description: 'fund sustainable water use' },
+          { amount: 200, description: 'restore watershed ecosystems' }
+        ],
+      },
+    },
+  },
+  
+  ZAF: {
+    id: 'ZAF',
+    name: 'South Africa',
+    causeData: {
+      water: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '8M people', source: 'WHO 2023' },
+          secondary: { value: '~5,000', source: 'UNICEF 2022' },
+          tertiary: { value: '1-2 hours daily', source: 'WaterAid' },
+        },
+        description: 'Day Zero water crises threaten major cities. Rural access gaps persist.',
+        whyItMatters: 'Water security is a national priority.',
+        impactExamples: [
+          { amount: 25, description: 'support water conservation' },
+          { amount: 65, description: 'extend rural access' },
+          { amount: 175, description: 'fund resilient infrastructure' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '1M children', source: 'UNESCO 2023' },
+          secondary: { value: '55%', source: 'World Bank' },
+          tertiary: { value: '5% gap', source: 'UNICEF' },
+        },
+        description: 'While enrollment is high, quality gaps and inequality persist.',
+        whyItMatters: 'Quality education builds opportunity.',
+        impactExamples: [
+          { amount: 25, description: 'provide learning materials' },
+          { amount: 60, description: 'support teacher development' },
+          { amount: 160, description: 'improve underserved schools' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '15M people', source: 'OCHA 2023' },
+          secondary: { value: 'Severe drought', source: 'DWS' },
+          tertiary: { value: 'Flooding & fires', source: 'SAWS' },
+        },
+        description: 'Water scarcity and climate extremes threaten communities. Coal dependence must shift.',
+        whyItMatters: 'Just transition protects workers and climate.',
+        impactExamples: [
+          { amount: 25, description: 'support renewable energy' },
+          { amount: 70, description: 'fund drought resilience' },
+          { amount: 200, description: 'invest in just transition' }
+        ],
+      },
+    },
+  },
+  
+  EGY: {
+    id: 'EGY',
+    name: 'Egypt',
+    causeData: {
+      water: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '10M people', source: 'WHO 2023' },
+          secondary: { value: '~8,000', source: 'UNICEF 2022' },
+          tertiary: { value: '1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Nile water availability decreasing. Upstream dam concerns grow.',
+        whyItMatters: 'Water diplomacy and efficiency are essential.',
+        impactExamples: [
+          { amount: 25, description: 'support water conservation' },
+          { amount: 65, description: 'improve irrigation efficiency' },
+          { amount: 175, description: 'fund water reuse projects' }
+        ],
+      },
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '12M people', source: 'OCHA 2023' },
+          secondary: { value: 'Nile Delta flooding', source: 'EEAA' },
+          tertiary: { value: 'Sea level rise', source: 'IPCC' },
+        },
+        description: 'Rising seas threaten the densely populated Nile Delta. Heat extremes increasing.',
+        whyItMatters: 'Delta adaptation protects millions.',
+        impactExamples: [
+          { amount: 25, description: 'support coastal protection' },
+          { amount: 70, description: 'fund climate-smart agriculture' },
+          { amount: 190, description: 'protect delta communities' }
+        ],
+      },
+    },
+  },
+
+  // ==========================================
+  // ADDITIONAL ASIA - More comprehensive coverage  
+  // ==========================================
+  CHN: {
+    id: 'CHN',
+    name: 'China',
+    causeData: {
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '200M at risk', source: 'OCHA 2023' },
+          secondary: { value: 'Record floods & droughts', source: 'CMA' },
+          tertiary: { value: 'Glacial melt', source: 'CAS' },
+        },
+        description: 'Extreme flooding and droughts affect hundreds of millions. Himalayan glaciers retreating.',
+        whyItMatters: 'Climate action in China has global impact.',
+        impactExamples: [
+          { amount: 25, description: 'support renewable energy' },
+          { amount: 70, description: 'fund flood prevention' },
+          { amount: 200, description: 'protect watersheds' }
+        ],
+      },
+    },
+  },
+  
+  JPN: {
+    id: 'JPN',
+    name: 'Japan',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '15M at risk', source: 'JMA 2023' },
+          secondary: { value: 'Intensifying typhoons', source: 'JMA' },
+          tertiary: { value: 'Extreme heat', source: 'MOE' },
+        },
+        description: 'Typhoons intensifying. Record heat waves and flooding events increasing.',
+        whyItMatters: 'Climate adaptation protects communities.',
+        impactExamples: [
+          { amount: 25, description: 'support disaster preparedness' },
+          { amount: 70, description: 'fund heat mitigation' },
+          { amount: 190, description: 'strengthen infrastructure' }
+        ],
+      },
+    },
+  },
+  
+  KOR: {
+    id: 'KOR',
+    name: 'South Korea',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '8M at risk', source: 'KMA 2023' },
+          secondary: { value: 'Flooding increasing', source: 'KMA' },
+          tertiary: { value: 'Heat wave deaths', source: 'KCDC' },
+        },
+        description: 'Urban flooding and heat waves affect millions. Transition from coal accelerating.',
+        whyItMatters: 'Climate action builds resilience.',
+        impactExamples: [
+          { amount: 25, description: 'support urban greening' },
+          { amount: 65, description: 'fund flood prevention' },
+          { amount: 175, description: 'accelerate energy transition' }
+        ],
+      },
+    },
+  },
+  
+  LKA: {
+    id: 'LKA',
+    name: 'Sri Lanka',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '2M people', source: 'WHO 2023' },
+          secondary: { value: '~1,200', source: 'UNICEF 2022' },
+          tertiary: { value: '<1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Northern and eastern regions face water access challenges post-conflict.',
+        whyItMatters: 'Water equity supports reconciliation.',
+        impactExamples: [
+          { amount: 20, description: 'provide water access' },
+          { amount: 50, description: 'support community systems' },
+          { amount: 140, description: 'help rebuild infrastructure' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '5M people', source: 'OCHA 2023' },
+          secondary: { value: 'Monsoon flooding', source: 'DMC' },
+          tertiary: { value: 'Drought cycles', source: 'FAO' },
+        },
+        description: 'Flooding and droughts increasingly severe. Agricultural communities vulnerable.',
+        whyItMatters: 'Climate adaptation supports recovery.',
+        impactExamples: [
+          { amount: 25, description: 'support flood resilience' },
+          { amount: 65, description: 'provide drought-resistant crops' },
+          { amount: 175, description: 'fund community adaptation' }
+        ],
+      },
+    },
+  },
+  
+  KHM: {
+    id: 'KHM',
+    name: 'Cambodia',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '4M people', source: 'WHO 2023' },
+          secondary: { value: '~2,500', source: 'UNICEF 2022' },
+          tertiary: { value: '1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Rural communities still lack improved water sources. Arsenic contamination in some areas.',
+        whyItMatters: 'Clean water prevents disease.',
+        impactExamples: [
+          { amount: 20, description: 'provide water filters' },
+          { amount: 55, description: 'support community wells' },
+          { amount: 150, description: 'help extend infrastructure' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '500K children', source: 'UNESCO 2023' },
+          secondary: { value: '60%', source: 'World Bank' },
+          tertiary: { value: '5% gap', source: 'UNICEF' },
+        },
+        description: 'Secondary completion rates remain low, especially in rural areas.',
+        whyItMatters: 'Education builds futures.',
+        impactExamples: [
+          { amount: 20, description: 'provide school supplies' },
+          { amount: 50, description: 'support scholarships' },
+          { amount: 140, description: 'help improve schools' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '6M people', source: 'OCHA 2023' },
+          secondary: { value: 'Mekong changes', source: 'MRC' },
+          tertiary: { value: 'Severe flooding', source: 'NCDM' },
+        },
+        description: 'Mekong flow changes affect fisheries and farming. Flooding intensifying.',
+        whyItMatters: 'Climate adaptation protects livelihoods.',
+        impactExamples: [
+          { amount: 25, description: 'support climate-smart farming' },
+          { amount: 65, description: 'protect fish stocks' },
+          { amount: 175, description: 'fund adaptation' }
+        ],
+      },
+    },
+  },
+  
+  LAO: {
+    id: 'LAO',
+    name: 'Laos',
+    causeData: {
+      water: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '2M people', source: 'WHO 2023' },
+          secondary: { value: '~2,000', source: 'UNICEF 2022' },
+          tertiary: { value: '1-2 hours daily', source: 'WaterAid' },
+        },
+        description: 'Remote mountain communities lack water infrastructure.',
+        whyItMatters: 'Water access supports development.',
+        impactExamples: [
+          { amount: 20, description: 'provide water access' },
+          { amount: 55, description: 'support community systems' },
+          { amount: 150, description: 'help build infrastructure' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '300K children', source: 'UNESCO 2023' },
+          secondary: { value: '58%', source: 'World Bank' },
+          tertiary: { value: '6% gap', source: 'UNICEF' },
+        },
+        description: 'Ethnic minority communities face educational barriers.',
+        whyItMatters: 'Inclusive education strengthens society.',
+        impactExamples: [
+          { amount: 20, description: 'provide supplies' },
+          { amount: 50, description: 'support bilingual education' },
+          { amount: 140, description: 'help remote schools' }
+        ],
+      },
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '3M people', source: 'OCHA 2023' },
+          secondary: { value: 'Flooding increasing', source: 'NDMO' },
+          tertiary: { value: 'Dam impacts', source: 'MRC' },
+        },
+        description: 'Flooding affects communities. Dam development changing river ecosystems.',
+        whyItMatters: 'Sustainable development protects communities.',
+        impactExamples: [
+          { amount: 25, description: 'support flood preparedness' },
+          { amount: 65, description: 'protect river communities' },
+          { amount: 175, description: 'fund sustainable practices' }
+        ],
+      },
+    },
+  },
+
+  // ==========================================
+  // ADDITIONAL OCEANIA
+  // ==========================================  
+  NZL: {
+    id: 'NZL',
+    name: 'New Zealand',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '1M at risk', source: 'NIWA 2023' },
+          secondary: { value: 'Glacier retreat', source: 'NIWA' },
+          tertiary: { value: 'Flooding increasing', source: 'MfE' },
+        },
+        description: 'Glaciers retreating rapidly. Flooding and storms increasingly severe.',
+        whyItMatters: 'Climate action protects unique ecosystems.',
+        impactExamples: [
+          { amount: 25, description: 'restore native forests' },
+          { amount: 70, description: 'support flood prevention' },
+          { amount: 190, description: 'fund ecosystem protection' }
+        ],
+      },
+    },
+  },
+  
+  PNG: {
+    id: 'PNG',
+    name: 'Papua New Guinea',
+    causeData: {
+      water: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '5M people', source: 'WHO 2023' },
+          secondary: { value: '~8,000', source: 'UNICEF 2022' },
+          tertiary: { value: '2-3 hours daily', source: 'WaterAid' },
+        },
+        description: 'Remote highland and island communities face severe water access challenges.',
+        whyItMatters: 'Water access is essential for health.',
+        impactExamples: [
+          { amount: 25, description: 'provide water access' },
+          { amount: 65, description: 'support community systems' },
+          { amount: 180, description: 'build remote infrastructure' }
+        ],
+      },
+      education: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '800K children', source: 'UNESCO 2023' },
+          secondary: { value: '55%', source: 'World Bank' },
+          tertiary: { value: '8% gap', source: 'UNICEF' },
+        },
+        description: 'Remote communities lack schools. Teacher shortage is severe.',
+        whyItMatters: 'Education opens opportunities.',
+        impactExamples: [
+          { amount: 25, description: 'provide supplies' },
+          { amount: 65, description: 'support remote schools' },
+          { amount: 175, description: 'train teachers' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '4M people', source: 'OCHA 2023' },
+          secondary: { value: 'Rising seas', source: 'IPCC' },
+          tertiary: { value: 'Coastal erosion', source: 'CCDA' },
+        },
+        description: 'Low-lying islands face existential threat. Rainforests under pressure.',
+        whyItMatters: 'Climate action protects communities and forests.',
+        impactExamples: [
+          { amount: 25, description: 'plant coastal protection' },
+          { amount: 70, description: 'protect rainforests' },
+          { amount: 200, description: 'support community adaptation' }
+        ],
+      },
+    },
+  },
+  
+  SLB: {
+    id: 'SLB',
+    name: 'Solomon Islands',
+    causeData: {
+      climate: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '700K people', source: 'OCHA 2023' },
+          secondary: { value: 'Islands disappearing', source: 'IPCC' },
+          tertiary: { value: 'Sea level rise', source: 'SPREP' },
+        },
+        description: 'Five islands already lost to rising seas. Climate change is existential.',
+        whyItMatters: 'Pacific islands are climate frontlines.',
+        impactExamples: [
+          { amount: 25, description: 'support relocation planning' },
+          { amount: 70, description: 'protect coastal communities' },
+          { amount: 200, description: 'fund climate adaptation' }
+        ],
+      },
+    },
+  },
+  
+  VUT: {
+    id: 'VUT',
+    name: 'Vanuatu',
+    causeData: {
+      climate: {
+        needLevel: 'critical',
+        stats: {
+          primary: { value: '320K people', source: 'OCHA 2023' },
+          secondary: { value: 'Cyclone devastation', source: 'NDMO' },
+          tertiary: { value: 'Sea level rise', source: 'IPCC' },
+        },
+        description: 'Among the most disaster-prone nations. Leading climate justice advocacy.',
+        whyItMatters: 'Vanuatu represents climate frontline nations.',
+        impactExamples: [
+          { amount: 25, description: 'build cyclone shelters' },
+          { amount: 70, description: 'support community resilience' },
+          { amount: 200, description: 'fund climate adaptation' }
+        ],
+      },
+    },
+  },
 
   // ==========================================
   // SMALL ISLAND NATIONS - Existential climate threat

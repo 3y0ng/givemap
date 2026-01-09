@@ -23,12 +23,53 @@ const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
 
 // Map from numeric country codes to our ISO_A3 codes
 const numericToISO3: Record<string, string> = {
-  '231': 'ETH', '404': 'KEN', '566': 'NGA', '356': 'IND', '050': 'BGD',
-  '180': 'COD', '834': 'TZA', '800': 'UGA', '508': 'MOZ', '450': 'MDG',
-  '586': 'PAK', '004': 'AFG', '887': 'YEM', '332': 'HTI', '728': 'SSD',
-  '076': 'BRA', '604': 'PER', '608': 'PHL', '704': 'VNM', '716': 'ZWE',
-  '894': 'ZMB', '524': 'NPL', '104': 'MMR', '120': 'CMR', '706': 'SOM',
-  '729': 'SDN', '454': 'MWI', '686': 'SEN', '288': 'GHA',
+  // Africa
+  '231': 'ETH', '404': 'KEN', '566': 'NGA', '180': 'COD', '834': 'TZA',
+  '800': 'UGA', '508': 'MOZ', '450': 'MDG', '728': 'SSD', '706': 'SOM',
+  '729': 'SDN', '454': 'MWI', '686': 'SEN', '288': 'GHA', '120': 'CMR',
+  '716': 'ZWE', '894': 'ZMB', '024': 'AGO', '562': 'NER', '466': 'MLI',
+  '854': 'BFA', '148': 'TCD', '178': 'COG', '140': 'CAF', '426': 'LSO',
+  '748': 'SWZ', '072': 'BWA', '516': 'NAM', '710': 'ZAF', '818': 'EGY',
+  '504': 'MAR', '012': 'DZA', '788': 'TUN', '434': 'LYA', '232': 'ERI',
+  '262': 'DJI', '646': 'RWA', '108': 'BDI', '768': 'TGO', '204': 'BEN',
+  '384': 'CIV', '430': 'LBR', '694': 'SLE', '324': 'GIN', '624': 'GNB',
+  '270': 'GMB', '478': 'MRT',
+  // Middle East
+  '887': 'YEM', '760': 'SYR', '368': 'IRQ', '364': 'IRN', '400': 'JOR',
+  '422': 'LBN', '275': 'PSE', '376': 'ISR', '682': 'SAU', '784': 'ARE',
+  '512': 'OMN', '634': 'QAT', '048': 'BHR', '414': 'KWT', '792': 'TUR',
+  // South Asia
+  '356': 'IND', '050': 'BGD', '586': 'PAK', '524': 'NPL', '004': 'AFG',
+  '144': 'LKA', '064': 'BTN', '462': 'MDV',
+  // Southeast Asia
+  '104': 'MMR', '608': 'PHL', '704': 'VNM', '360': 'IDN', '458': 'MYS',
+  '764': 'THA', '116': 'KHM', '418': 'LAO', '702': 'SGP', '096': 'BRN',
+  '626': 'TLS',
+  // East Asia
+  '156': 'CHN', '392': 'JPN', '410': 'KOR', '408': 'PRK', '496': 'MNG',
+  '158': 'TWN',
+  // Central Asia
+  '398': 'KAZ', '860': 'UZB', '795': 'TKM', '417': 'KGZ', '762': 'TJK',
+  // Americas
+  '840': 'USA', '124': 'CAN', '484': 'MEX', '076': 'BRA', '032': 'ARG',
+  '604': 'PER', '170': 'COL', '862': 'VEN', '152': 'CHL', '218': 'ECU',
+  '068': 'BOL', '600': 'PRY', '858': 'URY', '328': 'GUY', '740': 'SUR',
+  '332': 'HTI', '214': 'DOM', '192': 'CUB', '388': 'JAM', '780': 'TTO',
+  '320': 'GTM', '340': 'HND', '222': 'SLV', '558': 'NIC', '188': 'CRI',
+  '591': 'PAN', '084': 'BLZ',
+  // Europe
+  '276': 'DEU', '250': 'FRA', '826': 'GBR', '380': 'ITA', '724': 'ESP',
+  '620': 'PRT', '528': 'NLD', '056': 'BEL', '040': 'AUT', '756': 'CHE',
+  '616': 'POL', '203': 'CZE', '703': 'SVK', '348': 'HUN', '642': 'ROU',
+  '100': 'BGR', '300': 'GRC', '752': 'SWE', '578': 'NOR', '208': 'DNK',
+  '246': 'FIN', '372': 'IRL', '643': 'RUS', '804': 'UKR', '112': 'BLR',
+  '440': 'LTU', '428': 'LVA', '233': 'EST', '498': 'MDA', '807': 'MKD',
+  '070': 'BIH', '191': 'HRV', '705': 'SVN', '499': 'MNE', '688': 'SRB',
+  '008': 'ALB', '352': 'ISL',
+  // Oceania
+  '036': 'AUS', '554': 'NZL', '598': 'PNG', '242': 'FJI', '090': 'SLB',
+  '548': 'VUT', '882': 'WSM', '776': 'TON', '296': 'KIR', '798': 'TUV',
+  '584': 'MHL', '583': 'FSM', '585': 'PLW', '520': 'NRU',
 };
 
 // Tactical color scheme for map

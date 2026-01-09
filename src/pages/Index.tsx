@@ -98,6 +98,7 @@ const Index = () => {
     perfectGames: number;
     bestGameScore: number;
     fastestGameTime: number;
+    difficulty: import('@/hooks/useCriticalResponseGame').GameDifficulty;
   }) => {
     mission.recordGameComplete(stats);
   }, [mission]);

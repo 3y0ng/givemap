@@ -1,4 +1,4 @@
-import { Timer, Target, X, Crosshair } from 'lucide-react';
+import { Timer, Target, X, Crosshair, Brain } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -8,6 +8,8 @@ interface GameHUDProps {
   targetsFound: number;
   totalTargets: number;
   causeName: string;
+  difficulty: string;
+  isMemoryMode: boolean;
   onExit: () => void;
 }
 
@@ -17,6 +19,8 @@ export function GameHUD({
   targetsFound,
   totalTargets,
   causeName,
+  difficulty,
+  isMemoryMode,
   onExit,
 }: GameHUDProps) {
   const isLowTime = timeRemaining <= 10;
@@ -55,7 +59,8 @@ export function GameHUD({
             <Crosshair className="h-4 w-4 md:h-5 md:w-5 text-primary" />
             <span className={cn(
               "font-mono text-sm md:text-base font-bold transition-transform",
-              score > 0 && "text-primary"
+              score > 0 && "text-primary",
+              score < 0 && "text-need-critical"
             )}>
               {score}
             </span>
@@ -72,11 +77,20 @@ export function GameHUD({
           </Button>
         </div>
 
-        {/* Bottom row - Cause name */}
-        <div className="mt-2 pt-2 border-t border-border/50">
-          <p className="text-[10px] md:text-xs uppercase tracking-widest text-center font-mono text-muted-foreground">
+        {/* Bottom row - Cause name and difficulty badge */}
+        <div className="mt-2 pt-2 border-t border-border/50 flex items-center justify-between">
+          <p className="text-[10px] md:text-xs uppercase tracking-widest font-mono text-muted-foreground">
             Mission: Locate all <span className="text-primary">{causeName}</span> critical zones
           </p>
+          <div className={cn(
+            "flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono uppercase",
+            isMemoryMode 
+              ? "bg-purple-500/20 text-purple-400 border border-purple-400/30"
+              : "bg-primary/20 text-primary border border-primary/30"
+          )}>
+            {isMemoryMode && <Brain className="h-3 w-3" />}
+            {difficulty}
+          </div>
         </div>
       </div>
     </div>

@@ -177,6 +177,31 @@ export const achievements: Achievement[] = [
     category: 'engagement',
     checkUnlocked: (p) => (p.fastestGameTime ?? Infinity) <= 30,
   },
+  // Memory mode achievements
+  {
+    id: 'memory_master',
+    name: 'Memory Master',
+    description: 'Complete a mission on COMMANDER',
+    icon: 'Brain',
+    category: 'engagement',
+    checkUnlocked: (p) => (p.commanderGamesCompleted ?? 0) >= 1,
+  },
+  {
+    id: 'legendary_agent',
+    name: 'Legendary Agent',
+    description: 'Complete a mission on LEGEND',
+    icon: 'Crown',
+    category: 'engagement',
+    checkUnlocked: (p) => (p.legendGamesCompleted ?? 0) >= 1,
+  },
+  {
+    id: 'perfect_memory',
+    name: 'Perfect Memory',
+    description: 'Perfect score on COMMANDER or LEGEND',
+    icon: 'Sparkles',
+    category: 'engagement',
+    checkUnlocked: (p) => (p.perfectMemoryGames ?? 0) >= 1,
+  },
 ];
 
 export const getUnlockedAchievements = (progress: MissionProgress): Achievement[] => {

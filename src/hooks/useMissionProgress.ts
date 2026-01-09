@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { CauseId } from '@/data/causes';
+import type { GameDifficulty } from './useCriticalResponseGame';
 
 export interface MissionProgress {
   exploredCountries: string[];
@@ -18,6 +19,11 @@ export interface MissionProgress {
   perfectGames: number;
   bestGameScore: number;
   fastestGameTime: number;
+  // Difficulty-specific stats
+  commanderGamesCompleted: number;
+  legendGamesCompleted: number;
+  perfectMemoryGames: number;
+  bestScoreByDifficulty: Record<GameDifficulty, number>;
 }
 
 const STORAGE_KEY = 'givemap-mission-progress';
@@ -39,6 +45,15 @@ const getInitialState = (): MissionProgress => ({
   perfectGames: 0,
   bestGameScore: 0,
   fastestGameTime: Infinity,
+  commanderGamesCompleted: 0,
+  legendGamesCompleted: 0,
+  perfectMemoryGames: 0,
+  bestScoreByDifficulty: {
+    recruit: 0,
+    operative: 0,
+    commander: 0,
+    legend: 0,
+  },
 });
 
 const loadProgress = (): MissionProgress => {
@@ -84,6 +99,13 @@ const loadProgress = (): MissionProgress => {
       perfectGames: parsed.perfectGames ?? defaults.perfectGames,
       bestGameScore: parsed.bestGameScore ?? defaults.bestGameScore,
       fastestGameTime: parsed.fastestGameTime ?? defaults.fastestGameTime,
+      commanderGamesCompleted: parsed.commanderGamesCompleted ?? defaults.commanderGamesCompleted,
+      legendGamesCompleted: parsed.legendGamesCompleted ?? defaults.legendGamesCompleted,
+      perfectMemoryGames: parsed.perfectMemoryGames ?? defaults.perfectMemoryGames,
+      bestScoreByDifficulty: {
+        ...defaults.bestScoreByDifficulty,
+        ...(parsed.bestScoreByDifficulty ?? {}),
+      },
     };
   } catch {
     return getInitialState();
@@ -171,17 +193,30 @@ export function useMissionProgress() {
     perfectGames: number;
     bestGameScore: number;
     fastestGameTime: number;
+    difficulty: GameDifficulty;
   }) => {
-    setProgress(prev => ({
-      ...prev,
-      gamesPlayed: prev.gamesPlayed + stats.gamesPlayed,
-      gamesCompleted: prev.gamesCompleted + stats.gamesCompleted,
-      perfectGames: prev.perfectGames + stats.perfectGames,
-      bestGameScore: Math.max(prev.bestGameScore, stats.bestGameScore),
-      fastestGameTime: stats.gamesCompleted > 0 
-        ? Math.min(prev.fastestGameTime === Infinity ? stats.fastestGameTime : prev.fastestGameTime, stats.fastestGameTime)
-        : prev.fastestGameTime,
-    }));
+    setProgress(prev => {
+      const isMemoryMode = stats.difficulty === 'commander' || stats.difficulty === 'legend';
+      const isPerfectMemory = stats.perfectGames > 0 && isMemoryMode;
+      
+      return {
+        ...prev,
+        gamesPlayed: prev.gamesPlayed + stats.gamesPlayed,
+        gamesCompleted: prev.gamesCompleted + stats.gamesCompleted,
+        perfectGames: prev.perfectGames + stats.perfectGames,
+        bestGameScore: Math.max(prev.bestGameScore, stats.bestGameScore),
+        fastestGameTime: stats.gamesCompleted > 0 
+          ? Math.min(prev.fastestGameTime === Infinity ? stats.fastestGameTime : prev.fastestGameTime, stats.fastestGameTime)
+          : prev.fastestGameTime,
+        commanderGamesCompleted: prev.commanderGamesCompleted + (stats.difficulty === 'commander' && stats.gamesCompleted > 0 ? 1 : 0),
+        legendGamesCompleted: prev.legendGamesCompleted + (stats.difficulty === 'legend' && stats.gamesCompleted > 0 ? 1 : 0),
+        perfectMemoryGames: prev.perfectMemoryGames + (isPerfectMemory ? 1 : 0),
+        bestScoreByDifficulty: {
+          ...prev.bestScoreByDifficulty,
+          [stats.difficulty]: Math.max(prev.bestScoreByDifficulty[stats.difficulty] ?? 0, stats.bestGameScore),
+        },
+      };
+    });
   }, []);
 
   const isOrganizationSaved = useCallback((orgId: string) => {

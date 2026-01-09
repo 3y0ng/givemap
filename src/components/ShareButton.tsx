@@ -62,7 +62,7 @@ export function ShareButton({
         className="gap-2"
       >
         <Share2 className="h-4 w-4" />
-        <span>Share</span>
+        <span className="text-xs font-mono uppercase tracking-wider">Share</span>
       </Button>
     );
   }
@@ -72,7 +72,7 @@ export function ShareButton({
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size={size} className="gap-2">
           <Share2 className="h-4 w-4" />
-          <span>Share</span>
+          <span className="text-xs font-mono uppercase tracking-wider">Share</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">

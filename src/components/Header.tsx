@@ -23,12 +23,6 @@ export function Header({ selectedCause, onCauseChange }: HeaderProps) {
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Mission Control</p>
             </div>
           </div>
-          
-          {/* Status indicator */}
-          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/20">
-            <span className="status-indicator status-active" />
-            <span className="text-[10px] uppercase tracking-widest text-primary font-mono">Live</span>
-          </div>
         </div>
 
         {/* Center: Cause Selector */}

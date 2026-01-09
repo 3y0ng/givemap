@@ -10,8 +10,8 @@ interface GivingListProps {
   variant?: 'default' | 'mobile';
 }
 
-export function GivingList({ savedOrganizationIds, onRemove, variant = 'default' }: GivingListProps) {
-  const savedOrgs = savedOrganizationIds
+export function GivingList({ savedOrganizationIds = [], onRemove, variant = 'default' }: GivingListProps) {
+  const savedOrgs = (savedOrganizationIds ?? [])
     .map(id => organizations.find(org => org.id === id))
     .filter((org): org is Organization => org !== undefined);
 

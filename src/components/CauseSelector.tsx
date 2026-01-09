@@ -33,8 +33,10 @@ export function CauseSelector({ selectedCause, onCauseChange }: CauseSelectorPro
             onClick={() => onCauseChange(cause.id)}
             title={cause.description}
             className={cn(
-              'relative flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider transition-all duration-300',
-              isMobile ? 'px-2 py-1.5' : 'px-3 py-2',
+              'relative flex items-center gap-1.5 rounded text-xs font-mono uppercase tracking-wider transition-all duration-300',
+              // Tablet (md): icon-only for non-selected, icon+name for selected
+              // Desktop (lg+): always show icon+name
+              isSelected ? 'px-3 py-2' : 'md:px-2 lg:px-3 py-2',
               isSelected
                 ? 'bg-primary text-primary-foreground shadow-tactical'
                 : 'text-muted-foreground hover:text-primary hover:bg-primary/10'
@@ -47,8 +49,11 @@ export function CauseSelector({ selectedCause, onCauseChange }: CauseSelectorPro
                 isSelected && 'scale-110'
               )} 
             />
-            <span className={cn(isMobile && 'sr-only sm:not-sr-only')}>
-              {isMobile ? cause.name.split(' ')[0] : cause.name}
+            <span className={cn(
+              // On tablet (md to lg): hide text for non-selected items
+              !isSelected && 'md:hidden lg:inline'
+            )}>
+              {cause.name}
             </span>
             {isSelected && (
               <span className="absolute inset-0 rounded bg-primary/5 animate-glow-pulse pointer-events-none" />

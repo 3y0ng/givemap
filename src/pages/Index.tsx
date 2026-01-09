@@ -8,6 +8,7 @@ import { MobileCountryPanel } from '@/components/MobileCountryPanel';
 import { FloatingLegend } from '@/components/FloatingLegend';
 import { MissionHUD } from '@/components/MissionHUD';
 import { AchievementToast } from '@/components/AchievementToast';
+import { MissionBriefing } from '@/components/MissionBriefing';
 import { useMissionProgress } from '@/hooks/useMissionProgress';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { getUnlockedAchievements, type Achievement } from '@/data/achievements';
@@ -72,6 +73,11 @@ const Index = () => {
   const handleDismissAchievement = useCallback(() => {
     setNewAchievement(null);
   }, []);
+
+  // Show mission briefing for first-time visitors
+  if (!mission.progress.hasSeenBriefing) {
+    return <MissionBriefing onAccept={mission.markBriefingSeen} />;
+  }
 
   return (
     <>

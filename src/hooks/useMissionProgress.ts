@@ -11,6 +11,7 @@ export interface MissionProgress {
   sessionCount: number;
   lastVisit: number;
   currentStreak: number;
+  hasSeenBriefing: boolean;
 }
 
 const STORAGE_KEY = 'givemap-mission-progress';
@@ -26,6 +27,7 @@ const getInitialState = (): MissionProgress => ({
   sessionCount: 1,
   lastVisit: Date.now(),
   currentStreak: 1,
+  hasSeenBriefing: false,
 });
 
 const loadProgress = (): MissionProgress => {
@@ -131,6 +133,13 @@ export function useMissionProgress() {
     });
   }, []);
 
+  const markBriefingSeen = useCallback(() => {
+    setProgress(prev => ({
+      ...prev,
+      hasSeenBriefing: true,
+    }));
+  }, []);
+
   const isOrganizationSaved = useCallback((orgId: string) => {
     return progress.savedOrganizations.includes(orgId);
   }, [progress.savedOrganizations]);
@@ -151,6 +160,7 @@ export function useMissionProgress() {
     discoverOrganization,
     saveOrganization,
     unsaveOrganization,
+    markBriefingSeen,
     isOrganizationSaved,
     isCountryExplored,
     isStoryRead,

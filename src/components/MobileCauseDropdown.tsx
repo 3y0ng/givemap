@@ -29,18 +29,18 @@ export function MobileCauseDropdown({ selectedCause, onCauseChange }: MobileCaus
   };
 
   return (
-    <div className="relative flex-1 max-w-[220px]">
+    <div className="relative">
       {/* Trigger button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'w-full flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg tactical-panel border border-primary/20',
+          'flex items-center gap-1 px-1.5 py-1 rounded-lg tactical-panel border border-primary/20',
           'text-xs font-mono uppercase tracking-wider transition-all duration-300',
           'text-primary hover:border-primary/40'
         )}
       >
-        <CurrentIcon className="h-4 w-4" />
-        <span>{currentCause.name}</span>
+        <CurrentIcon className="h-3.5 w-3.5 flex-shrink-0" />
+        <span className="truncate">{currentCause.name}</span>
         <ChevronDown className={cn(
           'h-4 w-4 transition-transform duration-200',
           isOpen && 'rotate-180'

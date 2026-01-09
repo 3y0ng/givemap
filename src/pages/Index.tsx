@@ -24,6 +24,7 @@ const Index = () => {
   const [tooltipPosition, setTooltipPosition] = useState<{ x: number; y: number } | null>(null);
   const [newAchievement, setNewAchievement] = useState<Achievement | null>(null);
   const [mapZoom, setMapZoom] = useState(1);
+  const [showCountryList, setShowCountryList] = useState(false);
   
   const mission = useMissionProgress();
   const isMobile = useIsMobile();
@@ -104,10 +105,14 @@ const Index = () => {
         />
 
         <main className="pt-[73px] h-screen relative">
-          {isMobile ? (
+          {/* Country List View - Mobile only, toggleable */}
+          {isMobile && showCountryList ? (
             <CountryListView
               selectedCause={selectedCause}
-              onCountrySelect={handleCountrySelect}
+              onCountrySelect={(country) => {
+                handleCountrySelect(country);
+                setShowCountryList(false);
+              }}
               exploredCountries={mission.progress.exploredCountries}
             />
           ) : (
@@ -116,31 +121,63 @@ const Index = () => {
                 ref={mapRef}
                 selectedCause={selectedCause}
                 onCountrySelect={handleCountrySelect}
-                onCountryHover={handleCountryHover}
+                onCountryHover={isMobile ? undefined : handleCountryHover}
                 exploredCountries={mission.progress.exploredCountries}
               />
               
               {/* Floating Legend - Bottom Left */}
               <FloatingLegend className="absolute bottom-6 left-6 z-10" />
               
-              {/* Zoom Controls - Bottom Right */}
-              <ZoomControls
-                zoom={mapRef.current?.zoom ?? mapZoom}
-                onZoomChange={(z) => {
-                  mapRef.current?.setZoom(z);
-                  setMapZoom(z);
-                }}
-                onZoomIn={() => mapRef.current?.zoomIn()}
-                onZoomOut={() => mapRef.current?.zoomOut()}
-                onReset={() => mapRef.current?.reset()}
-                minZoom={MIN_ZOOM}
-                maxZoom={MAX_ZOOM}
-                className="absolute bottom-6 right-6 z-10"
-              />
+              {/* Zoom Controls - Bottom Right (desktop only) */}
+              {!isMobile && (
+                <ZoomControls
+                  zoom={mapRef.current?.zoom ?? mapZoom}
+                  onZoomChange={(z) => {
+                    mapRef.current?.setZoom(z);
+                    setMapZoom(z);
+                  }}
+                  onZoomIn={() => mapRef.current?.zoomIn()}
+                  onZoomOut={() => mapRef.current?.zoomOut()}
+                  onReset={() => mapRef.current?.reset()}
+                  minZoom={MIN_ZOOM}
+                  maxZoom={MAX_ZOOM}
+                  className="absolute bottom-6 right-6 z-10"
+                />
+              )}
               
-              {/* Mission HUD */}
-              <MissionHUD progress={mission.progress} />
+              {/* Mission HUD - desktop only */}
+              {!isMobile && <MissionHUD progress={mission.progress} />}
             </>
+          )}
+
+          {/* Mobile: Toggle for country list */}
+          {isMobile && (
+            <button
+              onClick={() => setShowCountryList(!showCountryList)}
+              className="fixed bottom-6 right-6 z-20 flex items-center gap-2 px-4 py-3 rounded-lg tactical-panel border border-primary/30 shadow-tactical text-sm font-mono uppercase tracking-wider text-primary active:bg-primary/20 transition-colors"
+            >
+              {showCountryList ? (
+                <>
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                  Map
+                </>
+              ) : (
+                <>
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                  </svg>
+                  List
+                </>
+              )}
+            </button>
           )}
         </main>
 

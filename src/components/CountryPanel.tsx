@@ -37,6 +37,35 @@ export function CountryPanel({
 }: CountryPanelProps) {
   const causeData = country.causeData[cause];
   const causeInfo = causes[cause];
+
+  // If no data for this cause, show a message and allow closing
+  if (!causeData) {
+    return (
+      <div className="fixed right-0 top-0 h-full w-full md:max-w-md glass-panel z-40 animate-slide-in-right overflow-hidden flex flex-col">
+        <div className="flex items-center justify-between p-5 border-b border-border/50">
+          <div>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono mb-1">
+              Mission Briefing
+            </p>
+            <h2 className="text-xl font-semibold text-foreground">{country.name}</h2>
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onClose}
+            className="text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+          >
+            <X className="h-5 w-5" />
+          </Button>
+        </div>
+        <div className="flex-1 flex items-center justify-center p-5">
+          <p className="text-muted-foreground text-center font-mono text-sm">
+            No intel available for {causeInfo.name} operations in this region.
+          </p>
+        </div>
+      </div>
+    );
+  }
   const organizations = getOrganizationsForCountryAndCause(country.id, cause);
   const [showIntelCollected, setShowIntelCollected] = useState(false);
 

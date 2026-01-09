@@ -21,6 +21,11 @@ export function CountryTooltip({ country, cause, position }: CountryTooltipProps
   const causeData = country.causeData[cause];
   const causeInfo = causes[cause];
 
+  // Early return if no cause data for this country
+  if (!causeData) {
+    return null;
+  }
+
   return (
     <div
       className="fixed z-50 tactical-panel hud-bracket rounded-lg p-4 max-w-xs animate-fade-in pointer-events-none"

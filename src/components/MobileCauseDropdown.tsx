@@ -34,7 +34,7 @@ export function MobileCauseDropdown({ selectedCause, onCauseChange }: MobileCaus
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg tactical-panel border border-primary/20',
+          'w-full flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg tactical-panel border border-primary/20',
           'text-xs font-mono uppercase tracking-wider transition-all duration-300',
           'text-primary hover:border-primary/40'
         )}

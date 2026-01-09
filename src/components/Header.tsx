@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Crosshair, Info } from 'lucide-react';
 import { CauseSelector } from './CauseSelector';
+import { MobileCauseDropdown } from './MobileCauseDropdown';
 import { GivingList } from './GivingList';
 import { ShareButton } from './ShareButton';
+import { useIsMobile } from '@/hooks/use-mobile';
 import type { CauseId } from '@/data/causes';
 
 interface HeaderProps {
@@ -13,6 +15,8 @@ interface HeaderProps {
 }
 
 export function Header({ selectedCause, onCauseChange, savedOrganizationIds = [], onRemoveOrganization }: HeaderProps) {
+  const isMobile = useIsMobile();
+
   return (
     <header className="fixed top-0 left-0 right-0 z-30 glass-header animate-slide-down">
       <div className="flex items-center justify-between px-4 md:px-6 py-3">
@@ -29,8 +33,12 @@ export function Header({ selectedCause, onCauseChange, savedOrganizationIds = []
           </div>
         </div>
 
-        {/* Center: Cause Selector */}
-        <CauseSelector selectedCause={selectedCause} onCauseChange={onCauseChange} />
+        {/* Center: Cause Selector - Dropdown on mobile, buttons on desktop */}
+        {isMobile ? (
+          <MobileCauseDropdown selectedCause={selectedCause} onCauseChange={onCauseChange} />
+        ) : (
+          <CauseSelector selectedCause={selectedCause} onCauseChange={onCauseChange} />
+        )}
         
         {/* Right: Actions */}
         <div className="flex items-center gap-2 text-muted-foreground">

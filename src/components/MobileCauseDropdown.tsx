@@ -57,7 +57,7 @@ export function MobileCauseDropdown({ selectedCause, onCauseChange }: MobileCaus
 
       {/* Dropdown menu */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 z-50 tactical-panel rounded-lg border border-primary/20 shadow-tactical overflow-hidden animate-scale-in min-w-[200px]">
+        <div className="absolute top-full right-0 mt-2 z-50 tactical-panel rounded-lg border border-primary/20 shadow-tactical overflow-hidden animate-scale-in min-w-[200px]">
           {Object.values(causes).map((cause) => {
             const Icon = iconMap[cause.id];
             const isSelected = selectedCause === cause.id;

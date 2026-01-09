@@ -4,6 +4,7 @@ import { WorldMap } from '@/components/WorldMap';
 import { CountryListView } from '@/components/CountryListView';
 import { CountryTooltip } from '@/components/CountryTooltip';
 import { CountryPanel } from '@/components/CountryPanel';
+import { MobileCountryPanel } from '@/components/MobileCountryPanel';
 import { FloatingLegend } from '@/components/FloatingLegend';
 import { MissionHUD } from '@/components/MissionHUD';
 import { AchievementToast } from '@/components/AchievementToast';
@@ -109,8 +110,8 @@ const Index = () => {
           )}
         </main>
 
-        {/* Country Tooltip */}
-        {hoveredCountry && tooltipPosition && !selectedCountry && (
+        {/* Country Tooltip (desktop only) */}
+        {!isMobile && hoveredCountry && tooltipPosition && !selectedCountry && (
           <CountryTooltip
             country={hoveredCountry}
             cause={selectedCause}
@@ -118,22 +119,33 @@ const Index = () => {
           />
         )}
 
-        {/* Country Side Panel */}
-        {selectedCountry && (
-          <>
-            <div
-              className="fixed inset-0 bg-foreground/15 backdrop-blur-[2px] z-30 animate-fade-in"
-              onClick={handleClosePanel}
-            />
-            <CountryPanel
-              country={selectedCountry}
-              cause={selectedCause}
-              onClose={handleClosePanel}
-              onStoryRead={mission.readStory}
-              onOrgDiscovered={mission.discoverOrganization}
-              isStoryRead={mission.isStoryRead}
-            />
-          </>
+        {/* Country Panel - Mobile uses swipeable drawer, desktop uses side panel */}
+        {isMobile ? (
+          <MobileCountryPanel
+            country={selectedCountry}
+            cause={selectedCause}
+            onClose={handleClosePanel}
+            onStoryRead={mission.readStory}
+            onOrgDiscovered={mission.discoverOrganization}
+            isStoryRead={mission.isStoryRead}
+          />
+        ) : (
+          selectedCountry && (
+            <>
+              <div
+                className="fixed inset-0 bg-foreground/15 backdrop-blur-[2px] z-30 animate-fade-in"
+                onClick={handleClosePanel}
+              />
+              <CountryPanel
+                country={selectedCountry}
+                cause={selectedCause}
+                onClose={handleClosePanel}
+                onStoryRead={mission.readStory}
+                onOrgDiscovered={mission.discoverOrganization}
+                isStoryRead={mission.isStoryRead}
+              />
+            </>
+          )
         )}
 
         {/* Achievement Toast */}

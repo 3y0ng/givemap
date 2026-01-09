@@ -64,27 +64,27 @@ export function CountryListView({ selectedCause, onCountrySelect, exploredCountr
     <div className="flex flex-col h-full bg-background">
       {/* Search and filters */}
       <div className="p-4 border-b border-border space-y-3">
-        {/* Search */}
+        {/* Search - larger touch target */}
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <input
             type="text"
             placeholder="Search countries..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-secondary/50 border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50"
+            className="w-full pl-12 pr-4 py-3 bg-secondary/50 border border-border rounded-xl text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50"
           />
         </div>
         
-        {/* Filter chips */}
-        <div className="flex gap-2 overflow-x-auto pb-1">
+        {/* Filter chips - larger for touch */}
+        <div className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4">
           <button
             onClick={() => setSelectedNeedLevel('all')}
             className={cn(
-              'px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors',
+              'px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors min-h-[40px]',
               selectedNeedLevel === 'all'
                 ? 'bg-primary text-primary-foreground'
-                : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
+                : 'bg-secondary text-secondary-foreground active:bg-secondary/80'
             )}
           >
             All
@@ -94,10 +94,10 @@ export function CountryListView({ selectedCause, onCountrySelect, exploredCountr
               key={level}
               onClick={() => setSelectedNeedLevel(level)}
               className={cn(
-                'px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors',
+                'px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors min-h-[40px]',
                 selectedNeedLevel === level
                   ? 'bg-primary text-primary-foreground'
-                  : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
+                  : 'bg-secondary text-secondary-foreground active:bg-secondary/80'
               )}
             >
               {needLevelLabels[level]}
@@ -128,12 +128,12 @@ export function CountryListView({ selectedCause, onCountrySelect, exploredCountr
                 <button
                   key={country.id}
                   onClick={() => onCountrySelect(country)}
-                  className="w-full px-4 py-3 flex items-center gap-3 hover:bg-secondary/50 transition-colors text-left"
+                  className="w-full px-4 py-4 flex items-center gap-4 hover:bg-secondary/50 active:bg-secondary/70 transition-colors text-left min-h-[72px]"
                 >
-                  {/* Need level indicator */}
+                  {/* Need level indicator - larger touch target */}
                   <div
                     className={cn(
-                      'w-3 h-3 rounded-full flex-shrink-0',
+                      'w-4 h-4 rounded-full flex-shrink-0',
                       causeData.needLevel === 'critical' && 'bg-need-critical',
                       causeData.needLevel === 'high' && 'bg-need-high',
                       causeData.needLevel === 'moderate' && 'bg-need-moderate',
@@ -145,14 +145,14 @@ export function CountryListView({ selectedCause, onCountrySelect, exploredCountr
                   {/* Country info */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-medium text-foreground truncate">{country.name}</h3>
+                      <h3 className="font-medium text-foreground text-base truncate">{country.name}</h3>
                       {isExplored && (
                         <span className="text-[10px] uppercase tracking-wider text-primary font-mono">Explored</span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 mt-0.5">
+                    <div className="flex items-center gap-2 mt-1">
                       <span className={cn(
-                        'text-xs font-medium',
+                        'text-sm font-medium',
                         causeData.needLevel === 'critical' && 'text-need-critical',
                         causeData.needLevel === 'high' && 'text-need-high',
                         causeData.needLevel === 'moderate' && 'text-need-moderate',
@@ -161,15 +161,15 @@ export function CountryListView({ selectedCause, onCountrySelect, exploredCountr
                       )}>
                         {needLevelLabels[causeData.needLevel]}
                       </span>
-                      <span className="text-xs text-muted-foreground">•</span>
-                      <span className="text-xs text-muted-foreground truncate">
+                      <span className="text-sm text-muted-foreground">•</span>
+                      <span className="text-sm text-muted-foreground truncate">
                         {causeData.stats.primary.value}
                       </span>
                     </div>
                   </div>
                   
-                  {/* Arrow */}
-                  <ChevronRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                  {/* Arrow - larger for touch */}
+                  <ChevronRight className="h-5 w-5 text-muted-foreground flex-shrink-0" />
                 </button>
               );
             })}

@@ -83,7 +83,12 @@ const Index = () => {
       />
 
       <div className="min-h-screen ocean-bg">
-        <Header selectedCause={selectedCause} onCauseChange={setSelectedCause} />
+        <Header 
+          selectedCause={selectedCause} 
+          onCauseChange={setSelectedCause}
+          savedOrganizationIds={mission.progress.savedOrganizations}
+          onRemoveOrganization={mission.unsaveOrganization}
+        />
 
         <main className="pt-[73px] h-screen relative">
           {isMobile ? (
@@ -128,6 +133,9 @@ const Index = () => {
             onStoryRead={mission.readStory}
             onOrgDiscovered={mission.discoverOrganization}
             isStoryRead={mission.isStoryRead}
+            onOrgSave={mission.saveOrganization}
+            onOrgUnsave={mission.unsaveOrganization}
+            isOrgSaved={mission.isOrganizationSaved}
           />
         ) : (
           selectedCountry && (
@@ -143,6 +151,9 @@ const Index = () => {
                 onStoryRead={mission.readStory}
                 onOrgDiscovered={mission.discoverOrganization}
                 isStoryRead={mission.isStoryRead}
+                onOrgSave={mission.saveOrganization}
+                onOrgUnsave={mission.unsaveOrganization}
+                isOrgSaved={mission.isOrganizationSaved}
               />
             </>
           )

@@ -23,6 +23,9 @@ interface MobileCountryPanelProps {
   onStoryRead?: (storyId: string) => void;
   onOrgDiscovered?: (orgId: string) => void;
   isStoryRead?: (storyId: string) => boolean;
+  onOrgSave?: (orgId: string) => void;
+  onOrgUnsave?: (orgId: string) => void;
+  isOrgSaved?: (orgId: string) => boolean;
 }
 
 const needLevelLabels = {
@@ -40,6 +43,9 @@ export function MobileCountryPanel({
   onStoryRead,
   onOrgDiscovered,
   isStoryRead,
+  onOrgSave,
+  onOrgUnsave,
+  isOrgSaved,
 }: MobileCountryPanelProps) {
   const [showIntelCollected, setShowIntelCollected] = useState(false);
   
@@ -199,7 +205,13 @@ export function MobileCountryPanel({
                 {organizations.length > 0 ? (
                   <div className="space-y-3">
                     {organizations.map((org) => (
-                      <OrganizationCard key={org.id} organization={org} />
+                      <OrganizationCard 
+                        key={org.id} 
+                        organization={org}
+                        isSaved={isOrgSaved?.(org.id)}
+                        onSave={onOrgSave}
+                        onUnsave={onOrgUnsave}
+                      />
                     ))}
                   </div>
                 ) : (

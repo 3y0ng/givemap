@@ -17,6 +17,9 @@ interface CountryPanelProps {
   onStoryRead?: (storyId: string) => void;
   onOrgDiscovered?: (orgId: string) => void;
   isStoryRead?: (storyId: string) => boolean;
+  onOrgSave?: (orgId: string) => void;
+  onOrgUnsave?: (orgId: string) => void;
+  isOrgSaved?: (orgId: string) => boolean;
 }
 
 const needLevelLabels = {
@@ -34,6 +37,9 @@ export function CountryPanel({
   onStoryRead,
   onOrgDiscovered,
   isStoryRead,
+  onOrgSave,
+  onOrgUnsave,
+  isOrgSaved,
 }: CountryPanelProps) {
   const causeData = country.causeData[cause];
   const causeInfo = causes[cause];
@@ -224,7 +230,12 @@ export function CountryPanel({
                   className="animate-fade-in-up [animation-fill-mode:both]"
                   style={{ animationDelay: `${450 + index * 50}ms` }}
                 >
-                  <OrganizationCard organization={org} />
+                  <OrganizationCard 
+                    organization={org} 
+                    isSaved={isOrgSaved?.(org.id)}
+                    onSave={onOrgSave}
+                    onUnsave={onOrgUnsave}
+                  />
                 </div>
               ))}
             </div>

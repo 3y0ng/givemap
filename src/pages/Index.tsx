@@ -12,6 +12,7 @@ import { MissionHUD } from '@/components/MissionHUD';
 import { AchievementToast } from '@/components/AchievementToast';
 import { MissionBriefing } from '@/components/MissionBriefing';
 import { TacticalOverlay } from '@/components/TacticalOverlay';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { useMissionProgress } from '@/hooks/useMissionProgress';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { getUnlockedAchievements, type Achievement } from '@/data/achievements';
@@ -126,8 +127,8 @@ const Index = () => {
                 exploredCountries={mission.progress.exploredCountries}
               />
               
-              {/* Floating Legend - Bottom Left, avoid toggle button on mobile */}
-              <FloatingLegend className={cn("absolute bottom-6 left-6 z-10", isMobile && "bottom-20")} />
+              {/* Floating Legend - Bottom Left, avoid bottom nav on mobile */}
+              <FloatingLegend className={cn("absolute bottom-6 left-6 z-10", isMobile && "bottom-24")} />
               
               {/* Zoom Controls - Bottom Right (desktop only) */}
               {!isMobile && (
@@ -151,34 +152,14 @@ const Index = () => {
             </>
           )}
 
-          {/* Mobile: Toggle for country list */}
+          {/* Mobile Bottom Navigation */}
           {isMobile && (
-            <button
-              onClick={() => setShowCountryList(!showCountryList)}
-              className="fixed bottom-6 right-6 z-20 flex items-center gap-2 px-4 py-3 rounded-lg tactical-panel border border-primary/30 shadow-tactical text-sm font-mono uppercase tracking-wider text-primary active:bg-primary/20 transition-colors"
-            >
-              {showCountryList ? (
-                <>
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                  </svg>
-                  Map
-                </>
-              ) : (
-                <>
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <line x1="8" y1="6" x2="21" y2="6" />
-                    <line x1="8" y1="12" x2="21" y2="12" />
-                    <line x1="8" y1="18" x2="21" y2="18" />
-                    <line x1="3" y1="6" x2="3.01" y2="6" />
-                    <line x1="3" y1="12" x2="3.01" y2="12" />
-                    <line x1="3" y1="18" x2="3.01" y2="18" />
-                  </svg>
-                  List
-                </>
-              )}
-            </button>
+            <MobileBottomNav
+              savedOrganizationIds={mission.progress.savedOrganizations}
+              onRemoveOrganization={mission.unsaveOrganization}
+              showCountryList={showCountryList}
+              onToggleView={() => setShowCountryList(!showCountryList)}
+            />
           )}
         </main>
 

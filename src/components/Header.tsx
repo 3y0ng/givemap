@@ -40,8 +40,8 @@ export function Header({ selectedCause, onCauseChange, savedOrganizationIds = []
           <CauseSelector selectedCause={selectedCause} onCauseChange={onCauseChange} />
         )}
         
-        {/* Right: Actions */}
-        <div className="flex items-center gap-2 text-muted-foreground">
+        {/* Right: Actions - hidden on mobile, shown in bottom nav */}
+        <div className="hidden md:flex items-center gap-2 text-muted-foreground">
           {onRemoveOrganization && (
             <GivingList 
               savedOrganizationIds={savedOrganizationIds} 
@@ -59,6 +59,9 @@ export function Header({ selectedCause, onCauseChange, savedOrganizationIds = []
             <Info className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
           </Link>
         </div>
+        
+        {/* Mobile: Spacer to balance the layout */}
+        <div className="md:hidden w-10" />
       </div>
     </header>
   );

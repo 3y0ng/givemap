@@ -7,9 +7,10 @@ import { Badge } from '@/components/ui/badge';
 interface GivingListProps {
   savedOrganizationIds: string[];
   onRemove: (orgId: string) => void;
+  variant?: 'default' | 'mobile';
 }
 
-export function GivingList({ savedOrganizationIds, onRemove }: GivingListProps) {
+export function GivingList({ savedOrganizationIds, onRemove, variant = 'default' }: GivingListProps) {
   const savedOrgs = savedOrganizationIds
     .map(id => organizations.find(org => org.id === id))
     .filter((org): org is Organization => org !== undefined);
@@ -17,18 +18,32 @@ export function GivingList({ savedOrganizationIds, onRemove }: GivingListProps) 
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2 relative">
-          <Bookmark className="h-4 w-4" />
-          <span className="hidden sm:inline text-xs font-mono uppercase tracking-wider">Targets</span>
-          {savedOrgs.length > 0 && (
-            <Badge 
-              variant="secondary" 
-              className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center justify-center text-xs"
-            >
-              {savedOrgs.length}
-            </Badge>
-          )}
-        </Button>
+        {variant === 'mobile' ? (
+          <button className="flex items-center justify-center w-9 h-9 rounded-lg hover:bg-primary/10 transition-colors relative">
+            <Bookmark className="h-5 w-5 text-muted-foreground" />
+            {savedOrgs.length > 0 && (
+              <Badge 
+                variant="secondary" 
+                className="absolute -top-1 -right-1 h-4 w-4 p-0 flex items-center justify-center text-[10px]"
+              >
+                {savedOrgs.length}
+              </Badge>
+            )}
+          </button>
+        ) : (
+          <Button variant="outline" size="sm" className="gap-2 relative">
+            <Bookmark className="h-4 w-4" />
+            <span className="hidden sm:inline text-xs font-mono uppercase tracking-wider">Targets</span>
+            {savedOrgs.length > 0 && (
+              <Badge 
+                variant="secondary" 
+                className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center justify-center text-xs"
+              >
+                {savedOrgs.length}
+              </Badge>
+            )}
+          </Button>
+        )}
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md">
         <SheetHeader>

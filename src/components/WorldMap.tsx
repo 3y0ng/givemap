@@ -12,7 +12,7 @@ import { countries } from '@/data/countries';
 interface WorldMapProps {
   selectedCause: CauseId;
   onCountrySelect: (country: CountryData | null) => void;
-  onCountryHover: (country: CountryData | null, position: { x: number; y: number } | null) => void;
+  onCountryHover?: (country: CountryData | null, position: { x: number; y: number } | null) => void;
   exploredCountries?: string[];
 }
 
@@ -90,7 +90,7 @@ const defaultCountryColor = '#1e293b';  // Dark slate for untracked
 const hoverCountryColor = '#334155';    // Lighter slate on hover
 
 const DEFAULT_CENTER: [number, number] = [20, 15];
-const DEFAULT_ZOOM = 1;
+const DEFAULT_ZOOM = 1.5;
 export const MIN_ZOOM = 1;
 export const MAX_ZOOM = 8;
 
@@ -174,7 +174,7 @@ export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function 
     (geo: any, e: React.MouseEvent) => {
       const isoCode = getISOCode(geo);
       setHoveredCountryId(geo.rsmKey);
-      if (isoCode) {
+      if (isoCode && onCountryHover) {
         const country = countries[isoCode];
         if (country) {
           onCountryHover(country, { x: e.clientX, y: e.clientY });
@@ -187,7 +187,7 @@ export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function 
   const handleMouseMove = useCallback(
     (geo: any, e: React.MouseEvent) => {
       const isoCode = getISOCode(geo);
-      if (isoCode) {
+      if (isoCode && onCountryHover) {
         const country = countries[isoCode];
         if (country) {
           onCountryHover(country, { x: e.clientX, y: e.clientY });
@@ -199,7 +199,7 @@ export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function 
 
   const handleMouseLeave = useCallback(() => {
     setHoveredCountryId(null);
-    onCountryHover(null, null);
+    onCountryHover?.(null, null);
   }, [onCountryHover]);
 
   const handleClick = useCallback(
@@ -209,7 +209,7 @@ export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function 
         const country = countries[isoCode];
         if (country) {
           onCountrySelect(country);
-          onCountryHover(null, null);
+          onCountryHover?.(null, null);
           setHoveredCountryId(null);
         }
       }

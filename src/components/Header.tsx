@@ -26,9 +26,9 @@ export function Header({ selectedCause, onCauseChange, savedOrganizationIds = []
             <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 border border-primary/30 text-primary shadow-tactical transition-all duration-300 group-hover:shadow-glow group-hover:border-primary/50">
               <Crosshair className="h-5 w-5" />
             </div>
-            <div className="hidden sm:block">
-              <h1 className="text-lg font-semibold text-foreground tracking-tight">GiveMap</h1>
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Mission Control</p>
+            <div>
+              <h1 className="text-base sm:text-lg font-semibold text-foreground tracking-tight">GiveMap</h1>
+              <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Mission Control</p>
             </div>
           </div>
         </div>

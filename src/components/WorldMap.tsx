@@ -1,4 +1,4 @@
-import { useState, useCallback, memo, useImperativeHandle, forwardRef } from 'react';
+import { useState, useCallback, memo, useImperativeHandle, forwardRef, useEffect } from 'react';
 import {
   ComposableMap,
   Geographies,
@@ -8,6 +8,7 @@ import {
 import type { CauseId } from '@/data/causes';
 import type { CountryData, NeedLevel } from '@/data/countries';
 import { countries } from '@/data/countries';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface WorldMapProps {
   selectedCause: CauseId;
@@ -90,7 +91,9 @@ const defaultCountryColor = '#1e293b';  // Dark slate for untracked
 const hoverCountryColor = '#334155';    // Lighter slate on hover
 
 const DEFAULT_CENTER: [number, number] = [20, 15];
+const MOBILE_CENTER: [number, number] = [20, 20];
 const DEFAULT_ZOOM = 1.5;
+const MOBILE_ZOOM = 2.5;
 export const MIN_ZOOM = 1;
 export const MAX_ZOOM = 8;
 
@@ -100,10 +103,16 @@ export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function 
   onCountryHover,
   exploredCountries = [],
 }, ref) {
+  const isMobile = useIsMobile();
   const [hoveredCountryId, setHoveredCountryId] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(DEFAULT_ZOOM);
-  const [center, setCenter] = useState<[number, number]>(DEFAULT_CENTER);
+  const [zoom, setZoom] = useState(isMobile ? MOBILE_ZOOM : DEFAULT_ZOOM);
+  const [center, setCenter] = useState<[number, number]>(isMobile ? MOBILE_CENTER : DEFAULT_CENTER);
 
+  // Update zoom/center when mobile state changes
+  useEffect(() => {
+    setZoom(isMobile ? MOBILE_ZOOM : DEFAULT_ZOOM);
+    setCenter(isMobile ? MOBILE_CENTER : DEFAULT_CENTER);
+  }, [isMobile]);
   const handleZoomIn = useCallback(() => {
     setZoom(prev => Math.min(prev * 1.5, MAX_ZOOM));
   }, []);
@@ -113,9 +122,9 @@ export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function 
   }, []);
 
   const handleReset = useCallback(() => {
-    setZoom(DEFAULT_ZOOM);
-    setCenter(DEFAULT_CENTER);
-  }, []);
+    setZoom(isMobile ? MOBILE_ZOOM : DEFAULT_ZOOM);
+    setCenter(isMobile ? MOBILE_CENTER : DEFAULT_CENTER);
+  }, [isMobile]);
 
   // Expose zoom controls via ref
   useImperativeHandle(ref, () => ({
@@ -218,7 +227,7 @@ export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function 
   );
 
   return (
-    <div className="w-full h-full flex flex-col">
+    <div className="w-full h-full flex flex-col touch-none">
       <div className="flex-1 relative animate-map-enter">
         <ComposableMap
           projection="geoMercator"
@@ -227,7 +236,7 @@ export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function 
             center: [20, 15],
           }}
           className="w-full h-full"
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: '100%', height: '100%', touchAction: 'none' }}
         >
           <ZoomableGroup
             zoom={zoom}
@@ -235,6 +244,7 @@ export const WorldMap = memo(forwardRef<WorldMapHandle, WorldMapProps>(function 
             onMoveEnd={handleMoveEnd}
             minZoom={MIN_ZOOM}
             maxZoom={MAX_ZOOM}
+            translateExtent={[[-Infinity, -Infinity], [Infinity, Infinity]]}
           >
             <Geographies geography={geoUrl}>
               {({ geographies }) =>

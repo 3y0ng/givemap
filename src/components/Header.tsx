@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Crosshair, Radio, Info } from 'lucide-react';
+import { Crosshair, Info } from 'lucide-react';
 import { CauseSelector } from './CauseSelector';
 import { GivingList } from './GivingList';
 import { ShareButton } from './ShareButton';
@@ -34,11 +34,6 @@ export function Header({ selectedCause, onCauseChange, savedOrganizationIds = []
         
         {/* Right: Actions */}
         <div className="flex items-center gap-2 text-muted-foreground">
-          <div className="hidden lg:flex items-center gap-2 mr-2">
-            <Radio className="h-4 w-4 text-primary animate-pulse-soft" />
-            <span className="text-[10px] uppercase tracking-widest font-mono">Data Stream Active</span>
-          </div>
-          
           {onRemoveOrganization && (
             <GivingList 
               savedOrganizationIds={savedOrganizationIds} 

@@ -1826,6 +1826,310 @@ export const countries: Record<string, CountryData> = {
       },
     },
   },
+  
+  PER: {
+    id: 'PER',
+    name: 'Peru',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '3M people', source: 'WHO 2023' },
+          secondary: { value: '~1,500', source: 'UNICEF 2022' },
+          tertiary: { value: '<1 hour daily', source: 'WaterAid' },
+        },
+        description: 'High Andes and Amazon communities face water access challenges due to geography and climate.',
+        whyItMatters: 'Reaching remote mountain and jungle communities ensures equity.',
+        impactExamples: [
+          { amount: 20, description: 'provide water filters' },
+          { amount: 55, description: 'support community water systems' },
+          { amount: 150, description: 'help build mountain water infrastructure' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '800K children', source: 'UNESCO 2023' },
+          secondary: { value: '72%', source: 'World Bank' },
+          tertiary: { value: '4% gap', source: 'UNICEF' },
+        },
+        description: 'Rural and indigenous communities in the Andes and Amazon face educational barriers.',
+        whyItMatters: 'Bilingual and culturally appropriate education strengthens communities.',
+        impactExamples: [
+          { amount: 20, description: 'provide school supplies' },
+          { amount: 50, description: 'support bilingual education' },
+          { amount: 140, description: 'help improve rural schools' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '8M people', source: 'OCHA 2023' },
+          secondary: { value: 'Glacial melt crisis', source: 'SENAMHI' },
+          tertiary: { value: 'Amazon deforestation', source: 'MINAM' },
+        },
+        description: 'Andean glaciers are melting rapidly, threatening water supplies. Amazon deforestation accelerates.',
+        whyItMatters: 'Protecting Peru\'s ecosystems safeguards global climate and local communities.',
+        impactExamples: [
+          { amount: 25, description: 'protect Amazon rainforest' },
+          { amount: 70, description: 'support indigenous land rights' },
+          { amount: 200, description: 'fund glacier monitoring and adaptation' }
+        ],
+      },
+    },
+  },
+  
+  ARG: {
+    id: 'ARG',
+    name: 'Argentina',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '5M at risk', source: 'OCHA 2023' },
+          secondary: { value: 'Severe drought', source: 'INTA' },
+          tertiary: { value: 'Flooding & fires', source: 'OCHA' },
+        },
+        description: 'Record droughts affect agriculture. Wetlands face fire threats.',
+        whyItMatters: 'Climate adaptation protects vital agricultural regions.',
+        impactExamples: [
+          { amount: 25, description: 'support drought resilience' },
+          { amount: 65, description: 'protect wetland ecosystems' },
+          { amount: 175, description: 'fund sustainable agriculture' }
+        ],
+      },
+    },
+  },
+  
+  CHL: {
+    id: 'CHL',
+    name: 'Chile',
+    causeData: {
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '3M at risk', source: 'OCHA 2023' },
+          secondary: { value: 'Mega-drought', source: 'MMA' },
+          tertiary: { value: 'Wildfires increasing', source: 'CONAF' },
+        },
+        description: 'Longest drought in recorded history affects central Chile. Wildfires threaten communities.',
+        whyItMatters: 'Climate adaptation protects communities and ecosystems.',
+        impactExamples: [
+          { amount: 25, description: 'support water conservation' },
+          { amount: 70, description: 'restore native forests' },
+          { amount: 190, description: 'fund fire prevention programs' }
+        ],
+      },
+    },
+  },
+  
+  ECU: {
+    id: 'ECU',
+    name: 'Ecuador',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '2M people', source: 'WHO 2023' },
+          secondary: { value: '~1,200', source: 'UNICEF 2022' },
+          tertiary: { value: '<1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Amazon and Andes communities face water access challenges.',
+        whyItMatters: 'Reaching remote communities ensures no one is left behind.',
+        impactExamples: [
+          { amount: 20, description: 'provide water filters' },
+          { amount: 50, description: 'support community water systems' },
+          { amount: 140, description: 'help build rural water infrastructure' }
+        ],
+      },
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '4M people', source: 'OCHA 2023' },
+          secondary: { value: 'Amazon deforestation', source: 'MAE' },
+          tertiary: { value: 'Glacial retreat', source: 'INAMHI' },
+        },
+        description: 'Amazon deforestation and glacial melt threaten ecosystems and communities.',
+        whyItMatters: 'Protecting Ecuador\'s biodiversity benefits the planet.',
+        impactExamples: [
+          { amount: 25, description: 'protect rainforest' },
+          { amount: 65, description: 'support indigenous conservation' },
+          { amount: 170, description: 'fund restoration projects' }
+        ],
+      },
+    },
+  },
+  
+  BOL: {
+    id: 'BOL',
+    name: 'Bolivia',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '2.5M people', source: 'WHO 2023' },
+          secondary: { value: '~1,800', source: 'UNICEF 2022' },
+          tertiary: { value: '1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Rural highland and Amazon communities face water access challenges.',
+        whyItMatters: 'Water access supports development in challenging geographies.',
+        impactExamples: [
+          { amount: 20, description: 'provide water access' },
+          { amount: 55, description: 'support community systems' },
+          { amount: 150, description: 'help build rural infrastructure' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '500K children', source: 'UNESCO 2023' },
+          secondary: { value: '68%', source: 'World Bank' },
+          tertiary: { value: '5% gap', source: 'UNICEF' },
+        },
+        description: 'Rural and indigenous communities face educational gaps.',
+        whyItMatters: 'Culturally appropriate education strengthens communities.',
+        impactExamples: [
+          { amount: 20, description: 'provide school supplies' },
+          { amount: 50, description: 'support bilingual programs' },
+          { amount: 140, description: 'help improve rural schools' }
+        ],
+      },
+      climate: {
+        needLevel: 'high',
+        stats: {
+          primary: { value: '4M people', source: 'OCHA 2023' },
+          secondary: { value: 'Glacial collapse', source: 'SENAMHI' },
+          tertiary: { value: 'Amazon fires', source: 'OCHA' },
+        },
+        description: 'Glaciers are disappearing, threatening water supplies. Amazon fires affect ecosystems.',
+        whyItMatters: 'Climate action protects vulnerable highland and lowland communities.',
+        impactExamples: [
+          { amount: 25, description: 'support climate adaptation' },
+          { amount: 70, description: 'protect Amazon forest' },
+          { amount: 190, description: 'fund community resilience' }
+        ],
+      },
+    },
+  },
+  
+  GTM: {
+    id: 'GTM',
+    name: 'Guatemala',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '2M people', source: 'WHO 2023' },
+          secondary: { value: '~2,500', source: 'UNICEF 2022' },
+          tertiary: { value: '1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Indigenous highland communities face water access challenges.',
+        whyItMatters: 'Water access supports health and development.',
+        impactExamples: [
+          { amount: 20, description: 'provide water filters' },
+          { amount: 50, description: 'support community water' },
+          { amount: 140, description: 'help build infrastructure' }
+        ],
+      },
+      education: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '800K children', source: 'UNESCO 2023' },
+          secondary: { value: '65%', source: 'World Bank' },
+          tertiary: { value: '6% gap', source: 'UNICEF' },
+        },
+        description: 'Indigenous and rural children face educational barriers.',
+        whyItMatters: 'Education equity strengthens communities.',
+        impactExamples: [
+          { amount: 20, description: 'provide school supplies' },
+          { amount: 50, description: 'support bilingual education' },
+          { amount: 140, description: 'help improve schools' }
+        ],
+      },
+      hunger: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '4M people', source: 'WFP 2023' },
+          secondary: { value: '1M children', source: 'UNICEF' },
+          tertiary: { value: '2+ meals/week', source: 'WFP' },
+        },
+        description: 'The Dry Corridor faces chronic food insecurity, worsened by climate change.',
+        whyItMatters: 'Food security prevents migration and builds resilience.',
+        impactExamples: [
+          { amount: 25, description: 'provide food assistance' },
+          { amount: 60, description: 'supply nutrition supplements' },
+          { amount: 160, description: 'support sustainable farming' }
+        ],
+      },
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '5M people', source: 'OCHA 2023' },
+          secondary: { value: 'Dry Corridor drought', source: 'OCHA' },
+          tertiary: { value: 'Storm impacts', source: 'OCHA' },
+        },
+        description: 'The Dry Corridor faces worsening droughts. Storms and flooding affect communities.',
+        whyItMatters: 'Climate adaptation protects vulnerable communities.',
+        impactExamples: [
+          { amount: 25, description: 'support drought resilience' },
+          { amount: 65, description: 'provide climate-smart agriculture' },
+          { amount: 170, description: 'fund community adaptation' }
+        ],
+      },
+    },
+  },
+  
+  HND: {
+    id: 'HND',
+    name: 'Honduras',
+    causeData: {
+      water: {
+        needLevel: 'low',
+        stats: {
+          primary: { value: '1.5M people', source: 'WHO 2023' },
+          secondary: { value: '~1,800', source: 'UNICEF 2022' },
+          tertiary: { value: '1 hour daily', source: 'WaterAid' },
+        },
+        description: 'Rural communities face water access challenges.',
+        whyItMatters: 'Water access supports community development.',
+        impactExamples: [
+          { amount: 20, description: 'provide water access' },
+          { amount: 50, description: 'support community systems' },
+          { amount: 140, description: 'help build infrastructure' }
+        ],
+      },
+      climate: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '3M people', source: 'OCHA 2023' },
+          secondary: { value: 'Hurricane impacts', source: 'COPECO' },
+          tertiary: { value: 'Dry Corridor drought', source: 'OCHA' },
+        },
+        description: 'Hurricanes cause devastating damage. The Dry Corridor faces chronic drought.',
+        whyItMatters: 'Climate resilience protects vulnerable communities.',
+        impactExamples: [
+          { amount: 25, description: 'support hurricane preparedness' },
+          { amount: 65, description: 'build resilient communities' },
+          { amount: 170, description: 'fund climate adaptation' }
+        ],
+      },
+      emergency: {
+        needLevel: 'moderate',
+        stats: {
+          primary: { value: '2M people', source: 'OCHA 2023' },
+          secondary: { value: 'Hurricane recovery', source: 'OCHA' },
+          tertiary: { value: 'Displacement', source: 'OCHA' },
+        },
+        description: 'Recovery from hurricanes Eta and Iota continues.',
+        whyItMatters: 'Disaster recovery supports community resilience.',
+        impactExamples: [
+          { amount: 25, description: 'provide emergency supplies' },
+          { amount: 70, description: 'support shelter' },
+          { amount: 180, description: 'help rebuild communities' }
+        ],
+      },
+    },
+  },
 
   // ==========================================
   // DEVELOPED NATIONS - Climate focus only

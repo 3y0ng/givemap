@@ -60,8 +60,8 @@ export function Header({ selectedCause, onCauseChange, savedOrganizationIds = []
           </Link>
         </div>
         
-        {/* Mobile: Spacer to balance the layout */}
-        <div className="md:hidden w-10" />
+        {/* Mobile: Reduced spacer */}
+        <div className="md:hidden w-4" />
       </div>
     </header>
   );

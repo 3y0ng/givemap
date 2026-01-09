@@ -106,8 +106,11 @@ export const WorldMap = memo(function WorldMap({
       if (!country) {
         return isHovered ? hoverCountryColor : defaultCountryColor;
       }
-      const needLevel = country.causeData[selectedCause].needLevel;
-      return needLevelColors[needLevel];
+      const causeData = country.causeData[selectedCause];
+      if (!causeData) {
+        return isHovered ? hoverCountryColor : defaultCountryColor;
+      }
+      return needLevelColors[causeData.needLevel];
     },
     [selectedCause, getISOCode]
   );
@@ -227,9 +230,10 @@ export const WorldMap = memo(function WorldMap({
                 geographies.map((geo) => {
                   const isoCode = getISOCode(geo);
                   const isHovered = hoveredCountryId === geo.rsmKey;
-                  const hasData = !!isoCode && !!countries[isoCode];
                   const country = isoCode ? countries[isoCode] : null;
-                  const needLevel = country?.causeData[selectedCause]?.needLevel;
+                  const causeData = country?.causeData[selectedCause];
+                  const hasData = !!country && !!causeData;
+                  const needLevel = causeData?.needLevel;
                   const isCritical = needLevel === 'critical';
                   const isExplored = isoCode ? exploredCountries.includes(isoCode) : false;
 

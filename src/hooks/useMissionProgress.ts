@@ -212,8 +212,11 @@ export function useMissionProgress() {
         legendGamesCompleted: prev.legendGamesCompleted + (stats.difficulty === 'legend' && stats.gamesCompleted > 0 ? 1 : 0),
         perfectMemoryGames: prev.perfectMemoryGames + (isPerfectMemory ? 1 : 0),
         bestScoreByDifficulty: {
-          ...prev.bestScoreByDifficulty,
-          [stats.difficulty]: Math.max(prev.bestScoreByDifficulty[stats.difficulty] ?? 0, stats.bestGameScore),
+          recruit: prev.bestScoreByDifficulty?.recruit ?? 0,
+          operative: prev.bestScoreByDifficulty?.operative ?? 0,
+          commander: prev.bestScoreByDifficulty?.commander ?? 0,
+          legend: prev.bestScoreByDifficulty?.legend ?? 0,
+          [stats.difficulty]: Math.max(prev.bestScoreByDifficulty?.[stats.difficulty] ?? 0, stats.bestGameScore),
         },
       };
     });

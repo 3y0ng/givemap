@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
+import { cn } from '@/lib/utils';
 import { Header } from '@/components/Header';
 import { WorldMap, MIN_ZOOM, MAX_ZOOM, type WorldMapHandle } from '@/components/WorldMap';
 import { CountryListView } from '@/components/CountryListView';
@@ -125,8 +126,8 @@ const Index = () => {
                 exploredCountries={mission.progress.exploredCountries}
               />
               
-              {/* Floating Legend - Bottom Left */}
-              <FloatingLegend className="absolute bottom-6 left-6 z-10" />
+              {/* Floating Legend - Bottom Left, avoid toggle button on mobile */}
+              <FloatingLegend className={cn("absolute bottom-6 left-6 z-10", isMobile && "bottom-20")} />
               
               {/* Zoom Controls - Bottom Right (desktop only) */}
               {!isMobile && (

@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { NeedLevel } from '@/data/countries';
 import { cn } from '@/lib/utils';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface FloatingLegendProps {
   className?: string;
@@ -24,25 +25,33 @@ const needLevelLabels: Record<NeedLevel, string> = {
 
 export const FloatingLegend = memo(function FloatingLegend({ className }: FloatingLegendProps) {
   const levels: NeedLevel[] = ['critical', 'high', 'moderate', 'low'];
+  const isMobile = useIsMobile();
 
   return (
     <div className={cn(
       'floating-legend hud-bracket animate-fade-in-up',
+      isMobile && 'max-w-[calc(100vw-140px)]',
       className
     )}>
       <div className="flex items-center justify-between mb-3">
         <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Threat Level</p>
-        <div className="flex items-center gap-1.5">
-          <span className="status-indicator status-active" />
-          <span className="text-[9px] uppercase tracking-wider text-primary font-mono">Active</span>
-        </div>
+        {!isMobile && (
+          <div className="flex items-center gap-1.5">
+            <span className="status-indicator status-active" />
+            <span className="text-[9px] uppercase tracking-wider text-primary font-mono">Active</span>
+          </div>
+        )}
       </div>
-      <div className="flex items-center gap-4">
+      <div className={cn(
+        'flex items-center',
+        isMobile ? 'gap-2 flex-wrap' : 'gap-4'
+      )}>
         {levels.map((level, index) => (
           <div 
             key={level} 
             className={cn(
-              'flex items-center gap-2 transition-all duration-200 hover:scale-105 cursor-default group',
+              'flex items-center gap-1.5 transition-all duration-200 cursor-default group',
+              !isMobile && 'gap-2 hover:scale-105',
               `stagger-${index + 1}`
             )}
           >
@@ -53,7 +62,10 @@ export const FloatingLegend = memo(function FloatingLegend({ className }: Floati
                 level === 'critical' && 'animate-pulse-soft shadow-destructive/30'
               )} 
             />
-            <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono group-hover:text-foreground transition-colors">
+            <span className={cn(
+              'uppercase tracking-wider text-muted-foreground font-mono group-hover:text-foreground transition-colors',
+              isMobile ? 'text-[9px]' : 'text-[10px]'
+            )}>
               {needLevelLabels[level]}
             </span>
           </div>

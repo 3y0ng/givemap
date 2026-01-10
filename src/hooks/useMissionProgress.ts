@@ -5,6 +5,7 @@ import type { GameDifficulty } from './useCriticalResponseGame';
 export interface MissionProgress {
   exploredCountries: string[];
   exploredCountryCauses: string[]; // "countryId-causeId" combinations
+  shownAchievements: string[]; // Achievement IDs that have already been shown
   storiesRead: string[];
   causesInvestigated: CauseId[];
   organizationsDiscovered: string[];
@@ -33,6 +34,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const getInitialState = (): MissionProgress => ({
   exploredCountries: [],
   exploredCountryCauses: [],
+  shownAchievements: [],
   storiesRead: [],
   causesInvestigated: [],
   organizationsDiscovered: [],
@@ -88,6 +90,7 @@ const loadProgress = (): MissionProgress => {
     return {
       exploredCountries: parsed.exploredCountries ?? defaults.exploredCountries,
       exploredCountryCauses: parsed.exploredCountryCauses ?? defaults.exploredCountryCauses,
+      shownAchievements: parsed.shownAchievements ?? defaults.shownAchievements,
       storiesRead: parsed.storiesRead ?? defaults.storiesRead,
       causesInvestigated: parsed.causesInvestigated ?? defaults.causesInvestigated,
       organizationsDiscovered: parsed.organizationsDiscovered ?? defaults.organizationsDiscovered,
@@ -252,6 +255,20 @@ export function useMissionProgress() {
     return progress.storiesRead.includes(storyId);
   }, [progress.storiesRead]);
 
+  const isAchievementShown = useCallback((achievementId: string) => {
+    return progress.shownAchievements.includes(achievementId);
+  }, [progress.shownAchievements]);
+
+  const markAchievementShown = useCallback((achievementId: string) => {
+    setProgress(prev => {
+      if (prev.shownAchievements.includes(achievementId)) return prev;
+      return {
+        ...prev,
+        shownAchievements: [...prev.shownAchievements, achievementId],
+      };
+    });
+  }, []);
+
   return {
     progress,
     exploreCountry,
@@ -267,5 +284,7 @@ export function useMissionProgress() {
     isCountryExplored,
     isCountryCauseExplored,
     isStoryRead,
+    isAchievementShown,
+    markAchievementShown,
   };
 }

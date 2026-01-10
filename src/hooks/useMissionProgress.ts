@@ -4,6 +4,7 @@ import type { GameDifficulty } from './useCriticalResponseGame';
 
 export interface MissionProgress {
   exploredCountries: string[];
+  exploredCountryCauses: string[]; // "countryId-causeId" combinations
   storiesRead: string[];
   causesInvestigated: CauseId[];
   organizationsDiscovered: string[];
@@ -31,6 +32,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 const getInitialState = (): MissionProgress => ({
   exploredCountries: [],
+  exploredCountryCauses: [],
   storiesRead: [],
   causesInvestigated: [],
   organizationsDiscovered: [],
@@ -85,6 +87,7 @@ const loadProgress = (): MissionProgress => {
     const defaults = getInitialState();
     return {
       exploredCountries: parsed.exploredCountries ?? defaults.exploredCountries,
+      exploredCountryCauses: parsed.exploredCountryCauses ?? defaults.exploredCountryCauses,
       storiesRead: parsed.storiesRead ?? defaults.storiesRead,
       causesInvestigated: parsed.causesInvestigated ?? defaults.causesInvestigated,
       organizationsDiscovered: parsed.organizationsDiscovered ?? defaults.organizationsDiscovered,
@@ -126,6 +129,17 @@ export function useMissionProgress() {
       return {
         ...prev,
         exploredCountries: [...prev.exploredCountries, countryId],
+      };
+    });
+  }, []);
+
+  const exploreCountryCause = useCallback((countryId: string, causeId: CauseId) => {
+    const key = `${countryId}-${causeId}`;
+    setProgress(prev => {
+      if (prev.exploredCountryCauses.includes(key)) return prev;
+      return {
+        ...prev,
+        exploredCountryCauses: [...prev.exploredCountryCauses, key],
       };
     });
   }, []);
@@ -230,6 +244,10 @@ export function useMissionProgress() {
     return progress.exploredCountries.includes(countryId);
   }, [progress.exploredCountries]);
 
+  const isCountryCauseExplored = useCallback((countryId: string, causeId: CauseId) => {
+    return progress.exploredCountryCauses.includes(`${countryId}-${causeId}`);
+  }, [progress.exploredCountryCauses]);
+
   const isStoryRead = useCallback((storyId: string) => {
     return progress.storiesRead.includes(storyId);
   }, [progress.storiesRead]);
@@ -237,6 +255,7 @@ export function useMissionProgress() {
   return {
     progress,
     exploreCountry,
+    exploreCountryCause,
     readStory,
     investigateCause,
     discoverOrganization,
@@ -246,6 +265,7 @@ export function useMissionProgress() {
     recordGameComplete,
     isOrganizationSaved,
     isCountryExplored,
+    isCountryCauseExplored,
     isStoryRead,
   };
 }

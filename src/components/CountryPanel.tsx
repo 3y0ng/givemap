@@ -21,6 +21,8 @@ interface CountryPanelProps {
   onOrgUnsave?: (orgId: string) => void;
   isOrgSaved?: (orgId: string) => boolean;
   onStartSecretMission?: () => void;
+  onCountryCauseExplored?: (countryId: string, causeId: CauseId) => void;
+  isCountryCauseExplored?: (countryId: string, causeId: CauseId) => boolean;
 }
 
 const needLevelLabels = {
@@ -42,6 +44,8 @@ export function CountryPanel({
   onOrgUnsave,
   isOrgSaved,
   onStartSecretMission,
+  onCountryCauseExplored,
+  isCountryCauseExplored,
 }: CountryPanelProps) {
   const causeData = country.causeData[cause];
   const causeInfo = causes[cause];
@@ -80,12 +84,22 @@ export function CountryPanel({
   const storyId = causeData.story ? `${country.id}-${cause}-story` : null;
   const storyAlreadyRead = storyId && isStoryRead ? isStoryRead(storyId) : false;
 
-  // Show intel collected animation on mount
+  // Show intel collected animation on mount only if this country+cause hasn't been explored
+  const alreadyExplored = isCountryCauseExplored ? isCountryCauseExplored(country.id, cause) : false;
+  
   useEffect(() => {
-    setShowIntelCollected(true);
-    const timer = setTimeout(() => setShowIntelCollected(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
+    if (!alreadyExplored) {
+      setShowIntelCollected(true);
+      const timer = setTimeout(() => setShowIntelCollected(false), 2000);
+      
+      // Mark as explored
+      if (onCountryCauseExplored) {
+        onCountryCauseExplored(country.id, cause);
+      }
+      
+      return () => clearTimeout(timer);
+    }
+  }, [country.id, cause, alreadyExplored, onCountryCauseExplored]);
 
   // Track org discoveries
   useEffect(() => {

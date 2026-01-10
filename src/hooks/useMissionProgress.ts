@@ -93,7 +93,7 @@ const loadProgress = (): MissionProgress => {
       sessionCount,
       lastVisit: now,
       currentStreak: newStreak,
-      hasSeenBriefing: parsed.hasSeenBriefing ?? defaults.hasSeenBriefing,
+      hasSeenBriefing: false, // Always show briefing on page load
       gamesPlayed: parsed.gamesPlayed ?? defaults.gamesPlayed,
       gamesCompleted: parsed.gamesCompleted ?? defaults.gamesCompleted,
       perfectGames: parsed.perfectGames ?? defaults.perfectGames,

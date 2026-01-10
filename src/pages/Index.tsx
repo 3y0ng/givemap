@@ -217,6 +217,8 @@ const Index = () => {
             onOrgUnsave={mission.unsaveOrganization}
             isOrgSaved={mission.isOrganizationSaved}
             onStartSecretMission={handleStartSecretMission}
+            onCountryCauseExplored={mission.exploreCountryCause}
+            isCountryCauseExplored={mission.isCountryCauseExplored}
           />
         ) : (
           selectedCountry && (
@@ -236,6 +238,8 @@ const Index = () => {
                 onOrgUnsave={mission.unsaveOrganization}
                 isOrgSaved={mission.isOrganizationSaved}
                 onStartSecretMission={handleStartSecretMission}
+                onCountryCauseExplored={mission.exploreCountryCause}
+                isCountryCauseExplored={mission.isCountryCauseExplored}
               />
             </>
           )

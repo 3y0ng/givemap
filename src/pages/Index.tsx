@@ -32,24 +32,21 @@ const Index = () => {
   
   const mission = useMissionProgress();
   const isMobile = useIsMobile();
-  const previousUnlockedRef = useRef<Set<string>>(new Set());
   const mapRef = useRef<WorldMapHandle>(null);
 
   // Track new achievement unlocks
   useEffect(() => {
     const currentUnlocked = getUnlockedAchievements(mission.progress);
-    const currentIds = new Set(currentUnlocked.map(a => a.id));
     
-    // Find newly unlocked achievements
+    // Find first unlocked achievement that hasn't been shown yet
     for (const achievement of currentUnlocked) {
-      if (!previousUnlockedRef.current.has(achievement.id)) {
+      if (!mission.isAchievementShown(achievement.id)) {
         setNewAchievement(achievement);
+        mission.markAchievementShown(achievement.id);
         break;
       }
     }
-    
-    previousUnlockedRef.current = currentIds;
-  }, [mission.progress]);
+  }, [mission.progress, mission.isAchievementShown, mission.markAchievementShown]);
 
   // Track cause changes
   useEffect(() => {

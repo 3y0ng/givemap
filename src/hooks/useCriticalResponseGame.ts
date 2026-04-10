@@ -134,8 +134,8 @@ export function useCriticalResponseGame() {
     config: defaultConfig,
   });
 
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const previewTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const previewTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Start the game with selected difficulty
   const startGame = useCallback((difficulty: GameDifficulty = 'operative') => {

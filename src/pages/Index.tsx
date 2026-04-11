@@ -13,7 +13,6 @@ import { AchievementToast } from '@/components/AchievementToast';
 import { MissionBriefing } from '@/components/MissionBriefing';
 import { TacticalOverlay } from '@/components/TacticalOverlay';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { MobileSuggestionBanner } from '@/components/MobileSuggestionBanner';
 import { CriticalResponseGame } from '@/components/CriticalResponseGame';
 import { useMissionProgress } from '@/hooks/useMissionProgress';
 import { useIsMobile } from '@/hooks/use-mobile';

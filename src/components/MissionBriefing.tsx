@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Shield, Target, Users, BookOpen, Radio } from 'lucide-react';
+import { MobileSuggestionBanner } from '@/components/MobileSuggestionBanner';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface MissionBriefingProps {
   onAccept: () => void;

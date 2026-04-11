@@ -136,6 +136,8 @@ const Index = () => {
           onRemoveOrganization={mission.unsaveOrganization}
         />
 
+        {isMobile && <MobileSuggestionBanner />}
+
         <main className="pt-[73px] h-screen relative">
           {/* Country List View - Mobile only, toggleable */}
           {isMobile && showCountryList ? (

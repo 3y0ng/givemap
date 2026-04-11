@@ -160,6 +160,9 @@ export function MissionBriefing({ onAccept }: MissionBriefingProps) {
         <div className="absolute bottom-0 right-0 w-[2px] h-full bg-gradient-to-t from-primary/60 to-transparent" />
       </div>
 
+      {/* Mobile suggestion banner */}
+      {isMobile && <MobileSuggestionBanner />}
+
       {/* Top HUD bar - fixed at top */}
       <div className="relative z-10 flex items-center justify-between px-6 pt-6 pb-2">
         <div className="flex items-center gap-4 text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">

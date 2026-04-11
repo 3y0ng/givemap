@@ -100,7 +100,7 @@ export function MissionBriefing({ onAccept }: MissionBriefingProps) {
 
   return (
     <div 
-      className={`fixed inset-0 z-50 flex items-center justify-center transition-all duration-700 ${
+      className={`fixed inset-0 z-50 flex flex-col transition-all duration-700 ${
         isExiting ? 'opacity-0 scale-105' : 'opacity-100 scale-100'
       }`}
     >
@@ -157,36 +157,38 @@ export function MissionBriefing({ onAccept }: MissionBriefingProps) {
         <div className="absolute bottom-0 right-0 w-[2px] h-full bg-gradient-to-t from-primary/60 to-transparent" />
       </div>
 
-      {/* Top HUD bar */}
-      <div className="absolute top-6 left-1/2 -translate-x-1/2 flex items-center gap-6 text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">
-        <span>{timestamp} UTC</span>
-        <div className="flex items-center gap-1">
-          <Radio className="h-3 w-3" />
-          <div className="flex gap-0.5">
-            {[0, 1, 2, 3].map(i => (
-              <div
-                key={i}
-                className={`w-1 transition-all duration-300 ${
-                  i <= signalStrength ? 'bg-primary' : 'bg-muted-foreground/30'
-                }`}
-                style={{ height: `${4 + i * 2}px` }}
-              />
-            ))}
+      {/* Top HUD bar - fixed at top */}
+      <div className="relative z-10 flex items-center justify-between px-6 pt-6 pb-2">
+        <div className="flex items-center gap-4 text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">
+          <span className="hidden sm:inline">{timestamp} UTC</span>
+          <div className="flex items-center gap-1">
+            <Radio className="h-3 w-3" />
+            <div className="flex gap-0.5">
+              {[0, 1, 2, 3].map(i => (
+                <div
+                  key={i}
+                  className={`w-1 transition-all duration-300 ${
+                    i <= signalStrength ? 'bg-primary' : 'bg-muted-foreground/30'
+                  }`}
+                  style={{ height: `${4 + i * 2}px` }}
+                />
+              ))}
+            </div>
           </div>
+          <span>LAT 0.00° LON 0.00°</span>
         </div>
-        <span>LAT 0.00° LON 0.00°</span>
+        {/* Skip button */}
+        <button
+          onClick={handleSkip}
+          className="text-muted-foreground/40 hover:text-muted-foreground text-[10px] font-mono uppercase tracking-widest transition-colors"
+        >
+          [Skip]
+        </button>
       </div>
 
-      {/* Skip button */}
-      <button
-        onClick={handleSkip}
-        className="absolute top-6 right-6 text-muted-foreground/40 hover:text-muted-foreground text-[10px] font-mono uppercase tracking-widest transition-colors z-10"
-      >
-        [Skip]
-      </button>
-
-      {/* Main content */}
-      <div className="relative max-w-2xl mx-auto px-8">
+      {/* Scrollable main content */}
+      <div className="relative flex-1 overflow-y-auto overflow-x-hidden">
+        <div className="max-w-2xl mx-auto px-6 py-6 pb-16">
         {/* Status indicator */}
         <div className="flex items-center gap-3 mb-8">
           <div className="relative">
@@ -301,10 +303,11 @@ export function MissionBriefing({ onAccept }: MissionBriefingProps) {
             Accept Mission
           </Button>
         </div>
+        </div>
       </div>
 
       {/* Bottom status bar */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground/40">
+      <div className="relative z-10 flex items-center justify-center gap-2 px-6 py-4 text-[10px] font-mono uppercase tracking-widest text-muted-foreground/40">
         <div className={`w-1.5 h-1.5 rounded-full ${stage >= 3 ? 'bg-green-500' : 'bg-primary'} ${stage < 3 ? 'animate-pulse' : ''}`} />
         <span>{stage < 3 ? 'Transmitting briefing data...' : 'Briefing complete — awaiting confirmation'}</span>
       </div>

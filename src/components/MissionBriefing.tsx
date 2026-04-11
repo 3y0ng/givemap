@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Shield, Target, Users, BookOpen, Radio } from 'lucide-react';
+import { MobileSuggestionBanner } from '@/components/MobileSuggestionBanner';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface MissionBriefingProps {
   onAccept: () => void;
@@ -45,6 +47,7 @@ function useTypewriter(text: string, speed: number = 30, startDelay: number = 0,
 export function MissionBriefing({ onAccept }: MissionBriefingProps) {
   const [stage, setStage] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const isMobile = useIsMobile();
   const [showCursor, setShowCursor] = useState(true);
   const [signalStrength, setSignalStrength] = useState(0);
 
@@ -156,6 +159,9 @@ export function MissionBriefing({ onAccept }: MissionBriefingProps) {
         <div className="absolute bottom-0 right-0 w-full h-[2px] bg-gradient-to-l from-primary/60 to-transparent" />
         <div className="absolute bottom-0 right-0 w-[2px] h-full bg-gradient-to-t from-primary/60 to-transparent" />
       </div>
+
+      {/* Mobile suggestion banner */}
+      {isMobile && <MobileSuggestionBanner />}
 
       {/* Top HUD bar - fixed at top */}
       <div className="relative z-10 flex items-center justify-between px-6 pt-6 pb-2">

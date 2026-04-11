@@ -18,7 +18,7 @@ export function MobileBottomNav({
 }: MobileBottomNavProps) {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-30 glass-header border-t border-primary/20 animate-slide-up">
-      <div className="flex items-center justify-around px-2 py-2">
+      <div className="flex items-center justify-around px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         {/* Map/List Toggle */}
         <button
           onClick={onToggleView}

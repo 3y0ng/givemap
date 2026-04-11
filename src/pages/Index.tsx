@@ -157,7 +157,7 @@ const Index = () => {
               />
               
               {/* Floating Legend - Bottom Left, avoid bottom nav on mobile */}
-              <FloatingLegend className={cn("absolute bottom-6 left-6 z-10", isMobile && "bottom-28")} />
+              <FloatingLegend className={cn("absolute bottom-6 left-6 z-10", isMobile && "bottom-20 left-3 right-3")} />
               
               {/* Zoom Controls - Bottom Right (desktop only) */}
               {!isMobile && (

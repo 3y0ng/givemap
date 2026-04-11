@@ -14,7 +14,7 @@ export function MobileSuggestionBanner() {
   };
 
   return (
-    <div className="fixed top-[73px] left-0 right-0 z-20 px-3 pt-2 animate-fade-in">
+    <div className="relative z-20 px-3 pt-2 animate-fade-in">
       <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 border border-primary/20 backdrop-blur-sm">
         <Monitor className="h-4 w-4 text-primary shrink-0" />
         <p className="text-xs text-muted-foreground flex-1">

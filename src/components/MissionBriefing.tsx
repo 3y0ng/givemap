@@ -206,7 +206,6 @@ export function MissionBriefing({ onAccept }: MissionBriefingProps) {
             <span 
               className="inline-block px-2 py-1 bg-destructive/20 text-destructive text-xs font-mono uppercase tracking-wider border border-destructive/40"
               style={{
-                animation: classified.isComplete ? 'glitch 3s infinite' : 'none',
                 textShadow: '0 0 10px rgba(239, 68, 68, 0.5)',
               }}
             >

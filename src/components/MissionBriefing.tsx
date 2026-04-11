@@ -47,6 +47,7 @@ function useTypewriter(text: string, speed: number = 30, startDelay: number = 0,
 export function MissionBriefing({ onAccept }: MissionBriefingProps) {
   const [stage, setStage] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const isMobile = useIsMobile();
   const [showCursor, setShowCursor] = useState(true);
   const [signalStrength, setSignalStrength] = useState(0);
 

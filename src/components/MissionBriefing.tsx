@@ -303,10 +303,11 @@ export function MissionBriefing({ onAccept }: MissionBriefingProps) {
             Accept Mission
           </Button>
         </div>
+        </div>
       </div>
 
       {/* Bottom status bar */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground/40">
+      <div className="relative z-10 flex items-center justify-center gap-2 px-6 py-4 text-[10px] font-mono uppercase tracking-widest text-muted-foreground/40">
         <div className={`w-1.5 h-1.5 rounded-full ${stage >= 3 ? 'bg-green-500' : 'bg-primary'} ${stage < 3 ? 'animate-pulse' : ''}`} />
         <span>{stage < 3 ? 'Transmitting briefing data...' : 'Briefing complete — awaiting confirmation'}</span>
       </div>
